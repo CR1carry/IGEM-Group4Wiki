@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iGEM Wiki</title>
+<meta name="description" content="iGEM project wiki: the Desktop graph and the pages it links to.">
+<link rel="stylesheet" href="assets/css/wiki.css?v=2">
+</head>
+<body class="graph-page">
+<script src="assets/js/loader.js?v=2"></script>
+
+<svg id="graph" class="is-intro" role="group" aria-label="Desktop: project structure graph">
+  <defs>
+    <radialGradient id="sun-core-grad">
+      <stop offset="0" stop-color="#fffaf0"/>
+      <stop offset=".55" stop-color="#ffe6a8"/>
+      <stop offset="1" stop-color="#ffc861"/>
+    </radialGradient>
+    <radialGradient id="sun-halo-grad">
+      <stop offset="0" stop-color="#ffd98a" stop-opacity=".42"/>
+      <stop offset=".35" stop-color="#ffd98a" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#ffd98a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="beam-grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="100">
+      <stop offset="0" stop-color="#fff6dd" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#ffd98a" stop-opacity=".2"/>
+    </linearGradient>
+    <radialGradient id="pool-grad">
+      <stop offset="0" stop-color="#ffe9b0" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#ffd98a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="flash-grad">
+      <stop offset="0" stop-color="#fffaf0" stop-opacity=".95"/>
+      <stop offset=".4" stop-color="#ffe6a8" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#ffd98a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ground-line-grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0">
+      <stop offset="0" stop-color="#ffe9b0" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#ffe9b0" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ground-fill-grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="300">
+      <stop offset="0" stop-color="#ffd98a" stop-opacity=".09"/>
+      <stop offset="1" stop-color="#ffd98a" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="beam-grad" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="460">
+      <stop offset="0" stop-color="#fffaf0"/>
+      <stop offset=".5" stop-color="#ffe9b0"/>
+      <stop offset="1" stop-color="#ffd98a"/>
+    </radialGradient>
+    <filter id="beam-blur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <filter id="home-glow" x="-150%" y="-150%" width="400%" height="400%">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- 开场舞台：太阳、光束、地面（屏幕坐标，不随图谱平移） -->
+  <g id="stage" aria-hidden="true">
+    <g id="ground" opacity="0">
+      <path id="ground-fill" fill="url(#ground-fill-grad)"/>
+      <path id="ground-line" fill="none" stroke="url(#ground-line-grad)" stroke-width="1.2"/>
+      <ellipse id="pool" rx="84" ry="13" fill="url(#pool-grad)" opacity="0"/>
+      <ellipse id="ripple" rx="10" ry="3" fill="none" stroke="#ffe9b0" stroke-width="1.2" opacity="0"/>
+    </g>
+    <g id="beam" opacity="0">
+      <polygon id="beam-cone" fill="url(#beam-grad)" filter="url(#beam-blur)"/>
+      <line id="beam-core" stroke="#fffaf0" stroke-opacity=".5" stroke-width="1.2" stroke-linecap="round"/>
+      <g id="motes"></g>
+    </g>
+    <circle id="flash" r="10" fill="url(#flash-grad)" opacity="0"/>
+    <g id="sun" opacity="0">
+      <circle r="130" fill="url(#sun-halo-grad)"/>
+      <g id="sun-rays"></g>
+      <circle r="26" fill="url(#sun-core-grad)"/>
+    </g>
+  </g>
+
+  <!-- 图谱：连线与圆圈（可平移、缩放） -->
+  <g id="scene">
+    <g id="orbits"></g>
+    <g id="dust" aria-hidden="true"></g>
+    <g id="links"></g>
+    <g id="nodes"></g>
+  </g>
+</svg>
+
+<header class="chrome chrome-brand">
+  <a class="brand-link" id="brand-link" href="pages/home.html?v=2">
+    <span class="brand-year" id="brand-year"></span>
+    <span class="brand-name" id="brand-name"></span>
+  </a>
+</header>
+<p class="chrome chrome-hint">Click a planet to open its page · Drag a planet to resize its orbit · Scroll to zoom</p>
+<div class="chrome chrome-actions">
+  <button type="button" class="btn-ghost" id="fit">Fit to window</button>
+  <button type="button" class="btn-ghost" id="replay">Replay intro</button>
+</div>
+
+<script src="assets/js/wiki-data.js?v=4"></script>
+<script src="assets/js/graph.js?v=2"></script>
+</body>
+</html>

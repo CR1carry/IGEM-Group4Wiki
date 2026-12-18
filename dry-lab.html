@@ -1,0 +1,1226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dry Lab · iGEM Wiki</title>
+<link rel="stylesheet" href="../assets/css/wiki.css?v=2">
+</head>
+<body class="page" data-node="dry-lab">
+<script src="../assets/js/loader.js?v=2"></script>
+
+<header class="pg-head" id="pg-head"></header>
+
+<main class="pg-main">
+  <h1>Dry Lab</h1>
+  <p class="pg-lede">Modeling and data analysis.</p>
+
+  <nav class="pg-sections" id="pg-sections" aria-label="Sections"></nav>
+
+  <!-- 「Model」是 Dry Lab 页面里的一个小标题，之后的内容和文献放在这个标题下面 -->
+  <section id="model">
+    <h2>Model</h2>
+    <nav class="pg-toc" aria-label="On this page"><p class="pg-toc-title">On this page</p><ol><li><a href="#model-x" title="实验验证最适光照波长、强度及时间">实验验证最适光照波长、强度及时间</a></li><li><a href="#model-cxcl9" title="CXCL9 与膀胱癌免疫浸润的相关性分析">CXCL9 与膀胱癌免疫浸润的相关性分析</a></li><li><a href="#model-cxcl9-2" title="CXCL9 与膀胱癌患者生存预后的关系">CXCL9 与膀胱癌患者生存预后的关系</a></li><li><a href="#model-plasmid-construction" title="质粒构建 Plasmid Construction">质粒构建 Plasmid Construction</a></li><li><a href="#model-x-22" title="剂量响应曲线工作台">剂量响应曲线工作台</a></li></ol></nav>
+    <div class="pg-prose">
+<h3 id="model-x">实验验证最适光照波长、强度及时间</h3>
+<h4 id="model-x-2">第一阶段：最适波长</h4>
+<p><strong>固定条件</strong>：光强设为 <strong>8 μW cm⁻²</strong>（原始文献报道的峰值诱导强度），采用 <strong>1:10 占空比</strong>（20秒光照/180秒黑暗）的间歇光照，总光照时间 <strong>2小时</strong>。孵育条件为 <strong>37°C、750 rpm、18小时</strong>。</p>
+<p><strong>变量设置</strong>：在 pREDawn 的光谱响应范围内，设置以下波长梯度（均为LED峰值波长，半峰宽约±10 nm）：</p>
+<div class="pg-table"><table><colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th>水平</th>
+<th>M1</th>
+<th>M2</th>
+<th>M3</th>
+<th>M4</th>
+<th>M5</th>
+<th>M6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>波长（nm）</td>
+<td>620</td>
+<td>630</td>
+<td>640</td>
+<td>650</td>
+<td>660</td>
+<td>670</td>
+</tr>
+</tbody></table></div>
+<p>根据原始文献LED峰值（624±8 nm）设置</p>
+<p>（文献已知 pREDawn 在 624±8 nm、640 nm、650 nm、660 nm 都有响应）</p>
+<h5 id="model-x-3">实验步骤</h5>
+<ol type="1">
+<li><p><strong>菌液准备</strong>：将携带 pREDawn-DsRed（或pREDawn-MCS + 你的趋化因子-荧光报告构建体）的EcN单菌落接种于LB/Kan培养基，在<strong>黑暗</strong>条件下30°C、225 rpm过夜培养。</p></li>
+<li><p><strong>稀释与分装</strong>：次日以1:100稀释至新鲜LB/Kan，培养至 <strong>OD₆₀₀ ≈ 0.5</strong>。将菌液分装至 <strong>96孔透明底、黑壁微孔板</strong>（如Greiner μClear），每孔 <strong>200 μL</strong>。每个波长条件设置<strong>至少3个生物学重复</strong>，同时设置<strong>空载体（MCS）对照</strong>孔用于背景扣除。</p></li>
+<li><p><strong>光照处理</strong>：将微孔板置于可编程LED矩阵上方，根据上表为每个孔独立设置波长。<strong>所有操作必须在绿光或红光安全灯下进行</strong>。微孔板用<strong>透气膜</strong>密封，在 <strong>37°C、750 rpm</strong>下孵育<strong>18小时</strong>。</p></li>
+<li><p><strong>测量与归一化</strong>：孵育结束后，测量 <strong>OD₆₀₀</strong> 和 <strong>DsRed荧光</strong>（激发554/发射591 nm）。<strong>荧光读数除以OD₆₀₀进行归一化</strong>，并扣除空载体对照的背景荧光。</p></li>
+</ol>
+<p><strong>判断标准</strong>：以<strong>归一化荧光值（或相对于黑暗对照的诱导倍数）为纵坐标、波长为横坐标</strong>绘制<strong>折线图</strong>。选择<strong>诱导倍数最高且背景泄漏可控</strong>的波长作为后续实验的“最优波长”。</p>
+<h4 id="model-x-4">第二阶段：最适光照时间</h4>
+<p><strong>固定条件</strong>：使用第一阶段确定的<strong>最优波长</strong>，光强固定为 <strong>8 μW cm⁻²</strong>，占空比保持 <strong>1:10</strong>。</p>
+<p><strong>变量设置</strong>：设置以下光照时间梯度（总光照时长，即占空比中“光照”部分的累计时间）</p>
+<div class="pg-table"><table><colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th>水平</th>
+<th>T1</th>
+<th>T2</th>
+<th>T3</th>
+<th>T4</th>
+<th>T5</th>
+<th>T6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>光照时长</td>
+<td>0.5h</td>
+<td>1h</td>
+<td>2h</td>
+<td>4h</td>
+<td>6h</td>
+<td>8h</td>
+</tr>
+</tbody></table></div>
+<p>光照时长选择来源：</p>
+<ol type="1">
+<li><p>原始文献中<strong>空间激活</strong>使用的时长（1 h脉冲红光）</p></li>
+<li><p>原始文献中<strong>穿透组织模型(分别为小鼠头骨和皮肤)</strong>使用的时长（2 h, 5 μW cm⁻²）</p></li>
+<li><p><strong>光照时间越长，积累的 DsRed 越多，但不会无限增加</strong>——因为启动子活性会饱和、mRNA 会降解、蛋白积累会达到平台。（<strong>DsRed 蛋白非常稳定，一旦产生，不会很快降解。</strong>）（转录响应在早期变化快，后期逐渐饱和。平台附近再加密采样，收益很低。）</p></li>
+</ol>
+<p><strong>实验步骤</strong>：菌液准备、分装、孵育条件与第一阶段完全相同。唯一区别在于<strong>光照时间</strong>：在孵育开始时启动光照程序，根据上表为每个孔设置不同的总光照时长，其余时间保持黑暗。孵育结束后测量OD₆₀₀和DsRed荧光，归一化方式同上。</p>
+<p><strong>判断标准</strong>：绘制<strong>归一化荧光 vs. 光照时间</strong>的<strong>折线图</strong>。选择<strong>荧光达到平台期（即继续延长光照不再显著增加表达）的最短时间</strong>作为“最优光照时间”。这既能保证最大表达量，又能最小化总光剂量，降低膀胱组织的光毒性风险。</p>
+<h4 id="model-x-5">第三阶段：最适光强</h4>
+<p><strong>固定条件</strong>：使用第一、二阶段确定的<strong>最优波长</strong>和<strong>最优光照时间</strong>，占空比保持 <strong>1:10</strong>。</p>
+<p><strong>变量设置</strong>：pREDawn 的剂量-响应曲线呈<strong>倒U型</strong>（在8 μW cm⁻²达到峰值后，更高光强下荧光下降约20%），因此光强梯度必须<strong>覆盖峰值两侧</strong>，而非均匀分布。</p>
+<div class="pg-table"><table><colgroup>
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+</colgroup>
+<thead>
+<tr>
+<th>水平</th>
+<th>L1</th>
+<th>L2</th>
+<th>L3</th>
+<th>L4</th>
+<th>L5</th>
+<th>L6</th>
+<th>L7</th>
+<th>L8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>光强 (μW cm⁻²)</td>
+<td>0（黑暗）</td>
+<td>0.5</td>
+<td>1.5</td>
+<td>3</td>
+<td>5</td>
+<td>8</td>
+<td>12</td>
+<td>20</td>
+</tr>
+</tbody></table></div>
+<p>光强设置来源：</p>
+<ol type="1">
+<li><p><strong>I₅₀（半最大光强）附近</strong>（原始文献 I₅₀ = 1.5 ± 0.2 μW cm⁻²）</p></li>
+<li><p>12、20 用来确认“过峰值后是否下降”，即用于判断趋势</p></li>
+<li><p>8为原始文献报道的<strong>峰值强度</strong>（约77倍诱导）</p></li>
+</ol>
+<p>（ 摘自原文：对于 pREDawn-DsRed（图1e），报告基因表达随红光增强而增加，其 I50 为 (1.5 ± 0.2) μW cm–2，在 8 μW cm–2 时表达增幅可达约 77 倍。在更高光强下，DsRed 荧光下降约 20%。与对这两个质粒的初步评估一致（见图1c），pREDawn-DsRed 在红光下驱动的最大表达水平约为 pREDusk-DsRed 在黑暗中的最大表达水平的 7.4 倍。 ）</p>
+<p><strong>实验步骤</strong>：菌液准备、分装同上。孵育开始时，根据上表为每个孔设置<strong>不同的有效光强</strong>（占空比平均后的强度）。孵育18小时后测量OD₆₀₀和DsRed荧光，归一化并扣除背景。</p>
+<p><strong>判断标准</strong>：绘制<strong>归一化荧光 vs. 光强</strong>的<strong>折线图</strong>（预期呈倒U型）。<strong>峰值对应的光强</strong>即为“最优光强”。如果峰值平台较宽（例如在6–10 μW cm⁻²之间荧光差异不显著），可选择<strong>平台左侧的强度</strong>作为最终工作光强，以进一步降低光剂量。</p>
+<p>原始文献折线图：</p>
+<figure class="pg-figure"><img src="../assets/img/model-1.png" alt="原始文献折线图" loading="lazy"></figure>
+<p>原始文献注解：</p>
+<p>（d） 细菌 培养了含有pREDusk-Ds红质粒的植物 同时暴露于不同强度的间歇性红光 以及1：1、1：3或1：10的工作周期。孵育后，培养物中的 <em>Ds</em>Red 报告荧光被归一态化 通过培养物在600纳米波长下的光学密度。图已归一化 达到1：10工作比下获得的最大值。（e） 使用 1：10占空比，携带以下一类细菌对红光的反应 探测了 pREDusk-Ds 红（圆圈）或 pREDawn-Ds 红（钻石）。</p>
+<p>图被归一化为最大值 pREDawn-Ds Red 配置的其中。（d和e）中的数据表示 三个生物复制品的平均± S.D.。</p>
+<h4 id="model-x-6">名词注解：</h4>
+<ol type="1">
+<li><p>空载体（MCS）</p></li>
+<li><p>OD₆₀₀（光学密度，Optical Density）：把荧光强度除以同一孔的 OD₆₀₀，得到单位菌体表达量：归一化荧光= OD₆₀₀/​荧光强度​</p></li>
+</ol>
+<p>（荧光总量受菌量影响。A 孔荧光高，可能只是菌多，不代表启动子更强。除以 OD₆₀₀ 后，比较的是“每个细菌平均表达多少报告蛋白”，这才是启动子活性/诱导强度的指标。）</p>
+<p>（<strong>注意</strong>：还要扣除<strong>空载体对照</strong>的背景荧光，再除以 OD₆₀₀，得到特异性归一化信号。）</p>
+<ol start="3" type="1">
+<li><p>诱导倍数：诱导条件下的归一化荧光相对于<strong>黑暗对照</strong>的倍数。</p></li>
+</ol>
+<p>诱导倍数= (诱导组荧光/ OD₆₀₀​)扣背景​​/(黑暗组荧光/ OD₆₀₀​)扣背景</p>
+<p>（或简化为诱导倍数=诱导组归一化荧光/黑暗组归一化荧光​）</p>
+<ol start="4" type="1">
+<li><p>背景泄露：在<strong>没有诱导光（黑暗）</strong> 的条件下，报告基因仍然有基础表达。</p></li>
+</ol>
+<p>（<strong>实验中测量</strong>：黑暗对照孔的归一化荧光减去空载体背景，就是本底泄漏。诱导倍数必须以此作为分母。）</p>
+<ol start="5" type="1">
+<li><p>占空比：在一个光暗周期中，<strong>光照时间占总周期的比例</strong></p></li>
+</ol>
+<p>占空比= <em>t</em>光​​/（<em>t</em>光​+<em>t</em>暗​）</p>
+<p>（例如原始文献常用 <strong>1:10 占空比</strong>：光照 20 s，黑暗 180 s，周期 200 s，占空比 = 20/200 = <strong>10%</strong>。）</p>
+<p><strong>（用间歇光</strong>：持续光照可能产生光毒性、影响细菌生长。1:10 占空比被证明在测试范围内<strong>不显著影响生长</strong>，同时仍能有效诱导。）</p>
+<ol start="6" type="1">
+<li><p>I₅₀（半最大响应强度）：在剂量-响应曲线中，达到<strong>最大诱导效应一半</strong>时所需的光强。（I₅₀ 反映系统<strong>灵敏度</strong>。I₅₀ 越低，达到半最大表达所需光越弱。）</p></li>
+</ol>
+<p>（<strong>I₅₀ 用于定位曲线拐点、评估灵敏度</strong>）</p>
+<p>（pREDawn 原始文献报道：<span class="math inline"><em>I</em><sub>50</sub> = 1.5 ± 0.2 <em>μ</em><em>W</em>/<em>c</em><em>m</em><sup>2</sup></span>）</p>
+<ol start="7" type="1">
+<li><p>归一化：广义上指把原始数据按某个基准缩放，使不同样本/批次可比。</p></li>
+</ol>
+<p>（本实验中的运用：</p>
+<ol type="1">
+<li><p><strong>OD₆₀₀ 归一化</strong>：荧光/OD₆₀₀，消除菌量差异；</p></li>
+<li><p><strong>背景扣除</strong>：减去空载体对照的自发荧光；</p></li>
+<li><p><strong>诱导倍数归一化</strong>：除以黑暗对照，得到相对诱导强度。</p></li>
+</ol>
+<p>）</p>
+<h4 id="model-x-7">参考文献：</h4>
+<div class="pg-refs">
+<p>[1] <a href="https://pubs.acs.org/asbcd6/article/11/10/3354/576534/Optogenetic-Control-of-Bacterial-Expression-by-Red">光遗传控制 红色细菌表达 光 |ACS合成生物学 |ACS出版物</a>（前文所提原始文献）</p>
+<p>[2] <a href="https://link.springer.com/protocol/10.1007/978-1-0716-3658-9_26">红光和蓝光对细菌基因表达的多模态调控 |施普林格自然链接</a>（实验步骤参考）</p>
+</div>
+<h3 id="model-cxcl9">CXCL9 与膀胱癌免疫浸润的相关性分析</h3>
+<p class="pg-meta">干实验说明　｜　GEPIA2 / TIMER2.0　｜　TCGA-BLCA</p>
+<p class="pg-meta">日期：2026-12-18</p>
+<h4 id="model-x-8">一、分析目的</h4>
+<p>CXCL9（MIG）是一种受 IFN-γ 诱导的 CXC 趋化因子，通过与其受体 CXCR3 结合，招募 CD8⁺ T 细胞和 NK 细胞进入肿瘤组织[4, 7]。在膀胱癌中，CXCL9 的高表达与 CD8⁺ T 细胞浸润及更好的生存预后相关[5]。本项目的治疗设想是：用工程化大肠杆菌在膀胱内局部递送 CXCL9，把 CXCR3⁺ 的杀伤性免疫细胞“招”到肿瘤部位，杀伤肿瘤细胞、防止术后复发。</p>
+<p>在开展湿实验之前，本干实验先利用公共数据库回答一个前置问题：在人类膀胱癌组织中，CXCL9 的表达是否与细胞毒性免疫浸润正相关？为此，我们选取四个基因作为读出指标：CD8A（CD8⁺ T 细胞表面标志）、NKG7（NK 细胞与细胞毒性颗粒标志）、PRF1（穿孔素，杀伤执行分子）和 IFNG（干扰素-γ，免疫激活及 CXCL9 的上游诱导因子）。</p>
+<h4 id="model-x-9">二、数据与方法</h4>
+<h5 id="model-2-1">2.1　数据来源</h5>
+<p>数据来自癌症基因组图谱（TCGA）膀胱尿路上皮癌队列（TCGA-BLCA）[3]。GEPIA2 整合了 TCGA 肿瘤组织与 GTEx 正常组织的 RNA-seq 数据[1]，其中 TCGA-BLCA 共包含 404 例肿瘤样本和 28 例正常膀胱样本（TCGA 19 例 + GTEx 9 例）；本分析只使用肿瘤样本，n ≈ 400。TIMER2.0 同样基于 TCGA 转录组数据提供免疫细胞浸润与基因相关性分析[2]，可作为后续交叉验证的补充平台。</p>
+<h5 id="model-2-2">2.2　分析流程</h5>
+<p>在 GEPIA2 网站（gepia2.cancer-pku.cn）进入 Correlation Analysis 模块，按以下参数设置：Gene A = CXCL9（横轴）；Gene B 依次为 CD8A、NKG7、PRF1、IFNG（纵轴）；Dataset = BLCA；Correlation type = Pearson。每张散点图代表一次两两比较：每个点是一例膀胱癌患者的肿瘤样本，横坐标为 log2(CXCL9 TPM)，纵坐标为该肿瘤中 Gene B 的 log2(TPM) 表达量（GEPIA2 默认对表达量做 log2(TPM+1) 转换）。四张图按 Gene B 的先后顺序（CD8A、NKG7、PRF1、IFNG）拼成 2×2 面板，即图 1 的 A–D 四个子图。</p>
+<h5 id="model-2-3">2.3　统计指标说明</h5>
+<p>R 为 Pearson 相关系数，取值范围为 −1 至 1：R &gt; 0 表示两基因表达同向变化，R 的绝对值越接近 1 相关性越强。p 值为双侧检验的显著性水平。需要特别说明：GEPIA2 图上显示的“p-value = 0”只是网页的显示方式，并不代表 p 值真的等于 0，而是 p 值小到超出了显示精度；本报告统一写作 p &lt; 0.001，在答辩和写作中也应表述为“p &lt; 0.001”，不要说成“p 等于 0”。</p>
+<h4 id="model-x-10">三、结果</h4>
+<p class="pg-cap">表 1　CXCL9 与四个细胞毒性免疫标志物的共表达相关性（TCGA-BLCA，GEPIA2）</p>
+<div class="pg-table"><table><colgroup>
+<col style="width: 13%" />
+<col style="width: 9%" />
+<col style="width: 41%" />
+<col style="width: 7%" />
+<col style="width: 12%" />
+<col style="width: 13%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: center;"><strong>面板</strong></th>
+<th style="text-align: center;"><strong>Gene B</strong></th>
+<th style="text-align: left;"><strong>标志意义<br />
+（回答的问题）</strong></th>
+<th style="text-align: center;"><strong>R</strong></th>
+<th style="text-align: center;"><strong>相关强度</strong></th>
+<th style="text-align: center;"><strong>p 值</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">A（左上）</td>
+<td style="text-align: center;">CD8A</td>
+<td style="text-align: left;">CD8⁺ T 细胞表面标志<br />
+（有没有细胞浸润？）</td>
+<td style="text-align: center;">0.87</td>
+<td style="text-align: center;">很强</td>
+<td style="text-align: center;">&lt; 0.001</td>
+</tr>
+<tr>
+<td style="text-align: center;">B（右上）</td>
+<td style="text-align: center;">NKG7</td>
+<td style="text-align: left;">NK 细胞与细胞毒性颗粒标志<br />
+（是不是杀伤性细胞？）</td>
+<td style="text-align: center;">0.80</td>
+<td style="text-align: center;">强</td>
+<td style="text-align: center;">&lt; 0.001</td>
+</tr>
+<tr>
+<td style="text-align: center;">C（左下）</td>
+<td style="text-align: center;">PRF1</td>
+<td style="text-align: left;">穿孔素，杀伤执行分子<br />
+（有没有杀伤功能？）</td>
+<td style="text-align: center;">0.49</td>
+<td style="text-align: center;">中等</td>
+<td style="text-align: center;">&lt; 0.001</td>
+</tr>
+<tr>
+<td style="text-align: center;">D（右下）</td>
+<td style="text-align: center;">IFNG</td>
+<td style="text-align: left;">干扰素-γ，CXCL9 上游诱导因子<br />
+（是否免疫激活？）</td>
+<td style="text-align: center;">0.65</td>
+<td style="text-align: center;">中强</td>
+<td style="text-align: center;">&lt; 0.001</td>
+</tr>
+</tbody></table></div>
+<p>由表 1 与图 1 可见，四组比较均为正相关，且均达到统计学显著水平（p &lt; 0.001）。其中 CXCL9 与 CD8A 的相关性最强（R = 0.87），与 NKG7 次之（R = 0.80），与 IFNG 为中等偏强（R = 0.65），与 PRF1 为中等强度（R = 0.49）。从散点分布看，四张图中的点云均呈左下到右上的走向，即 CXCL9 高表达的肿瘤往往同时高表达相应的免疫标志物。</p>
+<figure class="pg-figure"><img src="../assets/img/model-2.png" alt="图 1 CXCL9 与细胞毒性免疫标志物在膀胱癌中的共表达相关性（GEPIA2，TCGA-BLCA）" loading="lazy"><figcaption><strong>图 1　CXCL9 与细胞毒性免疫标志物在膀胱癌中的共表达相关性（GEPIA2，TCGA-BLCA）</strong></figcaption></figure>
+<p>注：n ≈ 400（TCGA-BLCA），Pearson 相关，p &lt; 0.001。CXCL9 表达与细胞毒性免疫浸润正相关。</p>
+<h4 id="model-x-11">四、讨论：为什么是这四个基因</h4>
+<p>这四个基因不是对同一件事的重复测量，而是同一条机制链上的四个不同节点：CXCL9 → 招募 CXCR3⁺ 细胞 → 杀伤肿瘤 → 防止复发。四个基因分别位于这条链的四个位置，各自回答一个不同的问题。</p>
+<p><strong>① CD8A｜有没有细胞浸润？（细胞表面标志 → 数量）　</strong>CXCL9 与 CD8A 的强相关（R = 0.87）说明 CXCL9 高的肿瘤中 CD8⁺ T 细胞确实“来了”，这是“招募”这一环最直接的证据。Eckstein 等[5]在 TCGA-BLCA（n = 407）中同样发现 CXCL9 与 CD8A 的表达强相关，并据此将 CXCL9、CD8A、CD3Z 高表达者归为“炎症型”肿瘤，其 5 年生存率更高。</p>
+<p><strong>② NKG7｜是不是杀伤性细胞？（NK 细胞 + 细胞毒性颗粒 → 谱系）　</strong>NKG7 是 NK 细胞和 CD8⁺ 效应 T 细胞细胞毒性颗粒中的标志蛋白，参与颗粒外排和靶细胞杀伤[6]。CXCL9 与 NKG7 的正相关（R = 0.80）提示 CXCL9 招募来的不只是 T 细胞——CXCR3 同样表达在 NK 细胞上，NK 细胞也是 CXCL9 趋化网络中的效应细胞。</p>
+<p><strong>③ PRF1｜有没有杀伤功能？（穿孔素 → 实际杀伤活性）　</strong>前两个基因只能说明“细胞在场”，PRF1 编码穿孔素，是细胞毒性颗粒中真正打孔杀伤肿瘤细胞的分子，代表“在场而且能杀”的功能层面。其相关性（R = 0.49）为中等强度，低于前两者，提示转录水平的协同并非一对一，可能受转录调控和细胞组成的影响，属于间接但重要的功能证据。</p>
+<p><strong>④ IFNG｜是不是免疫激活状态？（上游诱导因子 → 正反馈）　</strong>IFN-γ 是 CXCL9 的主要诱导因子之一[4]；反过来，CXCL9 招募来的 CXCR3⁺ 细胞（如 Th1 细胞、CD8⁺ T 细胞和 NK 细胞）又可分泌 IFN-γ，形成“IFN-γ → CXCL9 → 招募 IFN-γ⁺ 细胞 → 更多 CXCL9”的正反馈环。IFNG 与 CXCL9 的中强相关（R = 0.65）支持这一自放大回路在膀胱癌中确实存在。这一条最有价值——它提示在肿瘤局部补充 CXCL9，理论上可以撬动内源性的自我放大环路，而不是一次性给药。</p>
+<p>一句话概括：前三个基因证明“补 CXCL9 有用”（有细胞来、是杀伤性细胞、有杀伤分子），第四个基因证明“补 CXCL9 能自己放大”。这也是本项目采用膀胱内局部递送 CXCL9、而不必依赖反复灌注的理由之一。</p>
+<h4 id="model-x-12">五、局限性与结论</h4>
+<p>需要指出，本分析属于基于公共转录组数据的相关性分析，相关不等于因果：TCGA-BLCA 为组织 bulk RNA-seq，测量的是整个肿瘤组织的平均表达，既不能确定 CXCL9 由哪类细胞表达，也不能证明 CXCL9 与免疫浸润之间的因果方向；此外，TCGA-BLCA 以肌层浸润性膀胱癌为主，与本项目所针对的膀胱内灌注场景存在一定差异。因此，这些结果提供的是“值得一试”的依据，最终仍需在湿实验（如 MB49 原位模型、多色免疫组化）中验证。</p>
+<p>综上，在 TCGA-BLCA 队列（n ≈ 400）中，CXCL9 的表达与 CD8A（R = 0.87）、NKG7（R = 0.80）、PRF1（R = 0.49）、IFNG（R = 0.65）四个细胞毒性免疫标志物均呈显著正相关（p &lt; 0.001），即 CXCL9 表达与细胞毒性免疫浸润正相关。该结果为以 CXCL9 为效应分子的膀胱癌工程菌治疗策略提供了临床转录组层面的支持。</p>
+<h4 id="model-x-13">参考文献</h4>
+<div class="pg-refs">
+<p>[1] Tang Z, Kang B, Li C, Chen T, Zhang Z. GEPIA2: an enhanced web server for large-scale expression profiling and interactive analysis. Nucleic Acids Res, 2019, 47(W1): W556–W560. doi:10.1093/nar/gkz430.</p>
+<p>[2] Li T, Fu J, Zeng Z, Cohen D, Li J, Chen Q, et al. TIMER2.0 for analysis of tumor-infiltrating immune cells. Nucleic Acids Res, 2020, 48(W1): W509–W514. doi:10.1093/nar/gkaa407.</p>
+<p>[3] Robertson AG, Kim J, Al-Ahmadie H, Bellmunt J, Guo G, Cherniack AD, et al. Comprehensive molecular characterization of muscle-invasive bladder cancer. Cell, 2017, 171(3): 540–556.e25. doi:10.1016/j.cell.2017.09.007.</p>
+<p>[4] Tokunaga R, Zhang W, Naseem M, Puccini A, Berger MD, Soni S, et al. CXCL9, CXCL10, CXCL11/CXCR3 axis for immune activation — a target for novel cancer therapy. Cancer Treat Rev, 2018, 63: 40–47. doi:10.1016/j.ctrv.2017.11.007.</p>
+<p>[5] Eckstein M, Strissel P, Strick R, Weyerer V, Wirtz R, Pfannstiel C, et al. Cytotoxic T-cell-related gene expression signature predicts improved survival in muscle-invasive urothelial bladder cancer patients after radical cystectomy and adjuvant chemotherapy. J Immunother Cancer, 2020, 8(1): e000162. doi:10.1136/jitc-2019-000162.</p>
+<p>[6] Ng SS, De Labastida Rivera F, Yan J, Corvino D, Das I, Zhang P, et al. The NK cell granule protein NKG7 regulates cytotoxic granule exocytosis and inflammation. Nat Immunol, 2020, 21(10): 1205–1218. doi:10.1038/s41590-020-0758-6.</p>
+<p>[7] Mikucki ME, Fisher DT, Matsuzaki J, Skitzki JJ, Gaulin NB, Muhitch JB, et al. Non-redundant requirement for CXCR3 signalling during tumoricidal T-cell trafficking across tumour vascular checkpoints. Nat Commun, 2015, 6: 7458. doi:10.1038/ncomms8458.</p>
+</div>
+<h3 id="model-cxcl9-2">CXCL9 与膀胱癌患者生存预后的关系</h3>
+<p class="pg-meta">干实验说明（二）　｜　GEPIA2 生存分析（OS / DFS）　｜　TCGA-BLCA</p>
+<p class="pg-meta">日期：2026-12-18</p>
+<h4 id="model-x-14">一、分析目的</h4>
+<p>上一部分的相关性分析显示，在 TCGA-BLCA 中 CXCL9 的表达与 CD8A、NKG7、PRF1、IFNG 等细胞毒性免疫标志物正相关（R = 0.49–0.87），提示 CXCL9 较高的肿瘤伴有更多的细胞毒性免疫浸润。但“浸润多”是否等于“患者活得更久、更不容易复发”，还需要直接的生存数据来回答。本部分使用 GEPIA2 的 Survival Analysis 模块，在 TCGA-BLCA 队列中检验 CXCL9 表达水平与患者生存的关系。</p>
+<p>我们同时分析两个终点：总生存（Overall Survival，OS）与无病生存（Disease Free Survival，DFS）。对本项目而言，治疗终点是“术后防复发”，而不是单纯延长总生存，因此 DFS 与我们的适应症更对口，权重更高。需要先说明的是，本部分得到的是一个阴性结果：在 TCGA-BLCA 中，单基因 CXCL9 表达的高低与 OS、DFS 均无统计学显著关联。下面如实报告这一结果，并说明它的统计学含义、可能的生物学解释，以及它对项目设计的启示。</p>
+<h4 id="model-x-15">二、数据与方法</h4>
+<h5 id="model-2-1-2">2.1　数据来源</h5>
+<p>数据同上一部分：TCGA 膀胱尿路上皮癌队列（TCGA-BLCA）的 RNA-seq 表达与临床随访数据[1]，通过 GEPIA2（gepia2.cancer-pku.cn）的 Survival Analysis 模块完成分析[2]。GEPIA2 的生存分析只使用 TCGA 肿瘤样本；在 BLCA 队列中，具有生存随访信息的样本共 402 例。</p>
+<h5 id="model-2-2-2">2.2　分析流程</h5>
+<p>在 GEPIA2 网站进入 Expression DIY → Survival Analysis，参数设置为：Gene = CXCL9；Dataset = BLCA；Group Cutoff = Median；Survival 分别选择 Overall Survival（OS）与 Disease Free Survival（DFS），共做两遍。GEPIA2 按 CXCL9 表达量的中位数将 402 例患者分为两组：高表达组（红线）n = 201，低表达组（蓝线）n = 201。对每组的比较，GEPIA2 同时给出 log-rank 检验的 p 值和 Cox 比例风险模型的风险比 HR(high) 及其 p 值。</p>
+<h5 id="model-2-3-2">2.3　图形与统计量说明</h5>
+<p>（1）如何读 Kaplan-Meier 曲线。横轴为随访时间（月）；纵轴为仍处于“未发生事件”状态的患者比例（即生存率，0–1）。曲线每向下走一格，代表该时间点有患者发生了事件（OS 的事件是任何原因死亡；DFS 的事件是疾病复发或死亡，先发生哪一个就算哪一个）；曲线上的小竖线“+”为删失（censored），表示该时间点有患者失访，或研究结束时仍未发生事件；曲线两侧的虚线为 95% 置信区间；两条线分得越开，两组的预后差异越大。</p>
+<p>（2）三个统计量。① Logrank p：log-rank 检验直接比较两条曲线整体上有没有统计学显著差异，不要求风险比恒定；p &lt; 0.05 表示两组生存曲线有显著差异，p ≥ 0.05 则不能拒绝“两组曲线没有差别”的零假设。② HR(high)：风险比（Hazard Ratio），高 CXCL9 组相对于低 CXCL9 组在任意时刻发生事件的瞬时风险之比；HR = 1 表示两组风险相同，HR &lt; 1 表示高表达组风险更低，HR &gt; 1 表示高表达组风险更高。③ p(HR)：上述 HR 是否显著偏离 1，来自 Cox 比例风险模型。</p>
+<p>（3）Logrank p 与 p(HR) 的区别。log-rank 检验无需假设风险比恒定，直接比较两条曲线；HR 与 p(HR) 来自 Cox 模型，假设风险比随时间恒定，回答的是“风险差多少、这个差可不可靠”。两者通常一致；如果两条曲线交叉（先高后低），则可能不一致。本分析中两个检验均不显著，结论一致。</p>
+<p>最后要注意措辞：p 不显著只能说“没有足够证据说明两组不同”，不等于“证明两组完全一样”。答辩时应用前一种说法。</p>
+<h4 id="model-x-16">三、结果</h4>
+<p class="pg-cap">表 1　CXCL9 表达与膀胱癌患者生存预后（GEPIA2，TCGA-BLCA，n = 402）</p>
+<div class="pg-table"><table><colgroup>
+<col style="width: 18%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 10%" />
+<col style="width: 17%" />
+<col style="width: 26%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: center;"><strong>终点</strong></th>
+<th style="text-align: center;"><strong>Logrank p</strong></th>
+<th style="text-align: center;"><strong>HR(high)</strong></th>
+<th style="text-align: center;"><strong>p(HR)</strong></th>
+<th style="text-align: center;"><strong>n（高 / 低）</strong></th>
+<th style="text-align: center;"><strong>结论</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">总生存（OS）</td>
+<td style="text-align: center;">0.75</td>
+<td style="text-align: center;">0.95</td>
+<td style="text-align: center;">0.74</td>
+<td style="text-align: center;">201 / 201</td>
+<td style="text-align: center;">无显著差异</td>
+</tr>
+<tr>
+<td style="text-align: center;">无病生存（DFS）</td>
+<td style="text-align: center;">0.69</td>
+<td style="text-align: center;">0.94</td>
+<td style="text-align: center;">0.70</td>
+<td style="text-align: center;">201 / 201</td>
+<td style="text-align: center;">无显著差异</td>
+</tr>
+</tbody></table></div>
+<p>由表 1 与图 1 可见，CXCL9 高表达组与低表达组的生存曲线在整个随访期内高度重叠：OS 的 Logrank p = 0.75、HR(high) = 0.95、p(HR) = 0.74；DFS 的 Logrank p = 0.69、HR(high) = 0.94、p(HR) = 0.70。两个终点、两个检验均不显著，HR 均接近 1（高表达组的风险仅低 5%–6%，差异落在随机波动范围内）。因此，在 TCGA-BLCA 中，按中位数二分的 CXCL9 表达水平与患者的总生存和无病生存均无统计学显著关联，“CXCL9 高表达的患者生存更好”这一假设在本队列中不成立。这是一个阴性结果，我们如实报告，不把它包装成“保护趋势”。</p>
+<figure class="pg-figure"><figure class="pg-figure-item"><img src="../assets/img/model-3.png" alt="（A）总生存（Overall Survival，OS）" loading="lazy"><figcaption>（A）总生存（Overall Survival，OS）</figcaption></figure><figure class="pg-figure-item"><img src="../assets/img/model-4.png" alt="（B）无病生存（Disease Free Survival，DFS）" loading="lazy"><figcaption>（B）无病生存（Disease Free Survival，DFS）</figcaption></figure><figcaption><strong>图 1　CXCL9 表达与膀胱癌患者总生存（A）及无病生存（B）的 Kaplan-Meier 曲线</strong></figcaption></figure>
+<p>注：GEPIA2，TCGA-BLCA（n = 402）；按 CXCL9 表达中位数分组，高表达组 n = 201（红线），低表达组 n = 201（蓝线）；虚线为 95% 置信区间，“+”为删失。A：Logrank p = 0.75，HR(high) = 0.95，p(HR) = 0.74；B：Logrank p = 0.69，HR(high) = 0.94，p(HR) = 0.70。</p>
+<h4 id="model-x-17">四、为什么是阴性结果</h4>
+<p>阴性结果不等于分析失败，也不等于 CXCL9 与免疫无关。至少可以从以下四个层面理解。</p>
+<p><strong>① 队列异质性：分期效应淹没了信号。　</strong>TCGA-BLCA 是一个异质性很大的队列，非肌层浸润性（NMIBC）与肌层浸润性（MIBC）以及不同分期分级的患者混在一起。用中位数一刀切成 201/201 两组，CXCL9 的预后信号可能被强烈的分期效应淹没。作为对照，文献中细胞毒性 T 细胞相关的基因特征（多基因 signature）确实能够预测肌层浸润性膀胱癌（MIBC）患者根治性膀胱切除术后的生存[3]——但那是多基因 signature、且限定在 MIBC 人群，而不是单基因的中位切分。</p>
+<p><strong>② CXCL9 是双刃剑。　</strong>CXCL9 不仅招募细胞毒性 T 淋巴细胞（CTL）和 NK 细胞杀伤肿瘤，也能招募调节性 T 细胞（Treg）、肿瘤相关巨噬细胞（TAM）、髓系来源的抑制细胞（MDSC）等免疫抑制性细胞[4–6]；CXCR3 及其配体在肿瘤中的作用本身就有“抑制”与“促进”的双重性[5]。因此，“促免疫”与“促抑制”的净效应在整体水平上相互抵消、表现为与生存无关，在生物学上是完全可能的。</p>
+<p><strong>③ bulk 组织水平 ≠ 局部空间梯度。　</strong>GEPIA2 的单基因中位切分衡量的是“整个肿瘤组织 CXCL9 的平均水平”——bulk RNA-seq 是各种细胞、各个区域表达的混合平均。而 CXCL9 起效靠的是局部浓度梯度：效应细胞需要顺着梯度从血管内穿出、迁移到肿瘤巢内。平均水平的差异会掩盖空间分布的差异，bulk 数据无法告诉我们“哪里高、哪里低”。</p>
+<p><strong>④ 适应症不匹配。　</strong>TCGA-BLCA 是未经治疗的原发肿瘤队列，而本项目的适应症是经尿道膀胱肿瘤电切术后的创缘防复发，两者的疾病阶段、免疫背景与治疗干预都不同。原发肿瘤中 CXCL9 表达高低所反映的预后意义，不一定能代表在术后创缘局部补充 CXCL9 的效果。</p>
+<h4 id="model-x-18">五、阴性结果其实强化了设计</h4>
+<p>这是本部分最重要的一点。假设“肿瘤整体 CXCL9 水平高”就能让患者活得更久，那么最简单的方案就是把 CXCL9 全身给药拉高，而不需要工程菌；但本分析提示：整体水平高 ≠ 结局好。也就是说，真正缺的可能不是“更多的 CXCL9”，而是“在正确的时间、正确的位置，有正确浓度的 CXCL9”。而这恰恰对应本方案的三个设计：</p>
+<p class="pg-cap">表 2　三个设计分别回答“正确的时间、位置和浓度”中的哪一环</p>
+<div class="pg-table"><table><colgroup>
+<col style="width: 32%" />
+<col style="width: 65%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: center;"><strong>设计</strong></th>
+<th style="text-align: left;"><strong>回答什么</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">膀胱灌注 + 创缘黏附</td>
+<td style="text-align: left;">位置——只在原发灶创缘，不进入全身</td>
+</tr>
+<tr>
+<td style="text-align: center;">光控表达</td>
+<td style="text-align: left;">时空——只在被照射的区域表达</td>
+</tr>
+<tr>
+<td style="text-align: center;">光控裂解 / 可撤除</td>
+<td style="text-align: left;">时间——用完即撤，避免慢性炎症把 T 细胞耗竭</td>
+</tr>
+</tbody></table></div>
+<aside class="pg-box pg-box-note"><p>
+<tr>
+<th style="text-align: left;"><strong>表述边界｜</strong>这是一个假说，不是被这组数据证明的结论。阴性结果只能削弱“整体提高 CXCL9 就够”这个选项，不能证明“局部给药有效”。写作和答辩时要说“这组数据提示……”，不能说“数据证明……”。</p></aside>
+<h4 id="model-x-19">六、结论</h4>
+<p>在 TCGA-BLCA 队列（n = 402；按 CXCL9 表达中位数分为高、低表达组各 201 例）中，CXCL9 表达水平与患者的总生存（Logrank p = 0.75；HR(high) = 0.95，p(HR) = 0.74）及无病生存（Logrank p = 0.69；HR(high) = 0.94，p(HR) = 0.70）均无统计学显著关联。这是一个阴性结果：单基因、组织整体水平的 CXCL9 表达不足以预测膀胱癌患者的生存。它与上一部分“CXCL9 与细胞毒性免疫浸润正相关”并不矛盾——相关性分析说明 CXCL9 是免疫浸润的伴随标志，生存分析则说明“整体水平高”不等于“临床获益”。两者合起来，恰恰提示本项目的策略应当是“在正确的位置、时间和浓度上补充 CXCL9”：膀胱内灌注、光控表达、可控裂解，而不是单纯把全身 CXCL9 的浓度拉高。</p>
+<h4 id="model-x-20">参考文献</h4>
+<div class="pg-refs">
+<p>[1] Robertson AG, Kim J, Al-Ahmadie H, Bellmunt J, Guo G, Cherniack AD, et al. Comprehensive molecular characterization of muscle-invasive bladder cancer. Cell, 2017, 171(3): 540–556.e25. doi:10.1016/j.cell.2017.09.007.</p>
+<p>[2] Tang Z, Kang B, Li C, Chen T, Zhang Z. GEPIA2: an enhanced web server for large-scale expression profiling and interactive analysis. Nucleic Acids Res, 2019, 47(W1): W556–W560. doi:10.1093/nar/gkz430.</p>
+<p>[3] Eckstein M, Strissel P, Strick R, Weyerer V, Wirtz R, Pfannstiel C, et al. Cytotoxic T-cell-related gene expression signature predicts improved survival in muscle-invasive urothelial bladder cancer patients after radical cystectomy and adjuvant chemotherapy. J Immunother Cancer, 2020, 8(1): e000162. doi:10.1136/jitc-2019-000162.</p>
+<p>[4] Ding Q, Lu P, Xia Y, Ding S, Fan Y, Li X, et al. CXCL9: evidence and contradictions for its role in tumor progression. Cancer Med, 2016, 5(11): 3246–3259. doi:10.1002/cam4.934.</p>
+<p>[5] Russo E, Santoni A, Bernardini G. Tumor inhibition or tumor promotion? The duplicity of CXCR3 in cancer. J Leukoc Biol, 2020, 108(2): 673–685. doi:10.1002/JLB.5MR0320-205R.</p>
+<p>[6] Nazari A, Ahmadi Z, Hassanshahi G, Abbasifard M, Taghipour Z, Falahati-Pour SK, et al. Effective treatments for bladder cancer affecting CXCL9/CXCL10/CXCL11/CXCR3 axis: a review. Oman Med J, 2020, 35(2): e103. doi:10.5001/omj.2020.21.</p>
+</div>
+    <h3 id="model-plasmid-construction"><strong>质粒构建</strong>　Plasmid Construction</h3>
+<p class="pg-meta">从项目思路到两条 13 kb 质粒：设计逻辑、迭代记录与逐段序列溯源</p>
+<p class="pg-meta">页面版本 v1.1　·　2026-12-18　·　对应工程版本 v7.0　·　文内坐标均为 1-based 闭区间</p>
+<p>术后膀胱灌注，是这个项目的主线。把工程化的 EcN 灌进膀胱，让它附着在膀胱壁上；用 660 nm 红光命令它分泌 CXCL9，把免疫细胞召回到原肿瘤部位；用生物发光成像（BLI）看肿瘤在哪、有多大；治疗结束后，再用光或 aTc 把菌裂解掉——既应对突发情况，也避免工程菌残留。这一页记录这些想法怎样落到 DNA 上：<strong>两条全长 13 kb 的质粒、五个功能模块</strong>，以及每一段序列从哪条记录、哪一段坐标来。</p>
+<div class="pg-table pg-cards"><table><colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: center;"><p><strong>2</strong></p>
+<p><strong>条质粒</strong></p>
+<p>蓝光版 · aTc 版</p></th>
+<th style="text-align: center;"><p><strong>5</strong></p>
+<p><strong>个功能模块</strong></p>
+<p>骨架 · 黏附 · 治疗 · 裂解 · 报告</p></th>
+<th style="text-align: center;"><p><strong>15</strong></p>
+<p><strong>项序列来源</strong></p>
+<p>10 数据库 · 2 质粒页 · 3 自主设计</p></th>
+<th style="text-align: center;"><p><strong>27 bp</strong></p>
+<p><strong>两条质粒的全长差</strong></p>
+<p>只差一个裂解触发器</p></th>
+</tr>
+</thead>
+<tbody>
+</tbody></table></div>
+<p class="pg-meta">本页：01 设计思路　·　02 质粒总览　·　03 模块拆解　·　04 迭代记录　·　05 序列溯源　·　06 下一步　·　参考文献</p>
+<h4 id="model-01">01 设计思路：四个需求，五个模块</h4>
+<p>项目的治疗场景在膀胱里。膀胱癌术后，原肿瘤部位有残余病灶和创面，复发是主要风险。我们的设想是：术后把工程化 EcN 灌注进膀胱，让它附着在膀胱壁（尤其是原肿瘤部位）；用 660 nm 红光触发它分泌趋化因子 CXCL9，CXCL9 沿浓度梯度招募 CXCR3⁺ 的免疫细胞（CD8⁺ T 细胞、NK 细胞等）到局部，产生抗肿瘤免疫，从而压住残余肿瘤的生长、降低复发；治疗过程中用 BLI 观察肿瘤的位置和大小，判断免疫反应是否有效；治疗结束后启动裂解，把工程菌清除——既是应对突发情况的安全阀，也避免工程菌在膀胱内长期残留。</p>
+<p>把这段思路翻译成质粒，要回答五个问题（表 1）：如何让菌留得住、如何让药按需出现、如何让效果看得见、如何让菌退得出，以及如何把这一切装进一条能稳定传代的质粒。前四个是生物学需求，最后一个是载体工程。</p>
+<p class="pg-cap"><strong>表 1　从四个临床需求到五个质粒模块</strong></p>
+<div class="pg-table"><table><colgroup>
+<col style="width: 17%" />
+<col style="width: 30%" />
+<col style="width: 51%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>需求（临床问题）</strong></th>
+<th style="text-align: left;"><strong>质粒里的回答</strong></th>
+<th style="text-align: left;"><strong>落在哪个模块 · 关键元件</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><p><strong>留得住</strong></p>
+<p><strong>膀胱灌注后会被尿流冲刷</strong></p></td>
+<td style="text-align: left;">组成型黏附，灌注后即刻开始，不依赖光照</td>
+<td style="text-align: left;">黏附模块：J23106 + B0034 → fimH（903 bp）→ rrnB T1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><p><strong>可控</strong></p>
+<p><strong>只在需要的时间、需要的位置给药</strong></p></td>
+<td style="text-align: left;">660 nm 红光解除阻遏，CXCL9 才表达</td>
+<td style="text-align: left;">治疗模块：pREDawn → λ pR → pelB–CXCL9–6×His（396 bp）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><p><strong>看得见</strong></p>
+<p><strong>肿瘤在哪、多大；菌在哪、多少</strong></p></td>
+<td style="text-align: left;">肿瘤细胞与工程菌各有一套 luc 信号</td>
+<td style="text-align: left;">报告模块：J23106 + B0034 → luc（1653 bp）→ rrnB T1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><p><strong>退得出</strong></p>
+<p><strong>突发情况能停；治完不留菌</strong></p></td>
+<td style="text-align: left;">两套触发器都能随时启动 λ SRRz</td>
+<td style="text-align: left;">裂解模块：λ SRRz（1338 bp）× [P_EL222 或 P_LtetO-1]</td>
+</tr>
+<tr>
+<td style="text-align: left;"><p><strong>装得下、传得稳</strong></p>
+<p><strong>单质粒、低负担</strong></p></td>
+<td style="text-align: left;">低拷贝骨架 + KanR 筛选，全部模块在一条质粒上</td>
+<td style="text-align: left;">骨架：p15A ori（922 bp）+ KanR（981 bp）</td>
+</tr>
+</tbody></table></div>
+<p>这里有一个容易被忽略的顺序问题：黏附必须早于治疗。临床膀胱灌注一般留置 1–2 h（BCG 的常规用法是 2 h），菌必须在这段时间里完成附着；而治疗用的 660 nm 红光要等菌附着之后才照。因此我们把黏附模块锁成组成型——不照光也表达；光控只留给 CXCL9。治疗结束后才轮到裂解模块，而裂解另设两套触发器（§04.3）。</p>
+<h4 id="model-02-13-kb">02 质粒总览：两条 13 kb，只差一个触发器</h4>
+<p>v7.0 的最终产物是两条质粒（图 1、图 2）。命名按「开关—效应—标记—治疗—黏附—报告」的顺序写：pEL222-SRRz-KanR-CXCL9-FimH-luc，13,028 bp，pEL222 指 450 nm 蓝光裂解版；pTet-SRRz-KanR-CXCL9-FimH-luc，13,001 bp，pTet 指 aTc 裂解版。两条质粒除裂解触发器外完全一致——同骨架、同治疗模块、同黏附模块、同报告模块，连 λ SRRz 效应盒也相同（表 2）。全长只差 27 bp，这 27 bp 就是本页的核心对照变量：后续无论谁裂解更快、泄漏更低，原因都只能在触发器里找。</p>
+<figure class="pg-figure"><img src="../assets/img/plasmid-1.png" alt="图 1 pEL222-SRRz-KanR-CXCL9-FimH-luc（13,028 bp）｜450 nm 蓝光裂解版" loading="lazy"><figcaption><strong>图 1　</strong>pEL222-SRRz-KanR-CXCL9-FimH-luc（13,028 bp）｜450 nm 蓝光裂解版</figcaption></figure>
+<p><strong>怎么读图 1｜</strong>从 12 点方向顺时针：EL222 → λ SRRz 效应盒 → p15A ori → KanR → pelB–CXCL9–6×His → cI → DrHO → DrF1 → FixJ → fimH → luc，最后回到驱动 EL222 的 J23106–B0034。两条质粒的差别只在 12 点方向：蓝光版是 EL222 + P_EL222，aTc 版换成 TetR + P_LtetO-1，其余元件与顺序完全相同。</p>
+<figure class="pg-figure"><img src="../assets/img/plasmid-2.png" alt="图 2 pTet-SRRz-KanR-CXCL9-FimH-luc（13,001 bp）｜aTc 裂解版" loading="lazy"><figcaption><strong>图 2　</strong>pTet-SRRz-KanR-CXCL9-FimH-luc（13,001 bp）｜aTc 裂解版</figcaption></figure>
+<p>注：两图均由 Benchling 导出，标出主要元件、转录方向与限制性内切酶位点；图内数字为质粒自身的 bp 标尺。</p>
+<p class="pg-cap"><strong>表 2　质粒组成（p15A 复制起点 + KanR 抗性 + 红光治疗模块 + BLI 报告基因）</strong></p>
+<div class="pg-table"><table><colgroup>
+<col style="width: 15%" />
+<col style="width: 42%" />
+<col style="width: 42%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>项目</strong></th>
+<th style="text-align: left;"><p><strong>pEL222-SRRz-KanR-CXCL9-FimH-luc</strong></p>
+<p><strong>（450 nm 蓝光裂解）</strong></p></th>
+<th style="text-align: left;"><p><strong>pTet-SRRz-KanR-CXCL9-FimH-luc</strong></p>
+<p><strong>（aTc 裂解）</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>长度</strong></td>
+<td style="text-align: left;">13,028 bp</td>
+<td style="text-align: left;">13,001 bp</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>裂解调控模块</strong></td>
+<td style="text-align: left;">J23106+B0034 → EL222（225 aa，E. litoralis 天然基因）→ rrnB T1 → P_EL222 / pBlind → λ SRRz → rrnB T1</td>
+<td style="text-align: left;">J23106+B0034 → TetR（207 aa，Tn10 class B）→ rrnB T1 → P_LtetO-1 → λ SRRz → rrnB T1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>裂解效应基因</strong></td>
+<td style="text-align: left;">λ SRRz 盒，NC_001416.1 45090–46427（1338 bp）：S 107 aa / R 158 aa / Rz 153 aa / Rz1 60 aa，含天然 5′ UTR</td>
+<td style="text-align: left;">同左（两质粒除裂解触发器外完全一致，作为并列对照）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><p><strong>治疗模块</strong></p>
+<p><strong>（660 nm 红光）</strong></p></td>
+<td style="text-align: left;">pREDawn 回路（Addgene 188971/188978，26–5425 区段）：lacIq → DrHO 198 aa + DrF1（DrBphP 光敏模块-FixL）751 aa + FixJ 205 aa；FixK2 → cI 248 aa（含 ssrA LVA 标签）；λ pR → pelB-CXCL9-6xHis 131 aa（E. coli 密码子优化）</td>
+<td style="text-align: left;">同左</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>黏附模块</strong></td>
+<td style="text-align: left;">J23106+B0034 → fimH 300 aa（E. coli K-12 MG1655 天然基因 NC_000913.3 4548808–4549710，保留自身信号肽）→ rrnB T1</td>
+<td style="text-align: left;">同左</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>BLI 报告基因</strong></td>
+<td style="text-align: left;">J23106+B0034 → luc 550 aa（萤火虫荧光素酶，U66309.1 108–1760）→ rrnB T1</td>
+<td style="text-align: left;">同左</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>复制起点</strong></td>
+<td style="text-align: left;">p15A ori（922 bp，pZA3 骨架 U66309 1884–2805）</td>
+<td style="text-align: left;">同左</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>抗性标记</strong></td>
+<td style="text-align: left;">KanR：pUC4K（X06404.1 720–1700）Tn903 aph 盒，271 aa，含自身启动子</td>
+<td style="text-align: left;">同左</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>终止子</strong></td>
+<td style="text-align: left;">rrnB T1 × 6（各表达盒后一个）+ pREDawn 自带 T7 / T7Te / rrnB T1</td>
+<td style="text-align: left;">同左</td>
+</tr>
+</tbody></table></div>
+<p>注：早期讨论稿中的「BIL」统一写作「BLI」；Addgene #188971 为 pREDawn-MCS，#188978 为 pREDawn-AmpR-MCS。表中各元件的完整出处、坐标与验证见 §05 与表 6。</p>
+<h4 id="model-03">03 模块拆解：每一段序列做什么、从哪来</h4>
+<p>这一节按「骨架 → 黏附 → 治疗 → 裂解 → 报告 → 终止子」的顺序拆开。每个元件回答三件事：做什么、长什么样（长度、坐标、产物）、从哪来（序列出处与验证）。完整台账见表 6。</p>
+<figure class="pg-figure"><img src="../assets/img/plasmid-3.png" alt="图 3 基因线路示意：三条诱导线路与两条组成型线路（裂解 A / B 二选一）" loading="lazy"><figcaption><strong>图 3　</strong>基因线路示意：三条诱导线路与两条组成型线路（裂解 A / B 二选一）</figcaption></figure>
+<p>注：各步的分子细节见 §03.3 与 §03.4；图中 ⊣ 表示抑制。</p>
+<h5 id="model-03-1-p15a-ori-kanr">03.1　骨架：p15A ori + KanR</h5>
+<p>骨架只解决两件事：质粒在 EcN 里维持多少拷贝、怎么筛。复制起点取 pZA3 骨架上的 p15A ori（GenBank U66309.1，1884–2805，922 bp），属于低拷贝复制子。低拷贝在这里是有意的：基因剂量低，pREDawn 的暗态本底与 λ SRRz 的泄漏都会被压低，EcN 的代谢负担也小。对一个「没被命令就不能开」的自杀开关来说，这等于从源头上少给泄漏一点机会。抗性标记取 pUC4K 的 Tn903 aph 盒（GenBank X06404.1，720–1700，981 bp，含自身启动子；CDS 816 bp，271 aa）。</p>
+<p>验证：用 20-mer 比对，p15A ori 与 pACYC184（X06403.1）注释的 p15A ori 重合 85.7%，与 pBR322 的 ColE1 ori 仅 8.4%——取到的是低拷贝的 p15A 型，不是高拷贝的 ColE1 型。KanR 翻译为 Tn903 aph（271 aa），与注释一致。</p>
+<p><strong>出处　</strong>p15A ori — GenBank U66309.1（pZA3 骨架），1884–2805；KanR — GenBank X06404.1（pUC4K），720–1700；载体体系参照 Lutz &amp; Bujard 1997 的 pZ 系列 [3]。</p>
+<h5 id="model-03-2-j23106-fimh-rrnb-t1">03.2　黏附模块：J23106–fimH–rrnB T1</h5>
+<p>黏附模块是一条组成型表达盒：J23106 + B0034 → fimH → rrnB T1。启动子与 RBS 取自 iGEM Registry 的 BBa_K3739066（61 bp），是 Anderson 启动子库里的组成型启动子加标准 RBS；编码区是 E. coli K-12 MG1655 的天然 fimH（NC_000913.3，4548808–4549710，903 bp，300 aa），保留基因自身的信号肽，翻译起始为 MKRVITLFAVLLMGWSVNA…；末端是 rrnB T1 终止子（U66309.1，1761–1883，123 bp）。</p>
+<p>为什么是 FimH：FimH 是革兰氏阴性菌Ⅰ型菌毛尖端的凝集素样黏附素，能特异结合膀胱伞细胞表面 uroplakin Ia 的寡甘露糖结构 [8]——这正是尿路致病性大肠杆菌起始定植的那一步。EcN 基因组自带 fim 操纵子和Ⅰ型菌毛装配系统，质粒只需再补一份带自身信号肽的 fimH，为菌毛尖端提供更多黏附素。与之相对的是早期考虑过的光控附着素方案（pDawn–Ag43，蓝光诱导）：那一套要把「附着」也交给光来管，但膀胱灌注只留置 1–2 h，菌在照光之前就可能被尿流冲走。于是 R5 把附着改为组成型（「锁 ON」），把光控留给治疗。</p>
+<p>（待验证）fimH 在质粒上单独过表达，能否有效呈递到菌毛尖端、黏附密度能提高多少，需要甘露糖敏感红细胞凝集、膀胱上皮黏附实验或免疫电镜确认（§05.4 L5）。</p>
+<p><strong>出处　</strong>J23106 + B0034 — iGEM Registry BBa_K3739066；fimH — NC_000913.3，4548808–4549710；rrnB T1 — GenBank U66309.1，1761–1883。</p>
+<h5 id="model-03-3-predawn-660-nm-pelb-cxcl9-6-his">03.3　治疗模块：pREDawn（660 nm 红光）→ pelB–CXCL9–6×His</h5>
+<p>治疗模块由两段拼成：一段天然的「红光感光回路」，接一个我们自己设计的「CXCL9 表达盒」。感光回路整段取自 Addgene 的 pREDawn-MCS（#188971）/ pREDawn-AmpR-MCS（#188978）的 26–5425 区段（5400 bp），含四个 ORF：DrHO（198 aa）、DrF1（751 aa）、FixJ（205 aa）与 cI（248 aa）。这是 Möglich 组 2022 年发表的 660 nm 红光诱导系统 [7]，属于 pDawn / pDusk 蓝光系统 [6] 的红光版本。</p>
+<p>工作方式可以分三句话说清。暗处，DrF1 把 FixJ 磷酸化，FixK2 启动子打开，cI 阻遏蛋白持续表达，λ pR 被 cI 压住，CXCL9 不表达。660 nm 红光一照，DrBphP 光敏模块由 Pr 转为 Pfr 构象，DrF1 的净激酶活性下降，FixJ 磷酸化水平下降，cI 停产；cI 的 C 端带有 ssrA（LVA）降解标签，会被 ClpXP 快速清除，λ pR 解除阻遏，CXCL9 开始转录。因此红光在这个回路里不是直接「激活」，而是「解除一层抑制」；文献报道 pREDawn 的诱导倍数在 100 倍以上 [7]。回路里的 DrHO 负责合成胆绿素发色团（BphP 感光必需），所以质粒进入 E. coli 即可工作，不必额外补充发色团。</p>
+<p>CXCL9 表达盒是全质粒唯一一段我们自己写的序列：λ pR → pelB–CXCL9–6×His，396 bp，编码 131 aa。CXCL9 取人源成熟肽（103 aa；NCBI NM_002416.2 的翻译 / UniProt Q07325），N 端接 22 aa 的 pelB 导肽（Erwinia carotovora pelB leader，与 pET-22b 一致，66 bp），C 端接 6×His。成熟肽与 pelB 的密码子都按 E. coli 偏好重新优化，并避开了 9 个常用限制酶切点。pelB 经 Sec 途径把前体送进周质，信号肽被切除后释放 CXCL9；6×His 供 Western / ELISA 检测。需要说明：pelB 只保证周质定位，能否高效穿过外膜进入尿液，要在实验中测（§05.4 L4）。</p>
+<p>为什么是 CXCL9：CXCL9 是干扰素 γ 诱导的 CXC 趋化因子、CXCR3 的配体，负责把 CD8⁺ T 细胞与 NK 细胞召向炎症部位 [10]。项目更早的版本考虑过 CXCL13，后因文献先例与安全性顾虑改为 CXCL9（详见 §04.2 的 R2）。</p>
+<p><strong>出处　</strong>pREDawn 回路 — Addgene #188971 / #188978，26–5425；CXCL9 成熟肽 — NM_002416.2 / UniProt Q07325；pelB — 按 pelB leader（22 aa）设计；接头 — 沿用来源载体的 RBS 间隔与 XhoI / EcoRI 位点，未额外设计。</p>
+<h5 id="model-03-4-srrz">03.4　裂解模块：一个 λ SRRz 盒，两种触发器</h5>
+<p>裂解模块由一个效应盒和两套触发器组成。效应盒 λ SRRz 是整条质粒里最「原封不动」的一段：1338 bp 取自 λ 噬菌体全基因组（NCBI NC_001416.1，45090–46427），保留天然 5′ UTR，四个基因的位置与重叠关系都在：S（45186–45509，107 aa）是穿孔素 holin，在内膜上打孔；R（45493–45969，158 aa）是内溶素 endolysin，经 S 的孔进入周质并降解肽聚糖；Rz（45966–46427，153 aa，i-spanin）与 Rz1（46186–46368，60 aa，o-spanin，嵌在 Rz 阅读框内、以 +1 移码翻译）负责破坏外膜。这是革兰氏阴性菌裂解的标准三步 [2]。选它，是因为 1.3 kb 的盒子一次覆盖内膜、肽聚糖、外膜三层，不需要噬菌体包装，也不依赖某一条特定的宿主代谢通路。</p>
+<p>触发器 A｜450 nm 蓝光（pEL222 版）：J23106 + B0034 → EL222 → rrnB T1，以及 P_EL222（pBlind）→ λ SRRz → rrnB T1。EL222 是 E. litoralis HTCC2594 的 225 aa 天然蓝光受体（NC_007722.1，982778–983455，位于反义链，678 bp；GeneID 3868928 / ELI_04755），取回区间后做了反向互补，翻译与 UniProt Q2NB98 逐残基一致。暗处它主要以单体存在；450 nm 蓝光下其 LOV 结构域释放 HTH、EL222 二聚并结合 P_EL222，启动 SRRz 转录 [4,5]。P_EL222/pBlind 的 54 bp 取自 Addgene pAP05（#186261）页面的启动子字段 [5]。</p>
+<p>触发器 B｜aTc（pTet 版）：J23106 + B0034 → TetR → rrnB T1，以及 P_LtetO-1 → λ SRRz → rrnB T1。TetR 是 Tn10 的 207 aa 阻遏蛋白（GenBank U66308.1，1454–2077，624 bp；与 UniProt P04483 一致），组成型表达后结合 P_LtetO-1（GenBank U66309.1，7–80，74 bp；与 Lutz &amp; Bujard 1997 报道一致 [3]）并压住下游；加入 aTc 后，aTc 结合 TetR 使其脱离 tetO，P_LtetO-1 去阻遏，启动 SRRz 转录。</p>
+<p><strong>出处　</strong>λ SRRz — NC_001416.1，45090–46427；EL222 — NC_007722.1，982778–983455（反向互补）；P_EL222/pBlind — Addgene #186261 页面；TetR — U66308.1，1454–2077；P_LtetO-1 — U66309.1，7–80。</p>
+<h5 id="model-03-5-j23106-luc-rrnb-t1-bli">03.5　报告模块：J23106–luc–rrnB T1，与 BLI 的两种读法</h5>
+<p>报告模块是 J23106 + B0034 → luc → rrnB T1。luc 是萤火虫荧光素酶（Photinus pyralis，550 aa，1653 bp；GenBank U66309.1，108–1760），翻译起始 MEDAKNIKKGPAPFYPLEDG…。它由组成型启动子驱动，不另设开关：只要菌在，底物一加就发光。</p>
+<aside class="pg-box pg-box-note"><p class="pg-box-title"><strong>什么是 BLI｜生物发光成像</strong></p><p>生物发光成像（Bioluminescence Imaging，BLI；早期讨论稿写作 BIL，本页统一为 BLI）是一种活体成像技术：把荧光素酶基因导入细胞，给动物注射底物（D-荧光素），底物在 ATP、Mg²⁺、O₂ 存在下被氧化发光，再用高灵敏度相机拍摄体内发出的微弱光，从而直接观察活体动物体内细胞（或肿瘤）的位置与数量。</p></aside>
+<p>在本项目里，BLI 有两种读法。读法一在肿瘤：把 luc 稳定导入 MB49 细胞（MB49-luc），看到的是肿瘤的位置与大小——用来判断免疫反应是否有效。读法二在工程菌：质粒上的 J23106–luc 让 EcN 自己发光，看到的是「菌在哪、有多少」——用来确认附着与定植是否成功。两种读法共用同一个底物 D-荧光素，若同时发光会叠加：实验上要么按时间窗错开（先读肿瘤基线；灌注后洗去浮游菌再读菌），要么给肿瘤细胞换一套正交系统（如 NanoLuc + furimazine）。这一点列为待验证项（§05.4 L6）。</p>
+<p><strong>出处　</strong>luc — GenBank U66309.1，108–1760；J23106 + B0034 — iGEM Registry BBa_K3739066；rrnB T1 — U66309.1，1761–1883。</p>
+<h5 id="model-03-6">03.6　终止子：让每个盒子各说各话</h5>
+<p>每个表达盒的 3′ 端都放一个 rrnB T1 终止子（U66309.1，1761–1883，123 bp），全质粒共 6 个；pREDawn 回路本身还带 T7、T7Te 与 rrnB T1 三个终止子。J23106 是强启动子，终止子缺失时转录会读穿到下游——对自杀开关，读穿就等于「没被命令就死了」的泄漏。用终止子把每个盒子隔开，是五条线路能各自独立工作的前提。</p>
+<h4 id="model-04-v7-0">04 迭代记录：从最初的想法到 v7.0</h4>
+<p>质粒定稿前，组内围绕「放什么、不放什么」做了多轮讨论。这里分两个层次记录：表 3 先回答「最初写在纸上的每条想法，最后有没有进质粒」；表 4 再按轮次（R1–R7）记录每一轮改了什么、为什么改。</p>
+<h5 id="model-04-1">04.1　逐项对照：最初的想法都进质粒了吗</h5>
+<p>表 3 的「状态」一列全部打勾。其中第六条「发挥作用后让工程菌裂解」在最初是留白的（括号里写着「空白处」），后来成了改动最多的一条（R6）。</p>
+<p class="pg-cap"><strong>表 3　逐项对照：最初的想法 → 质粒里的实现</strong></p>
+<div class="pg-table"><table><colgroup>
+<col style="width: 25%" />
+<col style="width: 68%" />
+<col style="width: 5%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>你最初的想法</strong></th>
+<th style="text-align: left;"><strong>质粒里的实现</strong></th>
+<th style="text-align: center;"><strong>状态</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>改造 EcN</strong></td>
+<td style="text-align: left;">p15A ori + KanR（Tn903 aph 271 aa）</td>
+<td style="text-align: center;"><strong>✓</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>加 FimH 附着基因</strong></td>
+<td style="text-align: left;">J23106 → fimH 300 aa（E. coli K-12 天然基因，保留自身信号肽）</td>
+<td style="text-align: center;"><strong>✓</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>分泌 CXCL9 趋化因子</strong></td>
+<td style="text-align: left;">λ pR → pelB-CXCL9-6xHis 131 aa（pelB 信号肽引导分泌）</td>
+<td style="text-align: center;"><strong>✓</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>pREDawn 660 nm 红光开启 CXCL9</strong></td>
+<td style="text-align: left;">完整回路：lacIq → DrHO 198 aa + DrF1 751 aa + FixJ 205 aa；FixK2 → cI 248 aa；λ pR → CXCL9</td>
+<td style="text-align: center;"><strong>✓</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>BLI 报告基因</strong></td>
+<td style="text-align: left;">J23106 → luc 550 aa（萤火虫荧光素酶）</td>
+<td style="text-align: center;"><strong>✓</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>发挥作用后让工程菌裂解（空白处）</strong></td>
+<td style="text-align: left;">λ SRRz（S 107 / R 158 / Rz 153 / Rz1 60 aa），蓝光版由 P_EL222 诱导、aTc 版由 P_LtetO-1 诱导</td>
+<td style="text-align: center;"><strong>✓</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>应对突发情况 + 治疗后清除残留</strong></td>
+<td style="text-align: left;">裂解开关可随时诱导，且与治疗、黏附模块同在一个质粒上</td>
+<td style="text-align: center;"><strong>✓</strong></td>
+</tr>
+</tbody></table></div>
+<h5 id="model-04-2-r1-r7">04.2　七轮迭代（R1–R7）</h5>
+<p>七轮讨论，每一轮只回答一个问题。改动与理由汇总在表 4。</p>
+<p class="pg-cap"><strong>表 4　从最初的想法到 v7.0 的七轮迭代</strong></p>
+<div class="pg-table"><table><colgroup>
+<col style="width: 11%" />
+<col style="width: 20%" />
+<col style="width: 28%" />
+<col style="width: 39%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>轮次 / 主题</strong></th>
+<th style="text-align: left;"><strong>改动前</strong></th>
+<th style="text-align: left;"><strong>这一轮定下</strong></th>
+<th style="text-align: left;"><strong>依据 / 理由</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><p><strong>R1</strong></p>
+<p><strong>底盘与骨架</strong></p></td>
+<td style="text-align: left;">「改造 EcN」只有一个方向，没有载体与标记</td>
+<td style="text-align: left;">EcN 单质粒：p15A ori（pZA3 骨架）+ KanR（Tn903 aph）</td>
+<td style="text-align: left;">膀胱灌注已有 EcN 先例 [9]；p15A 低拷贝可压低泄漏与代谢负担；单质粒让裂解、治疗、黏附一同遗传</td>
+</tr>
+<tr>
+<td style="text-align: left;"><p><strong>R2</strong></p>
+<p><strong>治疗因子</strong></p></td>
+<td style="text-align: left;">CXCL13</td>
+<td style="text-align: left;">CXCL9</td>
+<td style="text-align: left;">Rouanne 等 2026 已报道 EcN 递送 CXCL13 + 同步裂解线路并申请专利 [9]；CXCL13 还有促瘤与免疫抑制性 TLS 的双面性；CXCL9 走 CXCR3 轴，在 TCGA-BLCA 中与 CD8A / NKG7 / PRF1 / IFNG 正相关（本 wiki GEPIA2 页）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><p><strong>R3</strong></p>
+<p><strong>治疗开关</strong></p></td>
+<td style="text-align: left;">蓝光 pDawn（YF1 / FixJ）</td>
+<td style="text-align: left;">红光 pREDawn（DrBphP–DrF1 / FixJ），λ cI–pR 反相输出</td>
+<td style="text-align: left;">660 nm 组织穿透更深、光毒性更低；单质粒、自带胆绿素合成；文献报道诱导约 100 倍 [7]；cI 带 ssrA-LVA 标签，暗态泄漏更低</td>
+</tr>
+<tr>
+<td style="text-align: left;"><p><strong>R4</strong></p>
+<p><strong>CXCL9 形式</strong></p></td>
+<td style="text-align: left;">未定是否分泌</td>
+<td style="text-align: left;">λ pR → pelB–CXCL9–6×His（131 aa，396 bp）</td>
+<td style="text-align: left;">CXCL9 是分泌型趋化因子，需要胞外浓度梯度；pelB 导肽引导分泌，6×His 便于检测 [10]</td>
+</tr>
+<tr>
+<td style="text-align: left;"><p><strong>R5</strong></p>
+<p><strong>附着模块</strong></p></td>
+<td style="text-align: left;">光控表达附着素（pDawn–Ag43 蓝光体系）</td>
+<td style="text-align: left;">J23106 → fimH 组成型（「锁 ON」）</td>
+<td style="text-align: left;">附着是定植第一步，不该与治疗争用同一个光开关；FimH 结合膀胱伞细胞 uroplakin Ia [8]；EcN 自身有Ⅰ型菌毛装配系统</td>
+</tr>
+<tr>
+<td style="text-align: left;"><p><strong>R6</strong></p>
+<p><strong>裂解触发</strong></p></td>
+<td style="text-align: left;">裂解模块留白 → 抗生素诱导 → 改 aTc → 再加蓝光 → 两套都保留</td>
+<td style="text-align: left;">效应盒同为 λ SRRz；上游分别为 P_EL222（450 nm）与 P_LtetO-1（aTc）；两条质粒只差触发器</td>
+<td style="text-align: left;">抗生素有菌群与耐药顾虑；aTc 不依赖光照、剂量连续可调；蓝光无外源分子、可空间定位；讨论后决定做并列对照、不提前取舍（§04.3，表 5）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><p><strong>R7</strong></p>
+<p><strong>报告与整合</strong></p></td>
+<td style="text-align: left;">读出依赖肿瘤细胞自身 luc，质粒无报告基因</td>
+<td style="text-align: left;">增加 J23106 → luc；全部模块整合进单质粒；建立逐元件来源台账</td>
+<td style="text-align: left;">菌自身发光回答「菌在哪、有多少」，与肿瘤细胞信号互补；单质粒避免丢失；来源台账保证每段序列可查（§05，表 6）</td>
+</tr>
+</tbody></table></div>
+<p>回头看，七轮改动的主线可以归成一句话：把不可控的变量逐个变成可测的变量。治疗因子从 CXCL13 换到 CXCL9，是为了避开已有的人体前作、把机制押在 CXCR3 轴；开关从蓝光换到红光、附着从光控换到组成型，是把「光的穿透」与「定植」两个问题解耦；裂解从抗生素换到 aTc 与蓝光、并保留两套，是把「选哪一个」交给实验回答。</p>
+<h5 id="model-04-3">04.3　为什么两个裂解触发器都保留</h5>
+<p>这是整条质粒上讨论得最久的一处。我们先后考虑过三条路。（1）用抗生素诱导裂解——被否掉，理由是「用抗生素对菌群和耐药性都不好」。（2）只用 aTc——经典、干净、剂量可以连续调，但引入了一个外源小分子，需要考虑它在膀胱局部的暴露与宿主安全性。（3）只用 450 nm 蓝光——不需要任何药物，开灯即可裂解，还能通过膀胱镜或光纤做空间控制；但蓝光在组织中穿透有限、也有光毒性，暗态泄漏也需要实测。</p>
+<p>多轮讨论后，小组决定不提前取舍，两条都留：效应盒 λ SRRz 原样保留，只替换上游触发器，得到两条除触发器外完全一致的质粒（13,028 bp 与 13,001 bp）。这样做的好处是，后续杀伤率、起效速度、泄漏上的任何差别，都只能归因于触发器本身，而不是骨架或效应盒的差异。</p>
+<p>保留不是目的，比较才是。我们为这两条质粒配了一个三阶段实验方案（表 5）：先看「对宿主安不安全」，再看「什么剂量最好」，最后才比「谁更适合当自杀开关」。比较的原则是「泄漏优先、起效速度为主指标」——自杀开关的泄漏意味着「没被命令就杀了」，比饱和杀伤率更要紧。</p>
+<p class="pg-cap"><strong>表 5　光控与 aTc 双触发器的三阶段比较方案</strong></p>
+<div class="pg-table"><table><colgroup>
+<col style="width: 17%" />
+<col style="width: 19%" />
+<col style="width: 31%" />
+<col style="width: 31%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>阶段</strong></th>
+<th style="text-align: left;"><strong>回答的问题</strong></th>
+<th style="text-align: left;"><strong>分组与对象</strong></th>
+<th style="text-align: left;"><strong>主要读出</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>一　宿主安全性</strong></td>
+<td style="text-align: left;">450 nm 蓝光与 aTc 本身对正常细胞有没有毒？</td>
+<td style="text-align: left;">正常小鼠细胞（如 NIH/3T3）；光强 L0–L7（0–40 µW·cm⁻²）与 aTc T0–T7（0–300 ng·mL⁻¹）梯度</td>
+<td style="text-align: left;">细胞活力（CCK-8 / MTT）、LDH 释放；确定安全上限</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>二　最优条件筛选</strong></td>
+<td style="text-align: left;">两种触发器各自最好的工作点在哪？</td>
+<td style="text-align: left;">细菌层面；报告株 EcN/pEL222-GFP、EcN/pTet-GFP；杀伤株 EcN/pEL222-SRRz、EcN/pTet-SRRz；同一 L0–L7 / T0–T7 梯度</td>
+<td style="text-align: left;">杀伤率 E、报告荧光、本底泄漏 L、选择指数 SI = E / L</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>三　动力学比较</strong></td>
+<td style="text-align: left;">哪个启动子更适合做自杀开关？</td>
+<td style="text-align: left;">S1–S5：两株杀伤株（S1、S2）+ 两株无 SRRz 本底对照（S3、S4）+ EcN 野生型（S5）</td>
+<td style="text-align: left;">Hill 拟合（Fmax、K、n、本底）、T3log（下降 3 log 的时间）、泄漏窗口</td>
+</tr>
+</tbody></table></div>
+<p>注：摘自《光控与 aTc 双触发器三阶段实验方案》。三个阶段共用同一效应基因 λSRRz 与同一底盘 EcN；实验一、二使用相同的剂量梯度，保证两套系统可比。SI 为选择指数（诱导杀伤率 / 本底泄漏）。</p>
+<h4 id="model-05">05 序列溯源：每一段从哪来</h4>
+<p>iGEM 评委最常问的一句话是：这段序列哪来的？我们把整条质粒拆成 15 个元件，逐个写了出处：登录号、坐标、获取方式与验证方式（表 6）。这一节说明溯源规则、清单与已做过的核对，以及还没有解决的局限。</p>
+<h5 id="model-05-1">05.1　三条规则</h5>
+<p>原则上，能直接用数据库的就不自己写。</p>
+<p>（1）公共数据库序列——按登录号与坐标原样截取，不改序列；写明获取方式（NCBI E-utilities efetch，序列与特征表）与验证方式（翻译比对 UniProt / 特征表）。共 10 项：λ SRRz、EL222、TetR、P_LtetO-1、rrnB T1、p15A ori、KanR、fimH、luc、J23106 + B0034。</p>
+<p>（2）质粒页面 / 第三方镜像序列——写明 Addgene 或 iGEM Registry 编号与抓取途径，并说明为什么（Addgene 下载需登录）；能交叉印证的做交叉印证。共 2 项：P_EL222/pBlind（Addgene #186261 页面）与 pREDawn 回路（#188971 / #188978，经第三方镜像的 SnapGene 导出记录）。</p>
+<p>（3）必须自己写的序列——只有 CXCL9 表达盒（396 bp，含 pelB 与 6×His）这一段，以及 pelB 的密码子。写法是按 E. coli 偏好密码子反向翻译，规避 9 个常用限制酶位点，逐段检查翻译结果与设计蛋白一致；在 wiki 上如实标注为「小组借助 AI 工具设计、尚未经实验核对」。各表达盒之间的接头没有额外设计，沿用来源载体的 RBS 间隔与 XhoI / EcoRI 位点。</p>
+<p>坐标约定：所有坐标均为 1-based、闭区间，紧跟在 accession 之后；例如 NC_001416.1 45090–46427 正好是 1338 bp（46427 − 45090 + 1）。</p>
+<h5 id="model-05-2">05.2　元件来源清单</h5>
+<p class="pg-cap"><strong>表 6　质粒元件来源清单（按来源分三类）</strong></p>
+<div class="pg-table"><table><colgroup>
+<col style="width: 14%" />
+<col style="width: 24%" />
+<col style="width: 22%" />
+<col style="width: 13%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>元件</strong></th>
+<th style="text-align: left;"><strong>来源记录</strong></th>
+<th style="text-align: left;"><strong>坐标 / 长度</strong></th>
+<th style="text-align: left;"><strong>获取方式</strong></th>
+<th style="text-align: left;"><strong>验证与局限</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td colspan="5" style="text-align: left;"><strong>一、来自公开数据库的元件（10 项）</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>λ SRRz 裂解盒</strong></td>
+<td style="text-align: left;">NCBI NC_001416.1（λ 噬菌体全基因组）</td>
+<td style="text-align: left;">45090–46427（1338 bp）：S 45186–45509、R 45493–45969、Rz 45966–46427、Rz1 46186–46368</td>
+<td style="text-align: left;">NCBI E-utilities efetch（序列 + 特征表）</td>
+<td style="text-align: left;">翻译比对：S 107 aa / R 158 aa / Rz 153 aa / Rz1 60 aa</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>EL222</strong></td>
+<td style="text-align: left;">NCBI NC_007722.1（E. litoralis HTCC2594），GeneID 3868928（ELI_04755）</td>
+<td style="text-align: left;">982778–983455，反义链（678 bp，225 aa）</td>
+<td style="text-align: left;">efetch 取区间后反向互补</td>
+<td style="text-align: left;">与 UniProt Q2NB98 逐残基一致</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TetR</strong></td>
+<td style="text-align: left;">GenBank U66308.1（pZS4Int-1）</td>
+<td style="text-align: left;">1454–2077（624 bp，207 aa）</td>
+<td style="text-align: left;">efetch</td>
+<td style="text-align: left;">与 UniProt P04483（Tn10 class B）一致</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>P_LtetO-1</strong></td>
+<td style="text-align: left;">GenBank U66309.1（pZA3PLtetO-1 luc）</td>
+<td style="text-align: left;">7–80（74 bp）</td>
+<td style="text-align: left;">efetch</td>
+<td style="text-align: left;">与 Lutz &amp; Bujard 1997 报道序列一致</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>rrnB T1 终止子</strong></td>
+<td style="text-align: left;">GenBank U66309.1</td>
+<td style="text-align: left;">1761–1883（123 bp）</td>
+<td style="text-align: left;">efetch</td>
+<td style="text-align: left;">序列与已知 rrnB T1 一致</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>p15A ori</strong></td>
+<td style="text-align: left;">GenBank U66309.1（pZA3 骨架）</td>
+<td style="text-align: left;">1884–2805（922 bp）</td>
+<td style="text-align: left;">efetch</td>
+<td style="text-align: left;">与 pACYC184（X06403.1）注释的 p15A ori 20-mer 重合 85.7%；与 pBR322 的 ColE1 ori 仅 8.4%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>KanR（Tn903 aph）</strong></td>
+<td style="text-align: left;">GenBank X06404.1（pUC4K）</td>
+<td style="text-align: left;">720–1700（981 bp，含自身启动子；CDS 816 bp，271 aa）</td>
+<td style="text-align: left;">efetch</td>
+<td style="text-align: left;">翻译为 Tn903 aph</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>fimH</strong></td>
+<td style="text-align: left;">NCBI NC_000913.3（E. coli K-12 MG1655）</td>
+<td style="text-align: left;">4548808–4549710（903 bp，300 aa）</td>
+<td style="text-align: left;">efetch</td>
+<td style="text-align: left;">翻译 MKRVITLFAVLLMGWSVNA…（含自身信号肽）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>luc（萤火虫荧光素酶）</strong></td>
+<td style="text-align: left;">GenBank U66309.1</td>
+<td style="text-align: left;">108–1760（1653 bp，550 aa）</td>
+<td style="text-align: left;">efetch</td>
+<td style="text-align: left;">翻译 MEDAKNIKKGPAPFYPLEDG…</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>J23106 + B0034</strong></td>
+<td style="text-align: left;">iGEM Registry BBa_K3739066</td>
+<td style="text-align: left;">61 bp</td>
+<td style="text-align: left;">抓取 part 页面序列（去计数器数字）</td>
+<td style="text-align: left;">同一前缀出现在另一个 part 页面，可交叉印证</td>
+</tr>
+<tr>
+<td colspan="5" style="text-align: left;"><strong>二、来自质粒页面 / 第三方镜像的元件（2 项）</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>P_EL222 / pBlind</strong></td>
+<td style="text-align: left;">Addgene pAP05（#186261）页面的启动子字段</td>
+<td style="text-align: left;">54 bp</td>
+<td style="text-align: left;">网页抓取</td>
+<td style="text-align: left;">与 iGEM BBa_K3059622（53 bp，Jayaraman 2016）长度吻合；未与原始论文逐碱基核对</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>pREDawn 回路</strong></td>
+<td style="text-align: left;">Addgene pREDawn-MCS（#188971）/ pREDawn-AmpR-MCS（#188978），经第三方镜像 biofeng.com 的 SnapGene 导出记录</td>
+<td style="text-align: left;">26–5425（5400 bp）</td>
+<td style="text-align: left;">网页抓取（Addgene 下载需登录）</td>
+<td style="text-align: left;">四个 ORF 翻译：DrHO 198 aa、DrF1 751 aa、FixJ 205 aa、cI 248 aa；FixK2 与 λ pR 启动子来源记录未注释，按同源定位，边界近似</td>
+</tr>
+<tr>
+<td colspan="5" style="text-align: left;"><strong>三、不是数据库序列、由 AI 辅助设计并经小组核对的部分（3 项）</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>CXCL9 表达盒</strong></td>
+<td style="text-align: left;">人 CXCL9 蛋白序列（NM_002416.2 翻译 / UniProt Q07325，成熟肽 103 aa）</td>
+<td style="text-align: left;">396 bp（pelB 22 aa + CXCL9 103 aa + 6×His）</td>
+<td style="text-align: left;">按 E. coli 偏好密码子反向翻译，并规避 9 个常用限制酶位点</td>
+<td style="text-align: left;">翻译与设计蛋白一致</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>pelB 信号肽</strong></td>
+<td style="text-align: left;">通用 Erwinia carotovora pelB leader（22 aa）</td>
+<td style="text-align: left;">66 bp</td>
+<td style="text-align: left;">按同一密码子表设计</td>
+<td style="text-align: left;">氨基酸与 pET-22b pelB 一致</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>各表达盒接头</strong></td>
+<td style="text-align: left;">沿用来源载体的 RBS 间隔与 XhoI / EcoRI 位点</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">未额外设计</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody></table></div>
+<p>注：坐标均为 1-based 闭区间；「获取方式」栏的 efetch 指 NCBI E-utilities efetch 接口；「验证与局限」栏是写入 wiki 前已完成的检查，未完成的条目见 §05.4。</p>
+<h5 id="model-05-3">05.3　我们做过的核对</h5>
+<p><strong>（1）逐段取回。</strong> 10 个公共数据库元件均用 NCBI E-utilities efetch 取回区间（含特征表）；EL222 位于反义链，取回后做了反向互补。</p>
+<p><strong>（2）翻译对照。</strong> EL222 ↔︎ UniProt Q2NB98 逐残基一致；TetR ↔︎ P04483 一致；λ SRRz → S 107 / R 158 / Rz 153 / Rz1 60 aa；KanR → Tn903 aph；fimH 起始 MKRVITLFAVLLMGWSVNA…；luc 起始 MEDAKNIKKGPAPFYPLEDG…。</p>
+<p><strong>（3）复制子型别。</strong> p15A ori 的 20-mer 与 pACYC184 注释的 p15A ori 重合 85.7%，与 pBR322 的 ColE1 ori 仅 8.4%。</p>
+<p><strong>（4）启动子与终止子。</strong> P_LtetO-1 与 Lutz &amp; Bujard（1997）一致；rrnB T1 与已知序列一致；P_EL222/pBlind 与 iGEM BBa_K3059622（53 bp）长度吻合（54 vs 53 bp）。</p>
+<p><strong>（5）启动子组合件。</strong> J23106 + B0034 抓自 BBa_K3739066 的 part 页面（序列去掉页面计数器残留数字），并在另一个 part 页面找到同一前缀做交叉印证。</p>
+<p><strong>（6）设计段。</strong> CXCL9 表达盒（396 bp）的反翻译产物与设计蛋白一致，并避开 9 个常用限制酶切点；pelB 的氨基酸与 pET-22b 的 pelB 一致。</p>
+<h5 id="model-05-4">05.4　已知局限与待验证项</h5>
+<p>下面这些局限，我们不想等到审稿时才被指出，直接写在 wiki 上，并给出处理办法（表 7）。</p>
+<p class="pg-cap"><strong>表 7　待验证项与处理办法</strong></p>
+<div class="pg-table"><table><colgroup>
+<col style="width: 15%" />
+<col style="width: 40%" />
+<col style="width: 43%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>编号 · 事项</strong></th>
+<th style="text-align: left;"><strong>局限 / 风险</strong></th>
+<th style="text-align: left;"><strong>处理办法</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><p><strong>L1</strong></p>
+<p><strong>P_EL222 只做了长度比对</strong></p></td>
+<td style="text-align: left;">序列取自 Addgene pAP05 页面字段（54 bp），与 BBa_K3059622（53 bp）长度吻合，但未与 Jayaraman 2016 原文逐碱基核对；启动子强度可能有偏差</td>
+<td style="text-align: left;">实验二用 L0–L7 光强梯度实测剂量–响应；若偏弱，改用 BBa_K3059622 的 53 bp 版本</td>
+</tr>
+<tr>
+<td style="text-align: left;"><p><strong>L2</strong></p>
+<p><strong>pREDawn 回路来自第三方镜像</strong></p></td>
+<td style="text-align: left;">Addgene 下载需登录，回路取自 biofeng.com 的 SnapGene 导出记录；四个 ORF 翻译一致，但 FixK2 与 λ pR 启动子的边界在记录里未注释、按同源推定</td>
+<td style="text-align: left;">合成 / 收到质粒后做全质粒 Sanger 测序，按测序结果重新注释启动子边界</td>
+</tr>
+<tr>
+<td style="text-align: left;"><p><strong>L3</strong></p>
+<p><strong>CXCL9 表达盒是设计序列</strong></p></td>
+<td style="text-align: left;">密码子按 E. coli 优化并避开 9 个酶切位点，翻译与设计一致；但 mRNA 稳定性与翻译效率未知</td>
+<td style="text-align: left;">合成后 Sanger 测序；上清 ELISA / Western 验证分泌量与分子量</td>
+</tr>
+<tr>
+<td style="text-align: left;"><p><strong>L4</strong></p>
+<p><strong>pelB 只保证周质定位</strong></p></td>
+<td style="text-align: left;">周质蛋白能否穿过外膜进入尿液未验证；若分泌不足，无法在膀胱内建立 CXCL9 浓度梯度</td>
+<td style="text-align: left;">培养上清与菌体分开做 ELISA；必要时换分泌效率更高的信号肽或外排标签</td>
+</tr>
+<tr>
+<td style="text-align: left;"><p><strong>L5</strong></p>
+<p><strong>fimH 单独过表达依赖宿主装配</strong></p></td>
+<td style="text-align: left;">EcN 自身有Ⅰ型菌毛，但质粒来源 FimH 的尖端展示效率、黏附提升倍数未知</td>
+<td style="text-align: left;">甘露糖敏感红细胞凝集试验、膀胱上皮细胞黏附实验、免疫电镜</td>
+</tr>
+<tr>
+<td style="text-align: left;"><p><strong>L6</strong></p>
+<p><strong>两个 luc 共用同一底物</strong></p></td>
+<td style="text-align: left;">肿瘤细胞（MB49-luc）与工程菌的 luc 均用 D-荧光素，信号同时出现时会叠加，无法区分</td>
+<td style="text-align: left;">时间窗错开读数；或肿瘤侧改用 NanoLuc / furimazine 等正交系统</td>
+</tr>
+<tr>
+<td style="text-align: left;"><p><strong>L7</strong></p>
+<p><strong>质粒型载体在体内无选择压力</strong></p></td>
+<td style="text-align: left;">膀胱灌注后没有抗生素维持，质粒可能丢失（膀胱留置 2 h 约 4–5 代）</td>
+<td style="text-align: left;">动物实验同时测尿菌 CFU 与质粒保留率（qPCR / 平板重划线）；必要时评估基因组整合</td>
+</tr>
+</tbody></table></div>
+<h4 id="model-06">06 下一步：从序列到菌株</h4>
+<p>目前的状态是：序列定稿（v7.0），尚未合成。接下来分三步：</p>
+<p>第一步，合成与组装。按图 1 / 图 2 的图谱合成两条质粒：可从 Addgene 获得 pREDawn 骨架（#188971 / #188978），CXCL9 表达盒与其他元件按表 6 的坐标合成，再按图中的限制性位点或 Gibson 组装；蓝光版与 aTc 版并行构建。</p>
+<p>第二步，序列与功能验证。全质粒 Sanger 测序（重点看接头与启动子边界）；J23106–luc 的组成型发光；pREDawn 在 660 nm 红光下的 CXCL9 上清 ELISA / Western；FimH 的黏附表型；λ SRRz 的裂解曲线（OD600、CFU、LIVE/DEAD）。</p>
+<p>第三步，触发器比较。按表 5 的三阶段方案：先在正常小鼠细胞上确定 450 nm 蓝光与 aTc 的安全上限，再在细菌上锁定两条路径各自的最优工作点，最后用 Hill 参数、T3log 与泄漏窗口决定保留哪一个触发器——或者两个都留。</p>
+<p>实验细节见《光控与 aTc 双触发器三阶段实验方案》；CXCL9 的剂量学与临床相关性分析见本 wiki 的 Modeling 页。</p>
+<h4 id="model-x-21">参考文献</h4>
+<div class="pg-refs">
+<p>[1] Sanger F, Coulson AR, Hong GF, Hill DF, Petersen GB. Nucleotide sequence of bacteriophage lambda DNA. J Mol Biol. 1982;162(4):729–773. doi:10.1016/0022-2836(82)90546-0.</p>
+<p>[2] Young R. Phage lysis: three steps, three choices, one outcome. J Microbiol. 2014;52(3):243–258. doi:10.1007/s12275-014-4087-z.</p>
+<p>[3] Lutz R, Bujard H. Independent and tight regulation of transcriptional units in Escherichia coli via the LacR/O, the TetR/O and AraC/I1–I2 regulatory elements. Nucleic Acids Res. 1997;25(6):1203–1210. doi:10.1093/nar/25.6.1203.</p>
+<p>[4] Jayaraman P, Devarajan K, Chua TK, Zhang H, Gunawan E, Poh CL. Blue light-mediated transcriptional activation and repression of gene expression in bacteria. Nucleic Acids Res. 2016;44(14):6994–7005. doi:10.1093/nar/gkw548.</p>
+<p>[5] Pirhanov A, Bridges CM, Goodwin RA, Guo YS, Furrer J, Shor LM, Gage DJ, Cho YK. Optogenetics in Sinorhizobium meliloti enables spatial control of exopolysaccharide production and biofilm structure. ACS Synth Biol. 2021;10(2):345–356. doi:10.1021/acssynbio.0c00498.</p>
+<p>[6] Ohlendorf R, Vidavski RR, Eldar A, Moffat K, Möglich A. From dusk till dawn: one-plasmid systems for light-regulated gene expression. J Mol Biol. 2012;416(4):534–542. doi:10.1016/j.jmb.2012.01.001.</p>
+<p>[7] Multamäki E, García de Fuentes A, Sieryi O, Bykov A, Gerken U, Ranzani AT, Köhler J, Meglinski I, Möglich A, Takala H. Optogenetic control of bacterial expression by red light. ACS Synth Biol. 2022;11(10):3354–3367. doi:10.1021/acssynbio.2c00259.</p>
+<p>[8] Zhou G, Mo WJ, Sebbel P, Min G, Neubert TA, Glockshuber R, Wu XR, Sun TT, Kong XP. Uroplakin Ia is the urothelial receptor for uropathogenic Escherichia coli: evidence from in vitro FimH binding. J Cell Sci. 2001;114(Pt 22):4095–4103. doi:10.1242/jcs.114.22.4095.</p>
+<p>[9] Rouanne M, Chen N, Mariuzza DL, Yang Z, Li F, de los Santos-Alexis K, Savage TM, Vincent RL, Mendelsohn CL, Danino T, Arpaia N. Tumor-specific antibodies elicited by engineered bacteria promote bladder cancer immunotherapy in preclinical mouse models. Sci Transl Med. 2026;18(859):eadv7600. doi:10.1126/scitranslmed.adv7600.</p>
+<p>[10] Tokunaga R, Zhang W, Naseem M, Puccini A, Berger MD, Soni S, McSkane M, Baba H, Lenz HJ. CXCL9, CXCL10, CXCL11/CXCR3 axis for immune activation — a target for novel cancer therapy. Cancer Treat Rev. 2018;63:40–47. doi:10.1016/j.ctrv.2017.11.007.</p>
+<p>[11] 数据库记录：NCBI RefSeq NC_001416.1（λ 噬菌体）、NC_007722.1（E. litoralis HTCC2594）、NC_000913.3（E. coli K-12 MG1655）；GenBank U66308.1、U66309.1、X06403.1、X06404.1；UniProt Q2NB98、P04483、Q07325；NCBI Gene ID 3868928。</p>
+<p>[12] 质粒与元件记录：Addgene #186261（pAP05）、#188971（pREDawn-MCS）、#188978（pREDawn-AmpR-MCS）；iGEM Registry BBa_K3739066、BBa_K3059622。</p>
+<h4 id="model-a-wiki">A 附录 · 英文摘要（供 wiki 英文页直接使用）</h4>
+<p>Bladder cancer recurs at the resection site after transurethral resection. We are engineering Escherichia coli Nissle 1917 (EcN) for intravesical instillation after surgery: the bacteria attach to the bladder wall, secrete CXCL9 only when illuminated with 660 nm red light, attract CXCR3+ immune cells back to the tumor bed, and can be lysed on demand once treatment is over.</p>
+<p>This page documents the plasmid construction behind that design. Two 13-kb plasmids were built: pEL222-SRRz-KanR-CXCL9-FimH-luc (13,028 bp) and pTet-SRRz-KanR-CXCL9-FimH-luc (13,001 bp). They are identical except for the lysis trigger — 450 nm blue light (EL222/P_EL222) in the first and anhydrotetracycline (TetR/P_LtetO-1) in the second — leaving all other modules and the λ SRRz cassette untouched. Both plasmids share a low-copy p15A origin and a KanR marker, a constitutive J23106–fimH adhesin module, a pREDawn red-light circuit driving secreted pelB–CXCL9–6×His, and a constitutive J23106–luc reporter for bioluminescence imaging (BLI). Both lysis triggers were kept after several rounds of group discussion so that they can be compared head-to-head.</p>
+<p>Sequence provenance is recorded for every element: 10 elements are taken directly from public database records (NCBI/GenBank accessions and coordinates are given), 2 come from plasmid pages or third-party mirrors, and 3 — the CXCL9 cassette, pelB, and the junctions — were designed and codon-optimized by the team. Known limitations are listed in Table 7.</p>
+<p>注：英文摘要与中文正文一致；若 wiki 需要更短版本，可只保留第 2、3 段。</p>
+<h4 id="model-b">B 附录 · 缩写与术语表</h4>
+<p>按在正文中第一次出现的顺序整理；缩写首次出现时已在括号内给出中文名。</p>
+<p><strong>表 B1　缩写与术语速查</strong></p>
+<div class="pg-table"><table><colgroup>
+<col style="width: 21%" />
+<col style="width: 32%" />
+<col style="width: 45%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>缩写 / 名称</strong></th>
+<th style="text-align: left;"><strong>全称 / 含义</strong></th>
+<th style="text-align: left;"><strong>在本页里指什么</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>EcN</strong></td>
+<td style="text-align: left;">Escherichia coli Nissle 1917</td>
+<td style="text-align: left;">益生菌底盘；膀胱灌注的工程菌</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>aTc</strong></td>
+<td style="text-align: left;">anhydrotetracycline，无水四环素</td>
+<td style="text-align: left;">TetR / P_LtetO-1 的诱导剂；不是抗菌用药</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>BLI</strong></td>
+<td style="text-align: left;">bioluminescence imaging，生物发光成像</td>
+<td style="text-align: left;">luc + D-荧光素成像；旧稿写作 BIL</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>λ SRRz</strong></td>
+<td style="text-align: left;">λ phage lysis cassette</td>
+<td style="text-align: left;">裂解效应盒：S / R / Rz / Rz1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>holin · endolysin · spanin</strong></td>
+<td style="text-align: left;">穿孔素 · 内溶素 · 跨膜裂解蛋白</td>
+<td style="text-align: left;">分别由 S / R / Rz + Rz1 执行（§03.4）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>EL222</strong></td>
+<td style="text-align: left;">Erythrobacter litoralis EL222</td>
+<td style="text-align: left;">225 aa 蓝光转录因子（NC_007722.1）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>P_EL222 / pBlind</strong></td>
+<td style="text-align: left;">EL222 依赖型启动子</td>
+<td style="text-align: left;">蓝光裂解版的效应启动子（54 bp）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TetR / P_LtetO-1</strong></td>
+<td style="text-align: left;">Tn10 阻遏蛋白 / tetO 启动子</td>
+<td style="text-align: left;">aTc 裂解版的开关</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>pREDawn</strong></td>
+<td style="text-align: left;">red-light induced expression system</td>
+<td style="text-align: left;">660 nm 红光治疗回路（DrBphP–DrF1–FixJ–cI–λ pR）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>DrBphP / DrF1</strong></td>
+<td style="text-align: left;">细菌光敏色素 / DrBphP–FixL 嵌合激酶</td>
+<td style="text-align: left;">红光感受与信号传递</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>cI / λ pR</strong></td>
+<td style="text-align: left;">λ 阻遏蛋白 / λ pR 启动子</td>
+<td style="text-align: left;">cI 抑制 λ pR；红光时 cI 减少</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>ssrA（LVA）</strong></td>
+<td style="text-align: left;">蛋白降解标签</td>
+<td style="text-align: left;">引导 ClpXP 快速降解 cI</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>pelB</strong></td>
+<td style="text-align: left;">Erwinia carotovora pelB leader（22 aa）</td>
+<td style="text-align: left;">引导 CXCL9 前体进入周质</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>6×His</strong></td>
+<td style="text-align: left;">六聚组氨酸标签</td>
+<td style="text-align: left;">CXCL9 的 Western / ELISA 检测</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>fimH</strong></td>
+<td style="text-align: left;">Ⅰ型菌毛尖端黏附素</td>
+<td style="text-align: left;">结合膀胱伞细胞 uroplakin Ia</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>uroplakin Ia</strong></td>
+<td style="text-align: left;">尿路上皮斑蛋白 Ia</td>
+<td style="text-align: left;">FimH 的受体</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>p15A ori</strong></td>
+<td style="text-align: left;">p15A 复制起点</td>
+<td style="text-align: left;">低拷贝复制子（pZA3 骨架）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>KanR / Tn903 aph</strong></td>
+<td style="text-align: left;">卡那霉素抗性（氨基糖苷磷酸转移酶）</td>
+<td style="text-align: left;">筛选标记（271 aa）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>rrnB T1</strong></td>
+<td style="text-align: left;">rRNA 操纵子终止子</td>
+<td style="text-align: left;">每个表达盒末端的绝缘终止子（123 bp）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>J23106 / B0034</strong></td>
+<td style="text-align: left;">Anderson 组成型启动子 / 标准 RBS</td>
+<td style="text-align: left;">组成型表达元件（BBa_K3739066）</td>
+</tr>
+</tbody></table></div>
+<p class="pg-meta">版本记录：v1.0（2026-12-18）初稿；v1.1（2026-12-18）增补图 3 基因线路示意、图 1 读图指南、附录 A 英文摘要与附录 B 术语表。</p>
+</div>
+    <h3 id="model-x-22">剂量响应曲线工作台</h3>
+<p class="pg-meta">剂量–响应曲线 · Hill 拟合 · 交互式工具</p>
+<p>把三阶段实验方案里的四张图（宿主细胞活力、报告株荧光、杀伤率 Hill 拟合、存活曲线）和三项分析（选点、不确定度、荧光与杀伤对比）做成了可以调参数的工作台。</p>
+<div class="pg-embed-wrap"><iframe class="pg-embed" src="../assets/tools/dose-response-workbench.html" title="剂量响应曲线工作台" loading="lazy"></iframe></div>
+<p class="pg-embed-note"><a href="../assets/tools/dose-response-workbench.html" target="_blank" rel="noopener">在新窗口打开工作台</a></p>
+    </div>
+  </section>
+  <!-- 「Software」是 Dry Lab 页面里的一个小标题，之后的内容和文献放在这个标题下面 -->
+  <section id="software">
+    <h2>Software</h2><nav class="pg-toc" aria-label="On this page"><p class="pg-toc-title">On this page</p><ol><li><a href="#software-x" title="怎么用">怎么用</a></li><li><a href="#software-x-2" title="模型假设与关键参数">模型假设与关键参数</a></li><li><a href="#software-11" title="参数表：11 个输入">参数表：11 个输入</a></li><li><a href="#software-x-3" title="计算结果：五个模块">计算结果：五个模块</a></li><li><a href="#software-x-9" title="衰减曲线与敏感性分析">衰减曲线与敏感性分析</a></li><li><a href="#software-x-12" title="交付前自检">交付前自检</a></li><li><a href="#software-x-13" title="版本说明">版本说明</a></li></ol></nav>
+    <div class="pg-prose">
+<p class="pg-lead">CXCL9 剂量学论证模板（空白填写版）：工程菌持续源 vs 游离蛋白灌注</p>
+<p class="pg-meta">空白填写版 v2.1 · Excel 模型 · 6 个工作表：使用说明 / 参数表 / 计算结果 / 衰减曲线 / 敏感性分析 / 填写示例</p>
+<p>用公开文献里的数字，量化回答一个问题：为什么不能直接灌注 CXCL9 蛋白，而要用工程菌在创缘持续分泌。本版为空白填写版：11 个输入格不含任何预填数字，全部由你们查文献后填写；所有计算都是活公式，填满后结果、结论句和图表自动更新。</p>
+<p><a class="pg-download" href="../assets/files/CXCL9_剂量学论证模板_空白版_v2.1.xlsx" download>下载模板（.xlsx）</a></p>
+<h3 id="software-x">怎么用</h3>
+<p>① 打开「参数表」，在黄色底纹的 11 个 C 列格内填入文献数值（单位见 D 列），并在 H 列写明实际出处（作者/年份/期刊/图或表编号）。F 列写了每条参数去哪类文献查；表头下方有填写进度显示。</p>
+<p>② 打开「计算结果」，看第 ④ 块「等剂量对照臂」和第 ⑤ 块自动生成的结论句——这就是给老师看的那句话。</p>
+<p>③ 打开「衰减曲线」截图出图；「敏感性分析」用来回答“你的分泌速率假设靠不靠谱”。</p>
+<p>④ 想先预览填满后的效果：见最后一页「填写示例（勿引用）」——静态演示，数字不得引用或抄回。</p>
+<p>黄色底纹 = 必须由你填的数值格 ｜ 蓝色字 = 输入（数值或出处文字） ｜ 黑色字 = 本表内公式 ｜ 绿色字 = 跨表引用 ｜ 红色字 = 提醒 / 警示</p>
+<aside class="pg-box pg-box-note"><p>本模板刻意不预填任何数字——避免把示例值误当文献值。11 个参数必须逐个查文献填写，并在 H 列写清出处；没有出处的数字在答辩时会被直接打穿。填完之前，计算结果区显示「待填」、图表为空，都属正常现象，不是坏了。</p></aside>
+<h3 id="software-x-2">模型假设与关键参数</h3>
+<ul><li>· 稳态近似：工程菌组按时间平均的稳态浓度计算，未解微分方程。</li><li>· 完全混合：膀胱腔视为一个充分混合的容器，未考虑空间梯度（那是 1D 反应扩散模型的事，本模板不含）。</li><li>· 工程菌组按“光照占空比”做了时间平均；若要更严格，应改成脉冲式表达再积分。</li><li>· 多次灌注曲线按 0.5 h 步长递推；给药时刻取离 k·τ 最近的 0.5 h 时间格（误差 ≤ 0.25 h）。</li></ul>
+<p>k_DPP4（DPP-4 切割失活速率）是本论证的核心。它越大，两条曲线拉得越开，结论越有力。机制依据：PNAS 2025, 122(16) e2501791122（DPP-4 切割 CXCL9/CXCL10 会削弱其激活 CXCR3 的能力，且鼠源 DPP-4 同样能灭活人源 CXCL9）。</p>
+<h3 id="software-11">参数表：11 个输入</h3>
+<div class="pg-table pg-table-params"><table>
+<thead><tr><th>编号</th><th>参数</th><th>数值</th><th>单位</th><th>文献来源 / 去哪查</th><th>备注</th></tr></thead>
+<tbody>
+<tr><td class="pg-tbl-group" colspan="6">A. 几何与给药</td></tr>
+<tr><td>A1</td><td>膀胱灌注体积 V</td><td><span class="pg-fill">待填</span></td><td>mL</td><td>人膀胱灌注常用约 50 mL；小鼠约 50–100 µL（0.05–0.1 mL）。按你们模型种属取。</td><td>示例值</td></tr>
+<tr><td>A2</td><td>腔内液体更新速率 k_urine（排尿/冲洗）</td><td><span class="pg-fill">待填</span></td><td>h⁻¹</td><td>术后膀胱冲洗、导尿引流、排尿造成的腔内液体清除。查术后膀胱冲洗方案的文献。</td><td>示例值</td></tr>
+<tr><td class="pg-tbl-group" colspan="6">B. 工程菌组</td></tr>
+<tr><td>B1</td><td>创缘定植菌数 N</td><td><span class="pg-fill">待填</span></td><td>CFU</td><td>Rouanne et al., Sci Transl Med 2026, 10.1126/scitranslmed.adv7600（EcN-CXCL13 膀胱癌）；J Transl Med 2026, 10.1186/s12967-026-08194-y（EcN-AS1411-CXCL9）。查其 CFU 给药量与定植量。</td><td>示例值，必须替换</td></tr>
+<tr><td>B2</td><td>单菌 CXCL9 分泌速率 q</td><td><span class="pg-fill">待填</span></td><td>ng/h/CFU</td><td>工程菌分泌趋化因子/细胞因子的典型量级。查同类工程菌的分泌速率测定（ELISA 上清，按 CFU 归一）。这是最不确定的参数，务必做敏感性分析。</td><td>示例值，必须替换</td></tr>
+<tr><td>B3</td><td>光控表达占空比 duty</td><td><span class="pg-fill">待填</span></td><td>无量纲</td><td>每日光照时长 ÷ 24 h。由你们的光控方案决定（见「衰减曲线」页说明）。</td><td>你们的设计值</td></tr>
+<tr><td class="pg-tbl-group" colspan="6">C. 游离蛋白组</td></tr>
+<tr><td>C1</td><td>单次灌注 CXCL9 剂量 D</td><td><span class="pg-fill">待填</span></td><td>µg</td><td>重组人 CXCL9 膀胱灌注剂量。查已发表的膀胱内细胞因子灌注研究（如膀胱内 IL-12 等）作参照。</td><td>示例值</td></tr>
+<tr><td>C2</td><td>给药间隔 τ</td><td><span class="pg-fill">待填</span></td><td>h</td><td>临床膀胱灌注常用每周 1 次或每周多次。填你们拟设的对照臂间隔。</td><td>示例值</td></tr>
+<tr><td class="pg-tbl-group" colspan="6">D. 清除与降解</td></tr>
+<tr><td>D1</td><td>DPP-4 切割失活速率 k_DPP4</td><td><span class="pg-fill">待填</span></td><td>h⁻¹</td><td>PNAS 2025, 122(16) e2501791122：DPP-4 切割 CXCL9/CXCL10 会削弱其激活 CXCR3 的能力。查该文或同类文献的酶动力学/半衰期数据换算。</td><td>★ 核心参数</td></tr>
+<tr><td>D2</td><td>其他非特异清除 k_other（蛋白酶/吸附/弥散）</td><td><span class="pg-fill">待填</span></td><td>h⁻¹</td><td>非 DPP-4 途径的蛋白酶降解、黏液吸附、向组织弥散等。可查趋化因子在体液中的稳定性文献。</td><td>示例值</td></tr>
+<tr><td class="pg-tbl-group" colspan="6">E. 有效性阈值与疗程</td></tr>
+<tr><td>E1</td><td>CXCL9 趋化有效浓度 EC50（CXCR3）</td><td><span class="pg-fill">待填</span></td><td>ng/mL</td><td>CXCL9 对 CXCR3 的趋化 EC50。查 Transwell 趋化实验或受体结合实验文献。</td><td>示例值，必须替换</td></tr>
+<tr><td>E2</td><td>疗程天数</td><td><span class="pg-fill">待填</span></td><td>d</td><td>按你们的给药方案设定。</td><td>你们的设计值</td></tr>
+</tbody>
+</table></div>
+<p>「数值」和「实际出处」两列在模板里是空白的输入格，需要逐条查文献填写，并在出处列写明作者 / 年份 / 期刊 / 图或表编号。</p>
+<h3 id="software-x-3">计算结果：五个模块</h3>
+<p>⚠ 「参数表」已填 0/11：带「待填」的格暂不计算，填满后自动出结果</p>
+<h4 id="software-x-4">① 参数回显（绿色 = 跨表引用「参数表」，其余计算请勿改动）</h4>
+<div class="pg-table"><table>
+<thead><tr><th>参数</th><th>数值</th><th>单位</th><th>来源单元格</th></tr></thead>
+<tbody>
+<tr><td>膀胱灌注体积 V</td><td>待填</td><td>mL</td><td>参数表!C6</td></tr>
+<tr><td>腔内液体更新速率 k_urine</td><td>待填</td><td>h⁻¹</td><td>参数表!C7</td></tr>
+<tr><td>创缘定植菌数 N</td><td>待填</td><td>CFU</td><td>参数表!C9</td></tr>
+<tr><td>单菌分泌速率 q</td><td>待填</td><td>ng/h/CFU</td><td>参数表!C10</td></tr>
+<tr><td>光控占空比 duty</td><td>待填</td><td>—</td><td>参数表!C11</td></tr>
+<tr><td>游离蛋白单次剂量 D</td><td>待填</td><td>µg</td><td>参数表!C13</td></tr>
+<tr><td>给药间隔 τ</td><td>待填</td><td>h</td><td>参数表!C14</td></tr>
+<tr><td>DPP-4 切割速率 k_DPP4</td><td>待填</td><td>h⁻¹</td><td>参数表!C16</td></tr>
+<tr><td>其他清除 k_other</td><td>待填</td><td>h⁻¹</td><td>参数表!C17</td></tr>
+<tr><td>有效浓度阈值 EC50</td><td>待填</td><td>ng/mL</td><td>参数表!C19</td></tr>
+<tr><td>疗程天数</td><td>待填</td><td>d</td><td>参数表!C20</td></tr>
+</tbody>
+</table></div>
+<h4 id="software-x-5">② 工程菌组：创缘持续局部源</h4>
+<div class="pg-table"><table>
+<thead><tr><th>项目</th><th>数值</th><th>单位</th><th>公式</th></tr></thead>
+<tbody>
+<tr><td>总清除率 k_total</td><td>待填</td><td>h⁻¹</td><td>公式: k_DPP4 + k_other + k_urine</td></tr>
+<tr><td>分泌通量</td><td>待填</td><td>ng/h</td><td>公式: N × q × duty</td></tr>
+<tr><td>稳态局部浓度 C_ss</td><td>待填</td><td>ng/mL</td><td>公式: 分泌通量 ÷ (V × k_total)</td></tr>
+<tr><td>为 EC50 的多少倍</td><td>待填</td><td>×</td><td>公式: C_ss ÷ EC50</td></tr>
+</tbody>
+</table></div>
+<h4 id="software-x-6">③ 游离蛋白组：单次灌注</h4>
+<div class="pg-table"><table>
+<thead><tr><th>项目</th><th>数值</th><th>单位</th><th>公式</th></tr></thead>
+<tbody>
+<tr><td>灌注峰值 C_peak</td><td>待填</td><td>ng/mL</td><td>公式: D(µg) × 1000 ÷ V</td></tr>
+<tr><td>峰值为 EC50 的多少倍</td><td>待填</td><td>×</td><td>公式: C_peak ÷ EC50</td></tr>
+<tr><td>峰值跌回 EC50 所需时间</td><td>待填</td><td>h</td><td>公式: ln(C_peak/EC50) ÷ k_total</td></tr>
+<tr><td>24 h 后残余浓度</td><td>待填</td><td>ng/mL</td><td>公式: C_peak × exp(-k_total × 24)</td></tr>
+</tbody>
+</table></div>
+<h4 id="software-x-7">④ 等剂量对照臂：要让游离蛋白达到工程菌组的创缘浓度，得怎么给？</h4>
+<div class="pg-table"><table>
+<thead><tr><th>项目</th><th>数值</th><th>单位</th><th>公式</th></tr></thead>
+<tbody>
+<tr><td>目标浓度（= 工程菌 C_ss）</td><td>待填</td><td>ng/mL</td><td>直接引用 ② 的 C_ss</td></tr>
+<tr><td>每次灌注所需剂量 D_req</td><td>待填</td><td>µg</td><td>公式: 目标浓度 × V ÷ 1000</td></tr>
+<tr><td>单次给药高于 EC50 的维持时间</td><td>待填</td><td>h</td><td>公式: ln(目标/EC50) ÷ k_total</td></tr>
+<tr><td>每日所需灌注次数</td><td>待填</td><td>次/天</td><td>公式: 24 ÷ 维持时间，向上取整</td></tr>
+<tr><td>疗程内总灌注次数</td><td>待填</td><td>次</td><td>公式: 每日次数 × 疗程天数</td></tr>
+<tr><td>疗程内总蛋白用量</td><td>待填</td><td>mg</td><td>公式: D_req × 总次数 ÷ 1000</td></tr>
+</tbody>
+</table></div>
+<h4 id="software-x-8">⑤ 自动生成的结论句（参数一改，这句话自动更新）</h4>
+<p>待参数填全后自动生成结论句（当前「参数表」已填 0/11）</p>
+<h3 id="software-x-9">衰减曲线与敏感性分析</h3>
+<h4 id="software-x-10">衰减曲线</h4>
+<p>衰减曲线：创缘 CXCL9 浓度随时间变化（纵轴为对数坐标）</p>
+<p>B 列 = 工程菌稳态（按占空比做时间平均）；D 列 = 游离蛋白多次灌注叠加，递推式 C(t)=C(t−Δt)·exp(−k·Δt)+给药标记·C_peak，给药时刻取离 k·τ 最近的 0.5 h 时间格。参数未填全时各列为空、图内无数据点，属正常现象。</p>
+<h4 id="software-x-11">敏感性分析</h4>
+<p>敏感性分析：分泌速率 q 与总清除率 k_total 对工程菌稳态浓度的影响</p>
+<p>红格 = 该组合下工程菌创缘浓度低于 EC50，方案在该假设下不成立。</p>
+<p>待「参数表」填全后自动判定（当前已填 0/11）</p>
+<h3 id="software-x-12">交付前自检</h3>
+<ol><li>① 参数表：C 列 11 格都填了数字，H 列 11 条出处都写了；上方「填写进度」显示 数值 11/11、出处 11/11。</li><li>② 计算结果：全表不再出现「待填」或「检查输入」，第 ⑤ 块结论句通顺、可直接引用。</li><li>③ 衰减曲线：工程菌水平线位于 EC50 之上；游离蛋白曲线迅速跌破 EC50。截图时把图例、坐标轴标题一起截进去。</li><li>④ 敏感性分析：看有没有红格；有红格就按 A14 的提示调整（提高定植量、表达强度或光照时间），或在报告里如实讨论。</li><li>⑤ 另存一份填好参数的副本（文件名加日期）作为报告附件；空白模板原样留在 wiki 上供下一版复用。</li></ol>
+<h3 id="software-x-13">版本说明</h3>
+<p>v2 空白填写版（wiki 交付版）：清空 v1 的示例值并给全部公式加「待填」门控；新增 H 列「实际出处」、填写进度、交付前自检、输入校验与工作表保护（只可编辑「参数表」的输入格）。</p>
+<p>v1 示例版：全部为示例值、仅供跑通图表，数值已静态归档到「填写示例（勿引用）」页。</p>
+<aside class="pg-box pg-box-note"><p class="pg-box-title">填写示例（静态参考，数字不得引用）</p><p>本页把原 v1 模板的 11 个示例值填满后的结果静态列在这里，只用于对照“填完之后长什么样、量级大概多少”。这些数字全部是示例值，不是文献值——不能抄进「参数表」，也不能写进报告。</p></aside>
+
+    </div>
+  </section>
+</main>
+
+<script src="../assets/js/wiki-data.js?v=4"></script>
+<script src="../assets/js/page-shell.js?v=2"></script>
+<script src="../assets/js/embed.js?v=2"></script>
+</body>
+</html>

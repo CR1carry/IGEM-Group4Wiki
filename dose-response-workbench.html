@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>剂量-响应曲线工作台 · Hill 拟合</title>
+<style>
+:root{
+  --ink:#1b1b19; --ink2:#4a4a43; --ink3:#85857c;
+  --rule:#e3dfd6; --rule2:#cdc7ba;
+  --bg:#fbfaf7; --paper:#fff;
+  --light:#a8641f; --atc:#9b4531; --accent:#2c5a4b;
+  --lightbg:#fdf5ea; --atcbg:#fbeeea;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{margin:0;font-weight:600;line-height:1.35}
+p{margin:0 0 .8em}
+code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.88em;background:#f1eee7;padding:1px 5px;border-radius:2px}
+
+header.top{background:var(--paper);border-bottom:1px solid var(--rule);padding:26px 0 22px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header.top h1{font-size:24px}
+
+main{max-width:1180px;margin:0 auto;padding:0 24px 80px}
+
+.panel{background:var(--paper);border:1px solid var(--rule);margin:26px 0 0;padding:22px 24px 24px}
+.panel > h2{font-size:18px;display:flex;align-items:center;gap:10px}
+.panel > h2 .no{
+  font-size:12px;font-weight:600;color:#fff;background:var(--accent);
+  padding:2px 8px;border-radius:2px;letter-spacing:.04em;
+}
+.panel > .desc{color:var(--ink3);font-size:13.5px;margin:6px 0 18px}
+
+.grid{display:grid;grid-template-columns:1fr 340px;gap:22px;align-items:start}
+@media (max-width:900px){ .grid{grid-template-columns:1fr} }
+
+.chart-box{border:1px solid var(--rule);background:#fdfdfb;padding:6px}
+svg.chart{display:block;width:100%;height:auto}
+
+.io label{display:block;font-size:12.5px;font-weight:600;margin:0 0 4px;letter-spacing:.02em}
+.io .lbl-light{color:var(--light)}
+.io .lbl-atc{color:var(--atc)}
+.io textarea{
+  width:100%;height:112px;resize:vertical;
+  font-family:"SF Mono",Menlo,Consolas,monospace;font-size:12.5px;line-height:1.6;
+  border:1px solid var(--rule2);background:#fdfdfb;color:var(--ink2);
+  padding:8px 10px;border-radius:2px;
+}
+.io textarea:focus{outline:none;border-color:var(--accent);background:#fff}
+.io .row{margin-bottom:14px}
+.hint{font-size:11.5px;color:var(--ink3);margin-top:3px}
+
+.opts{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 14px;font-size:12.5px;color:var(--ink2)}
+.opts label{display:inline-flex;align-items:center;gap:5px;font-weight:500;margin:0;cursor:pointer}
+.opts input[type=number]{width:62px;padding:2px 6px;border:1px solid var(--rule2);border-radius:2px;font-size:12.5px;font-family:inherit}
+.opts select{padding:2px 6px;border:1px solid var(--rule2);border-radius:2px;font-size:12.5px;font-family:inherit;background:#fff}
+
+.output{margin-top:16px;border-top:1px solid var(--rule);padding-top:14px}
+.output h4{margin:0 0 8px;font-size:12px;letter-spacing:.1em;color:var(--ink3);font-weight:600}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:13.5px}
+.kv dt{color:var(--ink3)}
+.kv dd{margin:0;font-variant-numeric:tabular-nums;font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13px}
+.kv dd strong{color:var(--accent)}
+.err{color:#a33;font-size:13px;margin-top:8px;display:none}
+
+.badge{display:inline-block;font-size:11px;padding:1px 6px;border-radius:2px;background:#eef4f0;color:var(--accent);font-weight:600;letter-spacing:.04em;vertical-align:1px}
+
+
+button.fit{
+  margin-top:4px;padding:7px 16px;border:1px solid var(--accent);background:var(--accent);
+  color:#fff;font-size:13.5px;border-radius:2px;cursor:pointer;font-family:inherit;font-weight:500;
+}
+button.fit:hover{background:#24503f}
+button.ghost{
+  margin-top:4px;padding:7px 14px;border:1px solid var(--rule2);background:#fff;
+  color:var(--ink2);font-size:13px;border-radius:2px;cursor:pointer;font-family:inherit;
+}
+button.ghost:hover{border-color:var(--ink3)}
+
+.l1-legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;color:var(--ink3);margin:0 0 16px}
+.l1-legend b{color:var(--ink2);font-family:Georgia,serif;font-size:13px}
+.l1-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){ .l1-grid{grid-template-columns:1fr} }
+.l1-col{border:1px solid var(--rule);background:#fdfdfb;padding:16px 18px 14px;border-top:3px solid var(--light)}
+.l1-col.atc{border-top-color:var(--atc)}
+.l1-head{font-size:13.5px;font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:7px}
+.swatch{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.l1-big{font-family:Georgia,"Times New Roman",serif;font-size:26px;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums}
+.l1-big span{font-size:12px;color:var(--ink3);font-family:inherit;font-weight:400}
+.l1-sub{font-size:11.5px;color:var(--ink3);margin:2px 0 12px;letter-spacing:.03em}
+.l1-rowline{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12.5px;padding:6px 0;border-top:1px dotted var(--rule)}
+.l1-rowline > span:first-child{color:var(--ink3);flex:none}
+.l1-rowline > span:last-child{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:12.5px;text-align:right}
+.morph-tag{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:2px;letter-spacing:.03em;font-family:inherit}
+.morph-tag.A{background:#fdf5ea;color:#a8641f}
+.morph-tag.B{background:#eef4f0;color:#2c5a4b}
+.morph-tag.C{background:#eceff2;color:#4a5364}
+.morph-tag.ok-tag{background:#eef4f0;color:#2c5a4b}
+.morph-tag.bad-tag{background:#fbeeea;color:#9b4531}
+.l1-reason{margin-top:12px;padding-top:10px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--ink2);line-height:1.65}
+.l1-empty{font-size:13px;color:var(--ink3);padding:22px 0}
+
+.l2-bar{display:flex;height:26px;border:1px solid var(--rule2);background:#f4f1ea;margin:12px 0 5px;overflow:hidden}
+.l2-seg{height:100%;display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;font-family:"SF Mono",Menlo,monospace;overflow:hidden;white-space:nowrap}
+.l2-scale{display:flex;justify-content:space-between;font-size:10.5px;color:var(--ink3);font-family:"SF Mono",Menlo,monospace;font-variant-numeric:tabular-nums}
+.l2-verdict{margin-top:10px;padding-top:9px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--ink2);line-height:1.6}
+.l2-stale{font-size:12px;color:#9b4531;align-self:center}
+
+.l3-head{font-size:13.5px;font-weight:600;margin-bottom:4px;display:flex;align-items:center;gap:7px}
+.l3-base{font-size:11.5px;color:var(--ink3);margin:0 0 12px;line-height:1.65}
+.l3-row{display:grid;grid-template-columns:50px 1fr 40px;gap:10px;align-items:center;padding:8px 0;border-top:1px dotted var(--rule)}
+.l3-dose{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:12.5px;color:var(--ink2);text-align:right}
+.l3-bars{display:flex;flex-direction:column;gap:3px}
+.l3-bar{position:relative;height:15px;background:#f4f1ea;display:flex;align-items:center;overflow:hidden}
+.l3-bar i{display:block;height:100%;opacity:.9}
+.l3-bar em{position:absolute;right:4px;font-style:normal;font-size:10.5px;color:var(--ink3);font-family:"SF Mono",Menlo,monospace;font-variant-numeric:tabular-nums}
+.l3-diff{font-family:"SF Mono",Menlo,monospace;font-size:12px;text-align:right;color:var(--ink3);font-variant-numeric:tabular-nums}
+.l3-diff.big{color:#9b4531;font-weight:600}
+.l3-sum{margin-top:12px;padding-top:10px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--ink2);line-height:1.65}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <h1>剂量-响应曲线工作台</h1>
+  </div>
+</header>
+
+<main>
+
+<section class="panel" id="p1">
+  <h2><span class="no">图 1</span>宿主细胞活力（安全窗口）</h2>
+  <p class="desc">横轴剂量、纵轴相对细胞活力。不拟合，只在相邻两点间做线性插值，找活力跌到目标水平时的剂量。默认目标 0.70（ISO 10993-5 / GB/T 16886.5 的法定非细胞毒界线）。</p>
+  <div class="grid">
+    <div class="chart-box"><svg class="chart" id="c1" viewBox="0 0 560 380"><g><line x1="126.70434746567798" y1="18" x2="126.70434746567798" y2="334" stroke="#eeece5" stroke-width="1"></line><text x="126.70434746567798" y="351" text-anchor="middle" fill="#8b8b82" font-size="10.5">1</text><line x1="285.97676015807946" y1="18" x2="285.97676015807946" y2="334" stroke="#eeece5" stroke-width="1"></line><text x="285.97676015807946" y="351" text-anchor="middle" fill="#8b8b82" font-size="10.5">10</text><line x1="445.24917285048093" y1="18" x2="445.24917285048093" y2="334" stroke="#eeece5" stroke-width="1"></line><text x="445.24917285048093" y="351" text-anchor="middle" fill="#8b8b82" font-size="10.5">100</text><line x1="58" y1="334" x2="542" y2="334" stroke="#eeece5" stroke-width="1"></line><text x="50" y="337.5" text-anchor="end" fill="#8b8b82" font-size="10.5">0</text><line x1="58" y1="270.8" x2="542" y2="270.8" stroke="#eeece5" stroke-width="1"></line><text x="50" y="274.3" text-anchor="end" fill="#8b8b82" font-size="10.5">0.22</text><line x1="58" y1="207.6" x2="542" y2="207.6" stroke="#eeece5" stroke-width="1"></line><text x="50" y="211.1" text-anchor="end" fill="#8b8b82" font-size="10.5">0.45</text><line x1="58" y1="144.39999999999998" x2="542" y2="144.39999999999998" stroke="#eeece5" stroke-width="1"></line><text x="50" y="147.89999999999998" text-anchor="end" fill="#8b8b82" font-size="10.5">0.67</text><line x1="58" y1="81.19999999999999" x2="542" y2="81.19999999999999" stroke="#eeece5" stroke-width="1"></line><text x="50" y="84.69999999999999" text-anchor="end" fill="#8b8b82" font-size="10.5">0.9</text><line x1="58" y1="18" x2="542" y2="18" stroke="#eeece5" stroke-width="1"></line><text x="50" y="21.5" text-anchor="end" fill="#8b8b82" font-size="10.5">1.12</text></g><line x1="58" y1="334" x2="542" y2="334" stroke="#b9b3a6" stroke-width="1"></line><line x1="58" y1="18" x2="58" y2="334" stroke="#b9b3a6" stroke-width="1"></line><text x="300" y="372" text-anchor="middle" fill="#6d6d65" font-size="11.5">诱导剂量（µW·cm⁻² / ng·mL⁻¹）</text><text x="14" y="176" text-anchor="middle" fill="#6d6d65" font-size="11.5" transform="rotate(-90 14 176)">相对细胞活力</text><line x1="58" y1="136.50000000000003" x2="542" y2="136.50000000000003" stroke="#b08a3c" stroke-width="1.2" stroke-dasharray="5 4"></line><text x="540" y="131.50000000000003" text-anchor="end" fill="#b08a3c" font-size="10.5">目标 0.7</text><path d="M 78.8 51.9 L 126.7 51.9 L 174.7 51.9 L 238.0 51.9 L 286.0 60.3 L 314.0 91.4 L 333.9 130.9 L 362.0 192.9" fill="none" stroke="#a8641f" stroke-width="1.6" stroke-linejoin="round" opacity=".85"></path><circle cx="78.75857376349254" cy="51.85714285714289" r="3.6" fill="#fff" stroke="#a8641f" stroke-width="1.8"></circle><circle cx="126.70434746567798" cy="51.85714285714289" r="3.6" fill="#fff" stroke="#a8641f" stroke-width="1.8"></circle><circle cx="174.65012116786343" cy="51.85714285714289" r="3.6" fill="#fff" stroke="#a8641f" stroke-width="1.8"></circle><circle cx="238.030986455894" cy="51.85714285714289" r="3.6" fill="#fff" stroke="#a8641f" stroke-width="1.8"></circle><circle cx="285.97676015807946" cy="60.32142857142861" r="3.6" fill="#fff" stroke="#a8641f" stroke-width="1.8"></circle><circle cx="314.0232398419205" cy="91.35714285714289" r="3.6" fill="#fff" stroke="#a8641f" stroke-width="1.8"></circle><circle cx="333.9225338602649" cy="130.8571428571429" r="3.6" fill="#fff" stroke="#a8641f" stroke-width="1.8"></circle><circle cx="361.9690135441059" cy="192.92857142857144" r="3.6" fill="#fff" stroke="#a8641f" stroke-width="1.8"></circle><path d="M 126.7 51.9 L 202.7 51.9 L 286.0 51.9 L 362.0 51.9 L 409.9 63.1 L 445.2 108.3 L 493.2 215.5 L 521.2 271.9" fill="none" stroke="#9b4531" stroke-width="1.6" stroke-linejoin="round" opacity=".85"></path><circle cx="126.70434746567798" cy="51.85714285714289" r="3.6" fill="#fff" stroke="#9b4531" stroke-width="1.8"></circle><circle cx="202.69660085170446" cy="51.85714285714289" r="3.6" fill="#fff" stroke="#9b4531" stroke-width="1.8"></circle><circle cx="285.97676015807946" cy="51.85714285714289" r="3.6" fill="#fff" stroke="#9b4531" stroke-width="1.8"></circle><circle cx="361.9690135441059" cy="51.85714285714289" r="3.6" fill="#fff" stroke="#9b4531" stroke-width="1.8"></circle><circle cx="409.9147872462913" cy="63.14285714285717" r="3.6" fill="#fff" stroke="#9b4531" stroke-width="1.8"></circle><circle cx="445.24917285048093" cy="108.28571428571428" r="3.6" fill="#fff" stroke="#9b4531" stroke-width="1.8"></circle><circle cx="493.1949465526664" cy="215.5" r="3.6" fill="#fff" stroke="#9b4531" stroke-width="1.8"></circle><circle cx="521.2414262365076" cy="271.92857142857144" r="3.6" fill="#fff" stroke="#9b4531" stroke-width="1.8"></circle><line x1="64" y1="23" x2="80" y2="23" stroke="#a8641f" stroke-width="2"></line><text x="85" y="27" fill="#6d6d65" font-size="10.5">光控</text><line x1="125" y1="23" x2="141" y2="23" stroke="#9b4531" stroke-width="2"></line><text x="146" y="27" fill="#6d6d65" font-size="10.5">aTc</text></svg></div>
+    <div class="io">
+      <div class="opts">
+        <label>目标水平 <input type="number" id="t1" value="0.70" step="0.01" min="0" max="1"></label>
+        <label>横轴
+          <select id="s1"><option value="log">对数</option><option value="lin">线性</option></select>
+        </label>
+      </div>
+      <div class="row">
+        <label class="lbl-light">光控（µW·cm⁻² , 活力）</label>
+        <textarea id="d1L" spellcheck="false">0.5, 1.00
+1, 1.00
+2, 1.00
+5, 1.00
+10, 0.97
+15, 0.86
+20, 0.72
+30, 0.50</textarea>
+        <div class="hint">每行一对，逗号或空格分隔</div>
+      </div>
+      <div class="row">
+        <label class="lbl-atc">aTc（ng·mL⁻¹ , 活力）</label>
+        <textarea id="d1A" spellcheck="false">1, 1.00
+3, 1.00
+10, 1.00
+30, 1.00
+60, 0.96
+100, 0.80
+200, 0.42
+300, 0.22</textarea>
+      </div>
+      <div class="output">
+        <h4>插值结果</h4>
+        <dl class="kv" id="o1"></dl>
+        <div class="err" id="e1"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="p2">
+  <h2><span class="no">图 2</span>报告株荧光（表达量）</h2>
+  <p class="desc">横轴剂量、纵轴荧光强度。只画折线，不做拟合——这类曲线通常没有明确上平台，拟合会给出虚假的 K。</p>
+  <div class="grid">
+    <div class="chart-box"><svg class="chart" id="c2" viewBox="0 0 560 380"><g><line x1="85.9039455910326" y1="18" x2="85.9039455910326" y2="334" stroke="#eeece5" stroke-width="1"></line><text x="85.9039455910326" y="351" text-anchor="middle" fill="#8b8b82" font-size="10.5">1</text><line x1="300" y1="18" x2="300" y2="334" stroke="#eeece5" stroke-width="1"></line><text x="300" y="351" text-anchor="middle" fill="#8b8b82" font-size="10.5">10</text><line x1="514.0960544089673" y1="18" x2="514.0960544089673" y2="334" stroke="#eeece5" stroke-width="1"></line><text x="514.0960544089673" y="351" text-anchor="middle" fill="#8b8b82" font-size="10.5">100</text><line x1="58" y1="334" x2="542" y2="334" stroke="#eeece5" stroke-width="1"></line><text x="50" y="337.5" text-anchor="end" fill="#8b8b82" font-size="10.5">-0.66</text><line x1="58" y1="270.8" x2="542" y2="270.8" stroke="#eeece5" stroke-width="1"></line><text x="50" y="274.3" text-anchor="end" fill="#8b8b82" font-size="10.5">0.64</text><line x1="58" y1="207.60000000000002" x2="542" y2="207.60000000000002" stroke="#eeece5" stroke-width="1"></line><text x="50" y="211.10000000000002" text-anchor="end" fill="#8b8b82" font-size="10.5">1.95</text><line x1="58" y1="144.4" x2="542" y2="144.4" stroke="#eeece5" stroke-width="1"></line><text x="50" y="147.9" text-anchor="end" fill="#8b8b82" font-size="10.5">3.25</text><line x1="58" y1="81.20000000000002" x2="542" y2="81.20000000000002" stroke="#eeece5" stroke-width="1"></line><text x="50" y="84.70000000000002" text-anchor="end" fill="#8b8b82" font-size="10.5">4.56</text><line x1="58" y1="18" x2="542" y2="18" stroke="#eeece5" stroke-width="1"></line><text x="50" y="21.5" text-anchor="end" fill="#8b8b82" font-size="10.5">5.86</text></g><line x1="58" y1="334" x2="542" y2="334" stroke="#b9b3a6" stroke-width="1"></line><line x1="58" y1="18" x2="58" y2="334" stroke="#b9b3a6" stroke-width="1"></line><text x="300" y="372" text-anchor="middle" fill="#6d6d65" font-size="11.5">诱导剂量（µW·cm⁻² / ng·mL⁻¹）</text><text x="14" y="176" text-anchor="middle" fill="#6d6d65" font-size="11.5" transform="rotate(-90 14 176)">荧光强度（相对单位）</text><path d="M 85.9 292.2 L 150.4 277.7 L 235.6 229.2 L 300.0 156.6 L 364.4 122.8" fill="none" stroke="#a8641f" stroke-width="1.6" stroke-linejoin="round" opacity=".85"></path><circle cx="85.9039455910326" cy="292.1764705882353" r="3.6" fill="#fff" stroke="#a8641f" stroke-width="1.8"></circle><circle cx="150.35327992143954" cy="277.65441176470586" r="3.6" fill="#fff" stroke="#a8641f" stroke-width="1.8"></circle><circle cx="235.5506656695931" cy="229.24754901960785" r="3.6" fill="#fff" stroke="#a8641f" stroke-width="1.8"></circle><circle cx="300" cy="156.63725490196077" r="3.6" fill="#fff" stroke="#a8641f" stroke-width="1.8"></circle><circle cx="364.449334330407" cy="122.75245098039213" r="3.6" fill="#fff" stroke="#a8641f" stroke-width="1.8"></circle><path d="M 85.9 292.2 L 150.4 277.7 L 235.6 229.2 L 300.0 88.9 L 402.1 74.3 L 514.1 59.8" fill="none" stroke="#9b4531" stroke-width="1.6" stroke-linejoin="round" opacity=".85"></path><circle cx="85.9039455910326" cy="292.1764705882353" r="3.6" fill="#fff" stroke="#9b4531" stroke-width="1.8"></circle><circle cx="150.35327992143954" cy="277.65441176470586" r="3.6" fill="#fff" stroke="#9b4531" stroke-width="1.8"></circle><circle cx="235.5506656695931" cy="229.24754901960785" r="3.6" fill="#fff" stroke="#9b4531" stroke-width="1.8"></circle><circle cx="300" cy="88.86764705882354" r="3.6" fill="#fff" stroke="#9b4531" stroke-width="1.8"></circle><circle cx="402.1497781101356" cy="74.34558823529409" r="3.6" fill="#fff" stroke="#9b4531" stroke-width="1.8"></circle><circle cx="514.0960544089673" cy="59.823529411764696" r="3.6" fill="#fff" stroke="#9b4531" stroke-width="1.8"></circle><line x1="64" y1="23" x2="80" y2="23" stroke="#a8641f" stroke-width="2"></line><text x="85" y="27" fill="#6d6d65" font-size="10.5">光控</text><line x1="125" y1="23" x2="141" y2="23" stroke="#9b4531" stroke-width="2"></line><text x="146" y="27" fill="#6d6d65" font-size="10.5">aTc</text></svg></div>
+    <div class="io">
+      <div class="opts">
+        <label>横轴
+          <select id="s2"><option value="log">对数</option><option value="lin">线性</option></select>
+        </label>
+      </div>
+      <div class="row">
+        <label class="lbl-light">光控（µW·cm⁻² , 荧光）</label>
+        <textarea id="d2L" spellcheck="false">1, 0.20
+2, 0.50
+5, 1.50
+10, 3.00
+20, 3.70</textarea>
+      </div>
+      <div class="row">
+        <label class="lbl-atc">aTc（ng·mL⁻¹ , 荧光）</label>
+        <textarea id="d2A" spellcheck="false">1, 0.20
+2, 0.50
+5, 1.50
+10, 4.40
+30, 4.70
+100, 5.00</textarea>
+      </div>
+      <div class="output">
+        <h4>读数</h4>
+        <dl class="kv" id="o2"></dl>
+        <div class="err" id="e2"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="p3">
+  <h2><span class="no">图 3</span>杀伤率 · 四参数 Hill 拟合 <span class="badge">可拟合</span></h2>
+  <p class="desc">模型：E(d) = E₀ + (E<sub>max</sub> − E₀) · d<sup>n</sup> / (K<sup>n</sup> + d<sup>n</sup>)。E₀ 与 E<sub>max</sub> 均作为自由参数，不强制为 0 或 1。</p>
+  <div class="grid">
+    <div class="chart-box"><svg class="chart" id="c3" viewBox="0 0 560 380"><g><line x1="126.70434746567798" y1="18" x2="126.70434746567798" y2="334" stroke="#eeece5" stroke-width="1"></line><text x="126.70434746567798" y="351" text-anchor="middle" fill="#8b8b82" font-size="10.5">1</text><line x1="285.97676015807946" y1="18" x2="285.97676015807946" y2="334" stroke="#eeece5" stroke-width="1"></line><text x="285.97676015807946" y="351" text-anchor="middle" fill="#8b8b82" font-size="10.5">10</text><line x1="445.24917285048093" y1="18" x2="445.24917285048093" y2="334" stroke="#eeece5" stroke-width="1"></line><text x="445.24917285048093" y="351" text-anchor="middle" fill="#8b8b82" font-size="10.5">100</text><line x1="58" y1="334" x2="542" y2="334" stroke="#eeece5" stroke-width="1"></line><text x="50" y="337.5" text-anchor="end" fill="#8b8b82" font-size="10.5">-0.06</text><line x1="58" y1="270.8" x2="542" y2="270.8" stroke="#eeece5" stroke-width="1"></line><text x="50" y="274.3" text-anchor="end" fill="#8b8b82" font-size="10.5">0.18</text><line x1="58" y1="207.6" x2="542" y2="207.6" stroke="#eeece5" stroke-width="1"></line><text x="50" y="211.1" text-anchor="end" fill="#8b8b82" font-size="10.5">0.41</text><line x1="58" y1="144.39999999999998" x2="542" y2="144.39999999999998" stroke="#eeece5" stroke-width="1"></line><text x="50" y="147.89999999999998" text-anchor="end" fill="#8b8b82" font-size="10.5">0.65</text><line x1="58" y1="81.19999999999999" x2="542" y2="81.19999999999999" stroke="#eeece5" stroke-width="1"></line><text x="50" y="84.69999999999999" text-anchor="end" fill="#8b8b82" font-size="10.5">0.88</text><line x1="58" y1="18" x2="542" y2="18" stroke="#eeece5" stroke-width="1"></line><text x="50" y="21.5" text-anchor="end" fill="#8b8b82" font-size="10.5">1.12</text></g><line x1="58" y1="334" x2="542" y2="334" stroke="#b9b3a6" stroke-width="1"></line><line x1="58" y1="18" x2="58" y2="334" stroke="#b9b3a6" stroke-width="1"></line><text x="300" y="372" text-anchor="middle" fill="#6d6d65" font-size="11.5">诱导剂量（µW·cm⁻² / ng·mL⁻¹）</text><text x="14" y="176" text-anchor="middle" fill="#6d6d65" font-size="11.5" transform="rotate(-90 14 176)">杀伤率</text><circle cx="78.75857376349254" cy="309.89830508474574" r="3.6" fill="#fff" stroke="#a8641f" stroke-width="1.8"></circle><circle cx="126.70434746567798" cy="307.22033898305085" r="3.6" fill="#fff" stroke="#a8641f" stroke-width="1.8"></circle><circle cx="174.65012116786343" cy="291.1525423728814" r="3.6" fill="#fff" stroke="#a8641f" stroke-width="1.8"></circle><circle cx="238.030986455894" cy="205.4576271186441" r="3.6" fill="#fff" stroke="#a8641f" stroke-width="1.8"></circle><circle cx="285.97676015807946" cy="87.62711864406785" r="3.6" fill="#fff" stroke="#a8641f" stroke-width="1.8"></circle><circle cx="333.9225338602649" cy="50.13559322033899" r="3.6" fill="#fff" stroke="#a8641f" stroke-width="1.8"></circle><circle cx="381.8683075624503" cy="50.13559322033899" r="3.6" fill="#fff" stroke="#a8641f" stroke-width="1.8"></circle><circle cx="285.97676015807946" cy="315.2542372881356" r="3.6" fill="#fff" stroke="#9b4531" stroke-width="1.8"></circle><circle cx="361.9690135441059" cy="63.525423728813564" r="3.6" fill="#fff" stroke="#9b4531" stroke-width="1.8"></circle><circle cx="445.24917285048093" cy="50.13559322033899" r="3.6" fill="#fff" stroke="#9b4531" stroke-width="1.8"></circle><circle cx="521.2414262365076" cy="50.13559322033899" r="3.6" fill="#fff" stroke="#9b4531" stroke-width="1.8"></circle><path d=" M 58.0 306.9 L 60.0 306.9 L 62.0 306.9 L 64.1 306.9 L 66.1 306.9 L 68.1 306.8 L 70.1 306.8 L 72.1 306.8 L 74.1 306.8 L 76.2 306.8 L 78.2 306.8 L 80.2 306.8 L 82.2 306.7 L 84.2 306.7 L 86.2 306.7 L 88.3 306.7 L 90.3 306.7 L 92.3 306.6 L 94.3 306.6 L 96.3 306.6 L 98.3 306.5 L 100.4 306.5 L 102.4 306.5 L 104.4 306.4 L 106.4 306.4 L 108.4 306.3 L 110.4 306.3 L 112.5 306.2 L 114.5 306.1 L 116.5 306.1 L 118.5 306.0 L 120.5 305.9 L 122.5 305.8 L 124.6 305.7 L 126.6 305.6 L 128.6 305.4 L 130.6 305.3 L 132.6 305.2 L 134.6 305.0 L 136.7 304.8 L 138.7 304.6 L 140.7 304.4 L 142.7 304.2 L 144.7 303.9 L 146.7 303.7 L 148.8 303.4 L 150.8 303.1 L 152.8 302.7 L 154.8 302.3 L 156.8 301.9 L 158.8 301.5 L 160.8 301.0 L 162.9 300.5 L 164.9 299.9 L 166.9 299.3 L 168.9 298.6 L 170.9 297.8 L 172.9 297.0 L 175.0 296.2 L 177.0 295.2 L 179.0 294.2 L 181.0 293.1 L 183.0 291.9 L 185.0 290.7 L 187.1 289.3 L 189.1 287.8 L 191.1 286.2 L 193.1 284.5 L 195.1 282.6 L 197.2 280.6 L 199.2 278.5 L 201.2 276.2 L 203.2 273.8 L 205.2 271.2 L 207.2 268.4 L 209.3 265.5 L 211.3 262.3 L 213.3 259.0 L 215.3 255.5 L 217.3 251.8 L 219.3 248.0 L 221.3 243.9 L 223.4 239.6 L 225.4 235.2 L 227.4 230.6 L 229.4 225.8 L 231.4 220.9 L 233.5 215.8 L 235.5 210.6 L 237.5 205.2 L 239.5 199.8 L 241.5 194.3 L 243.5 188.7 L 245.6 183.0 L 247.6 177.4 L 249.6 171.7 L 251.6 166.1 L 253.6 160.5 L 255.6 154.9 L 257.6 149.5 L 259.7 144.1 L 261.7 138.9 L 263.7 133.8 L 265.7 128.8 L 267.7 124.0 L 269.8 119.3 L 271.8 114.9 L 273.8 110.6 L 275.8 106.5 L 277.8 102.6 L 279.8 98.8 L 281.9 95.3 L 283.9 92.0 L 285.9 88.8 L 287.9 85.8 L 289.9 83.0 L 291.9 80.4 L 293.9 77.9 L 296.0 75.6 L 298.0 73.4 L 300.0 71.4 L 302.0 69.5 L 304.0 67.8 L 306.1 66.2 L 308.1 64.6 L 310.1 63.2 L 312.1 61.9 L 314.1 60.7 L 316.1 59.6 L 318.1 58.6 L 320.2 57.7 L 322.2 56.8 L 324.2 56.0 L 326.2 55.2 L 328.2 54.5 L 330.3 53.9 L 332.3 53.3 L 334.3 52.8 L 336.3 52.3 L 338.3 51.8 L 340.3 51.4 L 342.4 51.0 L 344.4 50.7 L 346.4 50.3 L 348.4 50.0 L 350.4 49.8 L 352.4 49.5 L 354.5 49.3 L 356.5 49.1 L 358.5 48.9 L 360.5 48.7 L 362.5 48.5 L 364.5 48.4 L 366.6 48.2 L 368.6 48.1 L 370.6 48.0 L 372.6 47.9 L 374.6 47.8 L 376.6 47.7 L 378.6 47.6 L 380.7 47.5 L 382.7 47.5 L 384.7 47.4 L 386.7 47.3 L 388.7 47.3 L 390.7 47.2 L 392.8 47.2 L 394.8 47.2 L 396.8 47.1 L 398.8 47.1 L 400.8 47.1 L 402.9 47.0 L 404.9 47.0 L 406.9 47.0 L 408.9 46.9 L 410.9 46.9 L 412.9 46.9 L 415.0 46.9 L 417.0 46.9 L 419.0 46.9 L 421.0 46.8 L 423.0 46.8 L 425.0 46.8 L 427.1 46.8 L 429.1 46.8 L 431.1 46.8 L 433.1 46.8 L 435.1 46.8 L 437.1 46.8 L 439.2 46.8 L 441.2 46.8 L 443.2 46.8 L 445.2 46.8 L 447.2 46.7 L 449.2 46.7 L 451.3 46.7 L 453.3 46.7 L 455.3 46.7 L 457.3 46.7 L 459.3 46.7 L 461.3 46.7 L 463.4 46.7 L 465.4 46.7 L 467.4 46.7 L 469.4 46.7 L 471.4 46.7 L 473.4 46.7 L 475.4 46.7 L 477.5 46.7 L 479.5 46.7 L 481.5 46.7 L 483.5 46.7 L 485.5 46.7 L 487.5 46.7 L 489.6 46.7 L 491.6 46.7 L 493.6 46.7 L 495.6 46.7 L 497.6 46.7 L 499.6 46.7 L 501.7 46.7 L 503.7 46.7 L 505.7 46.7 L 507.7 46.7 L 509.7 46.7 L 511.8 46.7 L 513.8 46.7 L 515.8 46.7 L 517.8 46.7 L 519.8 46.7 L 521.8 46.7 L 523.9 46.7 L 525.9 46.7 L 527.9 46.7 L 529.9 46.7 L 531.9 46.7 L 533.9 46.7 L 536.0 46.7 L 538.0 46.7 L 540.0 46.7 L 542.0 46.7" fill="none" stroke="#a8641f" stroke-width="2" stroke-dasharray="6 4" opacity=".95"></path><path d=" M 58.0 316.1 L 60.0 316.1 L 62.0 316.1 L 64.1 316.1 L 66.1 316.1 L 68.1 316.1 L 70.1 316.1 L 72.1 316.1 L 74.1 316.1 L 76.2 316.1 L 78.2 316.1 L 80.2 316.1 L 82.2 316.1 L 84.2 316.1 L 86.2 316.1 L 88.3 316.1 L 90.3 316.1 L 92.3 316.1 L 94.3 316.1 L 96.3 316.1 L 98.3 316.1 L 100.4 316.1 L 102.4 316.1 L 104.4 316.1 L 106.4 316.1 L 108.4 316.1 L 110.4 316.1 L 112.5 316.1 L 114.5 316.1 L 116.5 316.1 L 118.5 316.1 L 120.5 316.1 L 122.5 316.1 L 124.6 316.1 L 126.6 316.1 L 128.6 316.1 L 130.6 316.1 L 132.6 316.1 L 134.6 316.1 L 136.7 316.1 L 138.7 316.1 L 140.7 316.1 L 142.7 316.1 L 144.7 316.1 L 146.7 316.1 L 148.8 316.1 L 150.8 316.1 L 152.8 316.1 L 154.8 316.1 L 156.8 316.1 L 158.8 316.1 L 160.8 316.1 L 162.9 316.1 L 164.9 316.1 L 166.9 316.1 L 168.9 316.1 L 170.9 316.1 L 172.9 316.1 L 175.0 316.1 L 177.0 316.1 L 179.0 316.1 L 181.0 316.1 L 183.0 316.1 L 185.0 316.1 L 187.1 316.1 L 189.1 316.1 L 191.1 316.1 L 193.1 316.1 L 195.1 316.1 L 197.2 316.1 L 199.2 316.1 L 201.2 316.1 L 203.2 316.1 L 205.2 316.1 L 207.2 316.1 L 209.3 316.1 L 211.3 316.1 L 213.3 316.1 L 215.3 316.1 L 217.3 316.1 L 219.3 316.1 L 221.3 316.1 L 223.4 316.1 L 225.4 316.1 L 227.4 316.1 L 229.4 316.1 L 231.4 316.1 L 233.5 316.1 L 235.5 316.1 L 237.5 316.1 L 239.5 316.1 L 241.5 316.1 L 243.5 316.1 L 245.6 316.1 L 247.6 316.1 L 249.6 316.1 L 251.6 316.1 L 253.6 316.1 L 255.6 316.0 L 257.6 316.0 L 259.7 316.0 L 261.7 316.0 L 263.7 316.0 L 265.7 315.9 L 267.7 315.9 L 269.8 315.8 L 271.8 315.7 L 273.8 315.7 L 275.8 315.6 L 277.8 315.4 L 279.8 315.3 L 281.9 315.1 L 283.9 314.8 L 285.9 314.5 L 287.9 314.1 L 289.9 313.7 L 291.9 313.1 L 293.9 312.4 L 296.0 311.5 L 298.0 310.5 L 300.0 309.2 L 302.0 307.6 L 304.0 305.6 L 306.1 303.2 L 308.1 300.3 L 310.1 296.9 L 312.1 292.7 L 314.1 287.7 L 316.1 281.8 L 318.1 274.9 L 320.2 266.9 L 322.2 257.7 L 324.2 247.4 L 326.2 236.0 L 328.2 223.5 L 330.3 210.2 L 332.3 196.3 L 334.3 182.2 L 336.3 168.0 L 338.3 154.2 L 340.3 141.0 L 342.4 128.7 L 344.4 117.4 L 346.4 107.2 L 348.4 98.2 L 350.4 90.4 L 352.4 83.6 L 354.5 77.8 L 356.5 73.0 L 358.5 68.9 L 360.5 65.5 L 362.5 62.7 L 364.5 60.3 L 366.6 58.4 L 368.6 56.9 L 370.6 55.6 L 372.6 54.6 L 374.6 53.7 L 376.6 53.0 L 378.6 52.5 L 380.7 52.0 L 382.7 51.7 L 384.7 51.4 L 386.7 51.1 L 388.7 50.9 L 390.7 50.8 L 392.8 50.7 L 394.8 50.6 L 396.8 50.5 L 398.8 50.4 L 400.8 50.4 L 402.9 50.3 L 404.9 50.3 L 406.9 50.3 L 408.9 50.2 L 410.9 50.2 L 412.9 50.2 L 415.0 50.2 L 417.0 50.2 L 419.0 50.2 L 421.0 50.2 L 423.0 50.2 L 425.0 50.2 L 427.1 50.1 L 429.1 50.1 L 431.1 50.1 L 433.1 50.1 L 435.1 50.1 L 437.1 50.1 L 439.2 50.1 L 441.2 50.1 L 443.2 50.1 L 445.2 50.1 L 447.2 50.1 L 449.2 50.1 L 451.3 50.1 L 453.3 50.1 L 455.3 50.1 L 457.3 50.1 L 459.3 50.1 L 461.3 50.1 L 463.4 50.1 L 465.4 50.1 L 467.4 50.1 L 469.4 50.1 L 471.4 50.1 L 473.4 50.1 L 475.4 50.1 L 477.5 50.1 L 479.5 50.1 L 481.5 50.1 L 483.5 50.1 L 485.5 50.1 L 487.5 50.1 L 489.6 50.1 L 491.6 50.1 L 493.6 50.1 L 495.6 50.1 L 497.6 50.1 L 499.6 50.1 L 501.7 50.1 L 503.7 50.1 L 505.7 50.1 L 507.7 50.1 L 509.7 50.1 L 511.8 50.1 L 513.8 50.1 L 515.8 50.1 L 517.8 50.1 L 519.8 50.1 L 521.8 50.1 L 523.9 50.1 L 525.9 50.1 L 527.9 50.1 L 529.9 50.1 L 531.9 50.1 L 533.9 50.1 L 536.0 50.1 L 538.0 50.1 L 540.0 50.1 L 542.0 50.1" fill="none" stroke="#9b4531" stroke-width="2" stroke-dasharray="6 4" opacity=".95"></path><line x1="64" y1="23" x2="80" y2="23" stroke="#a8641f" stroke-width="2"></line><text x="85" y="27" fill="#6d6d65" font-size="10.5">光控</text><line x1="125" y1="23" x2="141" y2="23" stroke="#9b4531" stroke-width="2"></line><text x="146" y="27" fill="#6d6d65" font-size="10.5">aTc</text><line x1="197" y1="23" x2="213" y2="23" stroke="#a8641f" stroke-width="2"></line><text x="218" y="27" fill="#6d6d65" font-size="10.5">光控 拟合</text><line x1="291" y1="23" x2="307" y2="23" stroke="#9b4531" stroke-width="2"></line><text x="312" y="27" fill="#6d6d65" font-size="10.5">aTc 拟合</text></svg></div>
+    <div class="io">
+      <div class="opts">
+        <label>横轴
+          <select id="s3"><option value="log">对数</option><option value="lin">线性</option></select>
+        </label>
+        <label><input type="checkbox" id="fl3" checked> 显示拟合曲线</label>
+      </div>
+      <div class="row">
+        <label class="lbl-light">光控（µW·cm⁻² , 杀伤率）</label>
+        <textarea id="d3L" spellcheck="false">0.5, 0.030
+1, 0.040
+2, 0.100
+5, 0.420
+10, 0.860
+20, 1.000
+40, 1.000</textarea>
+      </div>
+      <div class="row">
+        <label class="lbl-atc">aTc（ng·mL⁻¹ , 杀伤率）</label>
+        <textarea id="d3A" spellcheck="false">0, 0.010
+10, 0.010
+30, 0.950
+100, 1.000
+300, 1.000</textarea>
+      </div>
+      <button class="fit" id="doFit">重新拟合</button>
+      <div class="output">
+        <h4>拟合参数</h4>
+        <dl class="kv" id="o3"></dl>
+        <div class="err" id="e3"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="p4">
+  <h2><span class="no">图 4</span>存活曲线（起效速度）</h2>
+  <p class="desc">横轴时间、纵轴存活率 N/N₀（对数轴）。不拟合，在相邻两点间按对数插值，找存活率跌到目标值的时间。默认目标 10⁻³。</p>
+  <div class="grid">
+    <div class="chart-box"><svg class="chart" id="c4" viewBox="0 0 560 380"><g><line x1="58" y1="18" x2="58" y2="334" stroke="#eeece5" stroke-width="1"></line><text x="58" y="351" text-anchor="middle" fill="#8b8b82" font-size="10.5">0</text><line x1="154.8" y1="18" x2="154.8" y2="334" stroke="#eeece5" stroke-width="1"></line><text x="154.8" y="351" text-anchor="middle" fill="#8b8b82" font-size="10.5">4.3</text><line x1="251.60000000000002" y1="18" x2="251.60000000000002" y2="334" stroke="#eeece5" stroke-width="1"></line><text x="251.60000000000002" y="351" text-anchor="middle" fill="#8b8b82" font-size="10.5">8.6</text><line x1="348.4" y1="18" x2="348.4" y2="334" stroke="#eeece5" stroke-width="1"></line><text x="348.4" y="351" text-anchor="middle" fill="#8b8b82" font-size="10.5">13</text><line x1="445.20000000000005" y1="18" x2="445.20000000000005" y2="334" stroke="#eeece5" stroke-width="1"></line><text x="445.20000000000005" y="351" text-anchor="middle" fill="#8b8b82" font-size="10.5">17.3</text><line x1="542" y1="18" x2="542" y2="334" stroke="#eeece5" stroke-width="1"></line><text x="542" y="351" text-anchor="middle" fill="#8b8b82" font-size="10.5">21.6</text><line x1="58" y1="301.7926624913826" x2="542" y2="301.7926624913826" stroke="#eeece5" stroke-width="1"></line><text x="50" y="305.2926624913826" text-anchor="end" fill="#8b8b82" font-size="10.5">1.00e-4</text><line x1="58" y1="234.28919835092802" x2="542" y2="234.28919835092802" stroke="#eeece5" stroke-width="1"></line><text x="50" y="237.78919835092802" text-anchor="end" fill="#8b8b82" font-size="10.5">0.001</text><line x1="58" y1="166.78573421047352" x2="542" y2="166.78573421047352" stroke="#eeece5" stroke-width="1"></line><text x="50" y="170.28573421047352" text-anchor="end" fill="#8b8b82" font-size="10.5">0.01</text><line x1="58" y1="99.28227007001897" x2="542" y2="99.28227007001897" stroke="#eeece5" stroke-width="1"></line><text x="50" y="102.78227007001897" text-anchor="end" fill="#8b8b82" font-size="10.5">0.1</text><line x1="58" y1="31.77880592956444" x2="542" y2="31.77880592956444" stroke="#eeece5" stroke-width="1"></line><text x="50" y="35.27880592956444" text-anchor="end" fill="#8b8b82" font-size="10.5">1</text></g><line x1="58" y1="334" x2="542" y2="334" stroke="#b9b3a6" stroke-width="1"></line><line x1="58" y1="18" x2="58" y2="334" stroke="#b9b3a6" stroke-width="1"></line><text x="300" y="372" text-anchor="middle" fill="#6d6d65" font-size="11.5">加诱导剂后的时间（h）</text><text x="14" y="176" text-anchor="middle" fill="#6d6d65" font-size="11.5" transform="rotate(-90 14 176)">存活率 N / N₀</text><line x1="58" y1="234.28919835092802" x2="542" y2="234.28919835092802" stroke="#b08a3c" stroke-width="1.2" stroke-dasharray="5 4"></line><text x="540" y="229.28919835092802" text-anchor="end" fill="#b08a3c" font-size="10.5">目标 0.001</text><path d="M 58.0 31.8 L 102.8 46.8 L 147.6 67.1 L 192.4 119.6 L 237.3 181.8 L 282.1 234.3 L 394.1 281.5 L 506.1 301.8" fill="none" stroke="#a8641f" stroke-width="1.6" stroke-linejoin="round" opacity=".85"></path><circle cx="58" cy="31.77880592956444" r="3.6" fill="#fff" stroke="#a8641f" stroke-width="1.8"></circle><circle cx="102.81481481481481" cy="46.754365043896826" r="3.6" fill="#fff" stroke="#a8641f" stroke-width="1.8"></circle><circle cx="147.62962962962962" cy="67.07493256140151" r="3.6" fill="#fff" stroke="#a8641f" stroke-width="1.8"></circle><circle cx="192.44444444444443" cy="119.60283758752371" r="3.6" fill="#fff" stroke="#a8641f" stroke-width="1.8"></circle><circle cx="237.25925925925924" cy="181.76129332480588" r="3.6" fill="#fff" stroke="#a8641f" stroke-width="1.8"></circle><circle cx="282.074074074074" cy="234.28919835092802" r="3.6" fill="#fff" stroke="#a8641f" stroke-width="1.8"></circle><circle cx="394.1111111111111" cy="281.47209497387786" r="3.6" fill="#fff" stroke="#a8641f" stroke-width="1.8"></circle><circle cx="506.1481481481481" cy="301.7926624913826" r="3.6" fill="#fff" stroke="#a8641f" stroke-width="1.8"></circle><path d="M 58.0 31.8 L 80.4 62.6 L 102.8 114.3 L 125.2 173.3 L 147.6 222.4 L 192.4 269.6" fill="none" stroke="#9b4531" stroke-width="1.6" stroke-linejoin="round" opacity=".85"></path><circle cx="58" cy="31.77880592956444" r="3.6" fill="#fff" stroke="#9b4531" stroke-width="1.8"></circle><circle cx="80.4074074074074" cy="62.55579234825291" r="3.6" fill="#fff" stroke="#9b4531" stroke-width="1.8"></circle><circle cx="102.81481481481481" cy="114.25782918435135" r="3.6" fill="#fff" stroke="#9b4531" stroke-width="1.8"></circle><circle cx="125.22222222222221" cy="173.32749579841382" r="3.6" fill="#fff" stroke="#9b4531" stroke-width="1.8"></circle><circle cx="147.62962962962962" cy="222.40242835981536" r="3.6" fill="#fff" stroke="#9b4531" stroke-width="1.8"></circle><circle cx="192.44444444444443" cy="269.58532498276514" r="3.6" fill="#fff" stroke="#9b4531" stroke-width="1.8"></circle><line x1="64" y1="23" x2="80" y2="23" stroke="#a8641f" stroke-width="2"></line><text x="85" y="27" fill="#6d6d65" font-size="10.5">光控</text><line x1="125" y1="23" x2="141" y2="23" stroke="#9b4531" stroke-width="2"></line><text x="146" y="27" fill="#6d6d65" font-size="10.5">aTc</text></svg></div>
+    <div class="io">
+      <div class="opts">
+        <label>目标存活率 <input type="number" id="t4" value="0.001" step="0.001" min="0"></label>
+      </div>
+      <div class="row">
+        <label class="lbl-light">光控（h , N/N₀）</label>
+        <textarea id="d4L" spellcheck="false">0, 1
+2, 0.60
+4, 0.30
+6, 0.05
+8, 0.006
+10, 0.001
+15, 0.0002
+20, 0.0001</textarea>
+      </div>
+      <div class="row">
+        <label class="lbl-atc">aTc（h , N/N₀）</label>
+        <textarea id="d4A" spellcheck="false">0, 1
+1, 0.35
+2, 0.060
+3, 0.008
+4, 0.0015
+6, 0.0003</textarea>
+      </div>
+      <div class="output">
+        <h4>插值结果</h4>
+        <dl class="kv" id="o4"></dl>
+        <div class="err" id="e4"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="p5">
+  <h2><span class="no">L1</span>选点：从图1 和图3 算出唯一的一个点 <span class="badge">自动联动</span></h2>
+  <p class="desc">
+    判据只有一行：<code>d* = argmax E(d) &nbsp; s.t. &nbsp; V(d) ≥ 阈值</code>。目标只来自图3，约束只来自图1，两者各用一次，不混合、不加权。上面任何一张图的数据改动，这里都会重算。
+  </p>
+
+  <div class="opts">
+    <label>平台判据：剂量再翻一倍，杀伤率提升 ≤ <input type="number" id="l1tol" value="0.05" step="0.01" min="0.005" max="0.2"></label>
+    <span class="hint" style="margin:0">从半效应点（曲线走到一半高度）之后才开始算斜率</span>
+  </div>
+
+  <p class="note" style="margin:10px 0 4px">
+    用<strong>局部斜率</strong>判平，起点卡在<strong>半效应点之后</strong>（避开曲线刚起步时同样很平的那一段）；判据取「剂量翻一倍、杀伤率涨不到这个数」——多花一倍剂量的代价是确定的，换回的提升若小于实验本身的分辨能力（CCK-8 批间 CV 约 5%–10%）就不值得。
+  </p>
+
+  <div class="l1-legend">
+    <span><b>A</b> 边界解 · 曲线在护栏内仍在升，取护栏</span>
+    <span><b>B</b> 内在解 · 有峰且峰在护栏内，取峰位</span>
+    <span><b>C</b> 平台解 · 曲线提前压平，取平台起点</span>
+  </div>
+
+  <div class="l1-grid">
+    <div class="l1-col" id="l1L"><div class="l1-head"><span class="swatch" style="background:#a8641f"></span>光控 EL222</div><div class="l1-big">20<span> µW·cm⁻²</span></div><div class="l1-sub">d* · 选出的点</div><div class="l1-rowline"><span>护栏 d_max（图1）</span><span>20.91 µW·cm⁻²</span></div><div class="l1-rowline"><span>形态</span><span><span class="morph-tag C">C · 平台解</span></span></div><div class="l1-rowline"><span>该点杀伤率 E(d*)</span><span>1</span></div><div class="l1-rowline"><span>T3log（图4）</span><span>10 h</span></div><div class="l1-reason">从 20 起，剂量再翻一倍杀伤率提升已不足 0.05，继续加只会增加对人细胞的暴露。</div></div>
+    <div class="l1-col atc" id="l1A"><div class="l1-head"><span class="swatch" style="background:#9b4531"></span>aTc / TetR</div><div class="l1-big">30<span> ng·mL⁻¹</span></div><div class="l1-sub">d* · 选出的点</div><div class="l1-rowline"><span>护栏 d_max（图1）</span><span>126.32 ng·mL⁻¹</span></div><div class="l1-rowline"><span>形态</span><span><span class="morph-tag C">C · 平台解</span></span></div><div class="l1-rowline"><span>该点杀伤率 E(d*)</span><span>0.95</span></div><div class="l1-rowline"><span>T3log（图4）</span><span>4.5 h</span></div><div class="l1-reason">从 30 起，剂量再翻一倍杀伤率提升已不足 0.05，继续加只会增加对人细胞的暴露。</div></div>
+  </div>
+
+  <div class="err" id="e5"></div>
+
+  <div class="output" style="margin-top:18px">
+    <h4>形态的三种可能</h4>
+    <dl class="kv">
+      <dt>A 边界解</dt><dd>V(d*) 刚好等于阈值；曲线在可行域里仍单调上升，最大值被活力线挡住</dd>
+      <dt>B 内在解</dt><dd>E′(d*) = 0；曲线先升后降，峰落在可行域内 —— 只有这一种，那个点才配叫「最优点」</dd>
+      <dt>C 平台解</dt><dd>E′ → 0 且不再回升；再加剂量不增加杀伤，只增加对人细胞的暴露</dd>
+      <dt>时间复查</dt><dd>取图4 的插值结果；这一步不参与选点，只回答「做不做得成」</dd>
+    </dl>
+  </div>
+</section>
+
+<section class="panel" id="p6">
+  <h2><span class="no">L2</span>不确定度：把 L1 跑一千次，看答案能跑多远 <span class="badge">不新增输入</span></h2>
+  <p class="desc">
+    只用图1 和图3：给每个<strong>纵坐标</strong>加一点随机误差（横坐标不动），用<strong>同一套 L1 规则</strong>重算，重复 N 次。
+    不新增任何数据输入框，也不改变上面四张图的数字。
+  </p>
+
+  <div class="opts">
+    <label>抖动幅度 σ <input type="number" id="l2sig" value="0.02" step="0.005" min="0" max="0.3"></label>
+    <label>次数 <input type="number" id="l2n" value="1000" step="100" min="100" max="5000"></label>
+    <label><input type="checkbox" id="l2seed" checked> 固定种子（结果可复现）</label>
+    <button class="fit" id="runL2">跑一遍</button>
+    <span class="l2-stale" id="l2stale"></span>
+  </div>
+
+  <div class="l1-grid">
+    <div class="l1-col" id="l2L"><div class="l1-head"><span class="swatch" style="background:#a8641f"></span>光控 EL222</div><div class="l1-big">20<span> µW·cm⁻²</span></div><div class="l1-sub">1000 次里出现最多的那个（75%）</div><div class="l1-rowline"><span>95% 区间</span><span>19.32 – 21.37 µW·cm⁻²</span></div><div class="l1-rowline"><span>中位数</span><span>20 µW·cm⁻²</span></div><div class="l1-rowline"><span>全范围（含极少数离群）</span><span>10 – 22.5</span></div><div class="l2-bar"><div class="l2-seg" style="width:0.20%;background:#ded9cd" title="10 · 2 次"></div><div class="l2-seg" style="width:0.20%;background:#ded9cd" title="18.75 · 2 次"></div><div class="l2-seg" style="width:0.50%;background:#ded9cd" title="19.09 · 5 次"></div><div class="l2-seg" style="width:4.60%;background:#ded9cd" title="19.38 · 46 次"></div><div class="l2-seg" style="width:5.90%;background:#a8641f" title="19.69 · 59 次"></div><div class="l2-seg" style="width:80.50%;background:#a8641f" title="19.99 · 805 次"></div><div class="l2-seg" style="width:1.20%;background:#a8641f" title="20.3 · 12 次"></div><div class="l2-seg" style="width:1.40%;background:#ded9cd" title="20.61 · 14 次"></div><div class="l2-seg" style="width:1.70%;background:#ded9cd" title="20.93 · 17 次"></div><div class="l2-seg" style="width:1.40%;background:#ded9cd" title="21.29 · 14 次"></div><div class="l2-seg" style="width:0.80%;background:#ded9cd" title="21.52 · 8 次"></div><div class="l2-seg" style="width:0.80%;background:#ded9cd" title="21.87 · 8 次"></div><div class="l2-seg" style="width:0.50%;background:#ded9cd" title="22.19 · 5 次"></div><div class="l2-seg" style="width:0.30%;background:#ded9cd" title="22.48 · 3 次"></div></div><div class="l2-scale"><span>10</span><span>22.5</span></div><div class="l2-verdict">单峰：1000 次里有 753 次（75%）都落在 <b>20</b>，95% 区间宽 2.04 µW·cm⁻²。可以按一个数报出去，误差就是这个宽度。</div></div>
+    <div class="l1-col atc" id="l2A"><div class="l1-head"><span class="swatch" style="background:#9b4531"></span>aTc / TetR</div><div class="l1-big">30<span> ng·mL⁻¹</span></div><div class="l1-sub">1000 次里出现最多的那个（56%）</div><div class="l1-rowline"><span>95% 区间</span><span>30 – 130.06 ng·mL⁻¹</span></div><div class="l1-rowline"><span>中位数</span><span>30 ng·mL⁻¹</span></div><div class="l1-rowline"><span>全范围（含极少数离群）</span><span>30 – 134.4</span></div><div class="l2-bar"><div class="l2-seg" style="width:55.90%;background:#9b4531" title="30 · 559 次"></div><div class="l2-seg" style="width:31.10%;background:#b9a88a" title="100 · 311 次"></div><div class="l2-seg" style="width:0.20%;background:#ded9cd" title="114.93 · 2 次"></div><div class="l2-seg" style="width:0.20%;background:#ded9cd" title="117.58 · 2 次"></div><div class="l2-seg" style="width:1.00%;background:#ded9cd" title="120.43 · 10 次"></div><div class="l2-seg" style="width:1.80%;background:#ded9cd" title="122.89 · 18 次"></div><div class="l2-seg" style="width:3.90%;background:#ded9cd" title="125.5 · 39 次"></div><div class="l2-seg" style="width:2.60%;background:#ded9cd" title="127.81 · 26 次"></div><div class="l2-seg" style="width:2.10%;background:#ded9cd" title="130.5 · 21 次"></div><div class="l2-seg" style="width:1.20%;background:#ded9cd" title="132.69 · 12 次"></div></div><div class="l2-scale"><span>30</span><span>134.4</span></div><div class="l2-verdict">答案分成两堆：<b>30</b> 占 56%，<b>100</b> 占 31%。中间几乎没有答案——这时不能说「±多少」，只能说「主答案，外加一个可能跑掉的去处」。</div></div>
+  </div>
+
+  <p class="note" style="margin:16px 0 0">
+    σ 不是新数据：图1 高剂量端的活力理论上都该是 1.00，实测那几点的离散程度就是噪声量级（默认 0.02）。
+    判据（活力阈值、平台判据）在 N 次里一个字都不改——否则就分不清变异是数据带来的，还是你改规则带来的。
+  </p>
+</section>
+
+<section class="panel" id="p7">
+  <h2><span class="no">L3</span>荧光 vs 杀伤：换算成完成度，并排看是否同步 <span class="badge">只观察</span></h2>
+  <p class="desc">
+    两张图的纵轴单位不同，不能直接比。办法是各自换算成<strong>完成度</strong>：本组最小读数记 0%、最大读数记 100%，然后只取<strong>两图共有的剂量点</strong>，把两个百分比并排放。
+    这一栏不拟合、不打分、不下结论，只把两条进度摆出来，由你自己看它们是不是一起推进。
+  </p>
+
+  <div class="l1-grid">
+    <div class="l1-col" id="l3L"><div class="l3-head"><span class="swatch" style="background:#a8641f"></span>光控 EL222</div><p class="l3-base">荧光 0%→100% 取 0.2 → 3.7；杀伤 0%→100% 取 0.03 → 1</p><div class="l3-row"><div class="l3-dose">1</div><div class="l3-bars"><div class="l3-bar"><i style="width:0.0%;background:#a8641f"></i><em>0%</em></div><div class="l3-bar"><i style="width:1.0%;background:#9b4531"></i><em>1%</em></div></div><div class="l3-diff">1</div></div><div class="l3-row"><div class="l3-dose">2</div><div class="l3-bars"><div class="l3-bar"><i style="width:8.6%;background:#a8641f"></i><em>9%</em></div><div class="l3-bar"><i style="width:7.2%;background:#9b4531"></i><em>7%</em></div></div><div class="l3-diff">1</div></div><div class="l3-row"><div class="l3-dose">5</div><div class="l3-bars"><div class="l3-bar"><i style="width:37.1%;background:#a8641f"></i><em>37%</em></div><div class="l3-bar"><i style="width:40.2%;background:#9b4531"></i><em>40%</em></div></div><div class="l3-diff">3</div></div><div class="l3-row"><div class="l3-dose">10</div><div class="l3-bars"><div class="l3-bar"><i style="width:80.0%;background:#a8641f"></i><em>80%</em></div><div class="l3-bar"><i style="width:85.6%;background:#9b4531"></i><em>86%</em></div></div><div class="l3-diff">6</div></div><div class="l3-row"><div class="l3-dose">20</div><div class="l3-bars"><div class="l3-bar"><i style="width:100.0%;background:#a8641f"></i><em>100%</em></div><div class="l3-bar"><i style="width:100.0%;background:#9b4531"></i><em>100%</em></div></div><div class="l3-diff">0</div></div><div class="l3-sum">每格上条为荧光、下条为杀伤，最右列是两个完成度的差（百分点）。共同剂量 5 个；差最大在 <strong>10 µW·cm⁻²</strong>，为 6 个百分点。<br><span style="color:#9b4531">注意：两图剂量范围不同（荧光 1–20，杀伤 1–40），100% 对应的剂量并不相同。</span></div></div>
+    <div class="l1-col atc" id="l3A"><div class="l3-head"><span class="swatch" style="background:#9b4531"></span>aTc / TetR</div><p class="l3-base">荧光 0%→100% 取 0.2 → 5；杀伤 0%→100% 取 0.01 → 1</p><div class="l3-row"><div class="l3-dose">10</div><div class="l3-bars"><div class="l3-bar"><i style="width:87.5%;background:#9b4531"></i><em>88%</em></div><div class="l3-bar"><i style="width:0.0%;background:#9b4531"></i><em>0%</em></div></div><div class="l3-diff big">88</div></div><div class="l3-row"><div class="l3-dose">30</div><div class="l3-bars"><div class="l3-bar"><i style="width:93.8%;background:#9b4531"></i><em>94%</em></div><div class="l3-bar"><i style="width:94.9%;background:#9b4531"></i><em>95%</em></div></div><div class="l3-diff">1</div></div><div class="l3-row"><div class="l3-dose">100</div><div class="l3-bars"><div class="l3-bar"><i style="width:100.0%;background:#9b4531"></i><em>100%</em></div><div class="l3-bar"><i style="width:100.0%;background:#9b4531"></i><em>100%</em></div></div><div class="l3-diff">0</div></div><div class="l3-sum">每格上条为荧光、下条为杀伤，最右列是两个完成度的差（百分点）。共同剂量 3 个；差最大在 <strong>10 ng·mL⁻¹</strong>，为 88 个百分点。<br><span style="color:#9b4531">注意：两图剂量范围不同（荧光 1–100，杀伤 0–300），100% 对应的剂量并不相同。</span></div></div>
+  </div>
+
+  <p class="note" style="margin:16px 0 0">
+    <strong>两个前提必须成立，否则这一栏没有意义：</strong>①两张图用<strong>同一批剂量点</strong>；②取样时间<strong>相同</strong>（图3 全部点在诱导后 8 h）。
+    任一不满足，两条完成度就不在同一把尺上，比较不成立。归一化的零点与满点各自独立——两图剂量范围若不同，100% 对应的剂量也不同，每列下方会分别标出。
+  </p>
+</section>
+
+</main>
+
+<script>
+const NS = "http://www.w3.org/2000/svg";
+
+function svgEl(tag, attrs){
+  const e = document.createElementNS(NS, tag);
+  if(attrs) for(const k in attrs) e.setAttribute(k, attrs[k]);
+  return e;
+}
+
+function parseData(txt){
+  const out = [];
+  txt.split(/\n/).forEach(function(line){
+    line = line.trim();
+    if(!line || line.charAt(0)==="#") return;
+    const parts = line.split(/[,\s;\t]+/).filter(function(s){return s!=="";});
+    if(parts.length < 2) return;
+    const x = parseFloat(parts[0]);
+    const y = parseFloat(parts[1]);
+    if(isFinite(x) && isFinite(y)) out.push({x:x, y:y});
+  });
+  out.sort(function(a,b){return a.x-b.x;});
+  return out;
+}
+
+function fmt(v, digits){
+  if(!isFinite(v)) return "—";
+  const d = (digits===undefined) ? 3 : digits;
+  if(v !== 0 && (Math.abs(v) < 0.001 || Math.abs(v) >= 10000)){
+    return v.toExponential(2);
+  }
+  let s = v.toFixed(d);
+  if(s.indexOf(".") >= 0) s = s.replace(/0+$/,"").replace(/\.$/,"");
+  return s;
+}
+
+function logTicks(min, max){
+  const t = [];
+  if(!(min>0) || !(max>min)) return t;
+  const span = Math.log10(max) - Math.log10(min);
+  const mults = span < 1.2 ? [1,2,5] : [1];
+  const a = Math.floor(Math.log10(min));
+  const b = Math.ceil(Math.log10(max));
+  for(let e=a; e<=b; e++){
+    for(let i=0;i<mults.length;i++){
+      const v = mults[i]*Math.pow(10,e);
+      if(v >= min*0.999 && v <= max*1.001) t.push(v);
+    }
+  }
+  return t;
+}
+
+function linTicks(min, max, n){
+  n = n || 5;
+  const step = (max-min)/n;
+  const raw = [];
+  for(let i=0;i<=n;i++) raw.push(min + step*i);
+  return raw;
+}
+
+function drawChart(svgId, cfg){
+  const svg = document.getElementById(svgId);
+  if(!svg) return;
+  while(svg.firstChild) svg.removeChild(svg.firstChild);
+
+  const W = 560, H = 380;
+  const padL = 58, padR = 18, padT = 18, padB = 46;
+  const x0 = padL, x1 = W-padR, y0 = padT, y1 = H-padB;
+
+  let all = [];
+  cfg.series.forEach(function(s){ all = all.concat(s.pts); });
+
+  if(all.length === 0){
+    svg.appendChild(svgEl("text",{x:W/2,y:H/2,"text-anchor":"middle",fill:"#999","font-size":"13"}));
+    return;
+  }
+
+  let xs = all.map(function(p){return p.x;});
+  let ys = all.map(function(p){return p.y;});
+
+  // x 范围（对数轴时只能用正值）
+  let xvals = xs.filter(function(v){ return cfg.xlog ? v>0 : true; });
+  let xmin, xmax;
+  if(cfg.xlog){
+    xmin = Math.min.apply(null, xvals);
+    xmax = Math.max.apply(null, xvals);
+    xmin = xmin/1.35; xmax = xmax*1.35;
+  }else{
+    xmin = Math.min.apply(null, xs);
+    xmax = Math.max.apply(null, xs);
+    const pad = (xmax-xmin) || Math.abs(xmax) || 1;
+    if(xmin >= 0 && xmin - pad*0.08 < 0) xmin = 0; else xmin -= pad*0.08;
+    xmax += pad*0.08;
+  }
+
+  let ymin, ymax;
+  if(cfg.ylog){
+    const yv = ys.filter(function(v){return v>0;});
+    if(yv.length){ ymin = Math.min.apply(null,yv)/3; ymax = Math.max.apply(null,yv)*1.6; }
+    else { ymin = 0.0001; ymax = 1; }
+  }else{
+    ymin = Math.min.apply(null, ys);
+    ymax = Math.max.apply(null, ys);
+    const pad = (ymax-ymin) || 1;
+    ymin -= pad*0.18; ymax += pad*0.18;
+    if(cfg.yLock){ ymin = cfg.yLock[0]; ymax = cfg.yLock[1]; }
+  }
+
+  function mx(v){
+    if(cfg.xlog){
+      if(v <= 0) return null;
+      const a = Math.log10(xmin), b = Math.log10(xmax);
+      return x0 + (Math.log10(v)-a)/(b-a)*(x1-x0);
+    }
+    return x0 + (v-xmin)/(xmax-xmin)*(x1-x0);
+  }
+  function my(v){
+    if(cfg.ylog){
+      if(v <= 0) return null;
+      const a = Math.log10(ymin), b = Math.log10(ymax);
+      return y1 - (Math.log10(v)-a)/(b-a)*(y1-y0);
+    }
+    return y1 - (v-ymin)/(ymax-ymin)*(y1-y0);
+  }
+
+  const grid = svgEl("g",{});
+  const xt = cfg.xlog ? logTicks(xmin, xmax) : linTicks(xmin, xmax, 5);
+  xt.forEach(function(v){
+    const px = mx(v);
+    if(px === null || px < x0-1 || px > x1+1) return;
+    grid.appendChild(svgEl("line",{x1:px,y1:y0,x2:px,y2:y1,stroke:"#eeece5","stroke-width":1}));
+    const lab = cfg.xlog ? (v>=1 ? fmt(v,0) : fmt(v,3)) : fmt(v,1);
+    const t = svgEl("text",{x:px,y:y1+17,"text-anchor":"middle",fill:"#8b8b82","font-size":"10.5"});
+    t.textContent = lab;
+    grid.appendChild(t);
+  });
+
+  const yt = cfg.ylog ? logTicks(ymin, ymax) : linTicks(ymin, ymax, 5);
+  yt.forEach(function(v){
+    const py = my(v);
+    if(py === null || py < y0-1 || py > y1+1) return;
+    grid.appendChild(svgEl("line",{x1:x0,y1:py,x2:x1,y2:py,stroke:"#eeece5","stroke-width":1}));
+    const lab = cfg.ylog ? fmt(v, v<0.01?4:2) : fmt(v,2);
+    const t = svgEl("text",{x:x0-8,y:py+3.5,"text-anchor":"end",fill:"#8b8b82","font-size":"10.5"});
+    t.textContent = lab;
+    grid.appendChild(t);
+  });
+  svg.appendChild(grid);
+
+  svg.appendChild(svgEl("line",{x1:x0,y1:y1,x2:x1,y2:y1,stroke:"#b9b3a6","stroke-width":1}));
+  svg.appendChild(svgEl("line",{x1:x0,y1:y0,x2:x0,y2:y1,stroke:"#b9b3a6","stroke-width":1}));
+
+  if(cfg.xlab){
+    const t = svgEl("text",{x:(x0+x1)/2,y:H-8,"text-anchor":"middle",fill:"#6d6d65","font-size":"11.5"});
+    t.textContent = cfg.xlab;
+    svg.appendChild(t);
+  }
+  if(cfg.ylab){
+    const t = svgEl("text",{x:14,y:(y0+y1)/2,"text-anchor":"middle",fill:"#6d6d65","font-size":"11.5",
+      transform:"rotate(-90 14 " + ((y0+y1)/2) + ")"});
+    t.textContent = cfg.ylab;
+    svg.appendChild(t);
+  }
+
+  if(cfg.href && cfg.href.y !== null && cfg.href.y !== undefined){
+    const py = my(cfg.href.y);
+    if(py !== null && py >= y0 && py <= y1){
+      svg.appendChild(svgEl("line",{x1:x0,y1:py,x2:x1,y2:py,stroke:cfg.href.color||"#b08a3c",
+        "stroke-width":1.2,"stroke-dasharray":"5 4"}));
+      if(cfg.href.label){
+        const t = svgEl("text",{x:x1-2,y:py-5,"text-anchor":"end",fill:cfg.href.color||"#b08a3c","font-size":"10.5"});
+        t.textContent = cfg.href.label;
+        svg.appendChild(t);
+      }
+    }
+  }
+
+  cfg.series.forEach(function(s){
+    // 数据点（只用能画出来的）
+    const drawn = s.pts.filter(function(p){
+      const px = mx(p.x), py = my(p.y);
+      return px !== null && py !== null && px>=x0-2 && px<=x1+2 && py>=y0-2 && py<=y1+2;
+    });
+
+    if(s.connect && drawn.length > 1){
+      let d = "";
+      drawn.forEach(function(p,i){
+        d += (i?" L ":"M ") + mx(p.x).toFixed(1) + " " + my(p.y).toFixed(1);
+      });
+      svg.appendChild(svgEl("path",{d:d,fill:"none",stroke:s.color,"stroke-width":1.6,
+        "stroke-linejoin":"round","opacity":".85"}));
+    }
+
+    // 曲线（拟合或插值采样）
+    if(s.curve){
+      let d = "", started = false;
+      const N = 240;
+      for(let i=0;i<=N;i++){
+        const xv = cfg.xlog
+          ? Math.pow(10, Math.log10(xmin) + (Math.log10(xmax)-Math.log10(xmin))*i/N)
+          : xmin + (xmax-xmin)*i/N;
+        let yv = null;
+        try{ yv = s.curve(xv); }catch(e){ yv = null; }
+        if(yv === null || !isFinite(yv)){ started = false; continue; }
+        const px = mx(xv), py = my(yv);
+        if(px === null || py === null){ started = false; continue; }
+        if(!started){ d += " M " + px.toFixed(1) + " " + py.toFixed(1); started = true; }
+        else d += " L " + px.toFixed(1) + " " + py.toFixed(1);
+      }
+      if(d){
+        svg.appendChild(svgEl("path",{d:d,fill:"none",stroke:s.color,"stroke-width":2,
+          "stroke-dasharray": s.dash || "none","opacity":".95"}));
+      }
+    }
+
+    drawn.forEach(function(p){
+      svg.appendChild(svgEl("circle",{cx:mx(p.x),cy:my(p.y),r:3.6,fill:"#fff",
+        stroke:s.color,"stroke-width":1.8}));
+    });
+  });
+
+  let lx = x0 + 6, ly = y0 + 4;
+  cfg.series.forEach(function(s){
+    if(!s.name) return;
+    svg.appendChild(svgEl("line",{x1:lx,y1:ly+1,x2:lx+16,y2:ly+1,stroke:s.color,"stroke-width":2}));
+    const t = svgEl("text",{x:lx+21,y:ly+5,fill:"#6d6d65","font-size":"10.5"});
+    t.textContent = s.name;
+    svg.appendChild(t);
+    lx += 21 + s.name.length*11 + 18;
+  });
+}
+
+/* =========================================================
+   四参数 Hill 拟合（坐标下降 + 网格精修）
+   E(d) = E0 + (Emax-E0) * d^n / (K^n + d^n)
+   ========================================================= */
+function hillPredict(x, p){
+  if(x <= 0) return p.E0;
+  const dn = Math.pow(x, p.n);
+  const kn = Math.pow(p.K, p.n);
+  if(!isFinite(dn) || !isFinite(kn)) return p.E0;
+  return p.E0 + (p.Emax - p.E0) * dn/(kn+dn);
+}
+
+function sse(pts, p){
+  let s = 0;
+  for(let i=0;i<pts.length;i++){
+    const e = hillPredict(pts[i].x, p) - pts[i].y;
+    s += e*e;
+  }
+  return s;
+}
+
+function hillFit(pts){
+  const pos = pts.filter(function(p){return p.x>0;});
+  if(pts.length < 4) return {ok:false, msg:"至少需要 4 个数据点"};
+
+  const ys = pts.map(function(p){return p.y;});
+  const ylo = Math.min.apply(null, ys);
+  const yhi = Math.max.apply(null, ys);
+
+  let best = {
+    E0: Math.max(0, ylo - 0.02),
+    Emax: Math.min(1.15, yhi + 0.02),
+    K: (pos.length ? Math.sqrt(Math.min.apply(null,pos.map(function(p){return p.x;})) *
+                               Math.max.apply(null,pos.map(function(p){return p.x;}))) : 1),
+    n: 1.5
+  };
+  if(best.Emax <= best.E0) best.Emax = best.E0 + 0.2;
+
+  let bestErr = sse(pts, best);
+  if(!isFinite(bestErr)) return {ok:false, msg:"数据无法拟合，检查是否有非法值"};
+
+  const xpos = pos.map(function(p){return p.x;});
+  const lxMin = xpos.length ? Math.log10(Math.min.apply(null,xpos)) - 1 : -1;
+  const lxMax = xpos.length ? Math.log10(Math.max.apply(null,xpos)) + 1 : 1;
+
+  function search(param, lo, hi, steps){
+    let cur = best[param];
+    let curErr = bestErr;
+    for(let i=0;i<=steps;i++){
+      const v = lo + (hi-lo)*i/steps;
+      if(param === "n" && v <= 0.05) continue;
+      if(param === "K" && v <= 0) continue;
+      const trial = {E0:best.E0, Emax:best.Emax, K:best.K, n:best.n};
+      trial[param] = v;
+      const e = sse(pts, trial);
+      if(e < curErr){ curErr = e; cur = v; }
+    }
+    best[param] = cur;
+    bestErr = curErr;
+  }
+
+  for(let iter=0; iter<26; iter++){
+    search("E0",   Math.max(-0.2, ylo-0.25), ylo+0.25, 60);
+    search("Emax", yhi-0.25, Math.min(1.4, yhi+0.25), 60);
+    // K 在对数空间搜
+    (function(){
+      let curLog = Math.log10(best.K);
+      let curErr = bestErr;
+      const lo = lxMin, hi = lxMax;
+      for(let i=0;i<=80;i++){
+        const lg = lo + (hi-lo)*i/80;
+        const trial = {E0:best.E0, Emax:best.Emax, K:Math.pow(10,lg), n:best.n};
+        const e = sse(pts, trial);
+        if(e < curErr){ curErr = e; curLog = lg; }
+      }
+      best.K = Math.pow(10, curLog);
+      bestErr = curErr;
+    })();
+    search("n", 0.2, 8, 70);
+  }
+
+  for(let iter=0; iter<12; iter++){
+    const spanK = 0.12;
+    let curLog = Math.log10(best.K), curErr = bestErr;
+    for(let i=0;i<=40;i++){
+      const lg = curLog - spanK + 2*spanK*i/40;
+      const trial = {E0:best.E0, Emax:best.Emax, K:Math.pow(10,lg), n:best.n};
+      const e = sse(pts, trial);
+      if(e < curErr){ curErr = e; curLog = lg; }
+    }
+    best.K = Math.pow(10, curLog); bestErr = curErr;
+
+    const spanN = Math.max(0.02, best.n*0.08);
+    search("n", Math.max(0.05, best.n-spanN), best.n+spanN, 40);
+
+    const spanE0 = 0.03, spanEm = 0.03;
+    search("E0", best.E0-spanE0, best.E0+spanE0, 40);
+    search("Emax", best.Emax-spanEm, best.Emax+spanEm, 40);
+  }
+
+  const mean = ys.reduce(function(a,b){return a+b;},0)/ys.length;
+  let sst = 0;
+  ys.forEach(function(v){ sst += (v-mean)*(v-mean); });
+  const r2 = sst > 0 ? 1 - bestErr/sst : NaN;
+
+  return {ok:true, p:best, sse:bestErr, r2:r2};
+}
+
+function crossPoint(pts, target, useLogY){
+  for(let i=0;i<pts.length-1;i++){
+    const a = pts[i], b = pts[i+1];
+    const ya = useLogY ? (a.y>0 ? Math.log10(a.y) : null) : a.y;
+    const yb = useLogY ? (b.y>0 ? Math.log10(b.y) : null) : b.y;
+    const yt = useLogY ? (target>0 ? Math.log10(target) : null) : target;
+    if(ya === null || yb === null || yt === null) continue;
+    if((ya - yt) * (yb - yt) <= 0 && ya !== yb){
+      const t = (yt - ya)/(yb - ya);
+      return a.x + t*(b.x - a.x);
+    }
+  }
+  return null;
+}
+
+const C_LIGHT = "#a8641f";
+const C_ATC   = "#9b4531";
+
+function kvFill(elId, rows){
+  const dl = document.getElementById(elId);
+  if(!dl) return;
+  dl.innerHTML = "";
+  rows.forEach(function(r){
+    const dt = document.createElement("dt"); dt.textContent = r[0];
+    const dd = document.createElement("dd");
+    if(r[2] === "html") dd.innerHTML = r[1]; else dd.textContent = r[1];
+    dl.appendChild(dt); dl.appendChild(dd);
+  });
+}
+
+function showErr(elId, msg){
+  const e = document.getElementById(elId);
+  if(!e) return;
+  if(msg){ e.textContent = msg; e.style.display = "block"; }
+  else { e.textContent = ""; e.style.display = "none"; }
+}
+
+function refresh1(){
+  const A = parseData(document.getElementById("d1L").value);
+  const B = parseData(document.getElementById("d1A").value);
+  const target = parseFloat(document.getElementById("t1").value) || 0.7;
+  const xlog = document.getElementById("s1").value === "log";
+
+  drawChart("c1", {
+    series:[
+      {name:"光控", color:C_LIGHT, pts:A, connect:true},
+      {name:"aTc",  color:C_ATC,  pts:B, connect:true}
+    ],
+    xlog:xlog, ylog:false,
+    xlab:"诱导剂量（µW·cm⁻² / ng·mL⁻¹）",
+    ylab:"相对细胞活力",
+    yLock:[0, 1.12],
+    href:{y:target, label:"目标 " + target, color:"#b08a3c"}
+  });
+
+  const ca = A.length ? crossPoint(A, target, false) : null;
+  const cb = B.length ? crossPoint(B, target, false) : null;
+  kvFill("o1", [
+    ["光控 交点剂量", ca !== null ? fmt(ca,2) + " µW·cm⁻²" : "未穿过目标水平"],
+    ["aTc 交点剂量",  cb !== null ? fmt(cb,2) + " ng·mL⁻¹" : "未穿过目标水平"],
+    ["判读", "交点即安全上限；值越大窗口越宽", "html"]
+  ]);
+  showErr("e1", (A.length<2&&B.length<2) ? "至少一侧需要 2 个以上数据点" : "");
+  refreshL1();
+}
+
+function refresh2(){
+  const A = parseData(document.getElementById("d2L").value);
+  const B = parseData(document.getElementById("d2A").value);
+  const xlog = document.getElementById("s2").value === "log";
+
+  drawChart("c2", {
+    series:[
+      {name:"光控", color:C_LIGHT, pts:A, connect:true},
+      {name:"aTc",  color:C_ATC,  pts:B, connect:true}
+    ],
+    xlog:xlog, ylog:false,
+    xlab:"诱导剂量（µW·cm⁻² / ng·mL⁻¹）",
+    ylab:"荧光强度（相对单位）"
+  });
+
+  const maxA = A.length ? Math.max.apply(null, A.map(function(p){return p.y;})) : null;
+  const maxB = B.length ? Math.max.apply(null, B.map(function(p){return p.y;})) : null;
+  const firstA = A.length ? A[0].y : null;
+  const firstB = B.length ? B[0].y : null;
+
+  kvFill("o2", [
+    ["光控 最大值", maxA !== null ? fmt(maxA,2) : "—"],
+    ["光控 首末比", (firstA && maxA!==null) ? fmt(maxA/firstA,1) + " 倍" : "—"],
+    ["aTc 最大值",  maxB !== null ? fmt(maxB,2) : "—"],
+    ["aTc 首末比",  (firstB && maxB!==null) ? fmt(maxB/firstB,1) + " 倍" : "—"],
+    ["是否见平台", "看曲线末段是否变平；未见平台时不要报 K", "html"]
+  ]);
+  showErr("e2", "");
+}
+
+let fitA = null, fitB = null;
+
+function refresh3(recompute){
+  const A = parseData(document.getElementById("d3L").value);
+  const B = parseData(document.getElementById("d3A").value);
+  const xlog = document.getElementById("s3").value === "log";
+  const showFit = document.getElementById("fl3").checked;
+
+  if(recompute || !fitA) fitA = A.length >= 4 ? hillFit(A) : {ok:false, msg:"光控数据点不足 4 个"};
+  if(recompute || !fitB) fitB = B.length >= 4 ? hillFit(B) : {ok:false, msg:"aTc 数据点不足 4 个"};
+
+  const series = [
+    {name:"光控", color:C_LIGHT, pts:A, connect:!showFit},
+    {name:"aTc",  color:C_ATC,  pts:B, connect:!showFit}
+  ];
+
+  if(showFit){
+    if(fitA.ok) series.push({
+      name:"光控 拟合", color:C_LIGHT, pts:[], dash:"6 4",
+      curve:function(x){ return hillPredict(x, fitA.p); }
+    });
+    if(fitB.ok) series.push({
+      name:"aTc 拟合", color:C_ATC, pts:[], dash:"6 4",
+      curve:function(x){ return hillPredict(x, fitB.p); }
+    });
+  }
+
+  drawChart("c3", {
+    series:series,
+    xlog:xlog, ylog:false,
+    xlab:"诱导剂量（µW·cm⁻² / ng·mL⁻¹）",
+    ylab:"杀伤率",
+    yLock:[-0.06, 1.12]
+  });
+
+  const rows = [];
+  function pushFit(tag, f){
+    if(!f.ok){ rows.push([tag, f.msg || "未拟合"]); return; }
+    rows.push([tag + " E₀",     fmt(f.p.E0,4)]);
+    rows.push([tag + " E<sub>max</sub>", fmt(f.p.Emax,4), "html"]);
+    rows.push([tag + " K",      fmt(f.p.K,3)]);
+    rows.push([tag + " n",      fmt(f.p.n,2)]);
+    rows.push([tag + " R²",     "<strong>" + fmt(f.r2,4) + "</strong>", "html"]);
+  }
+  pushFit("光控", fitA);
+  pushFit("aTc",  fitB);
+
+  kvFill("o3", rows);
+  const msgs = [];
+  if(!fitA.ok) msgs.push("光控：" + fitA.msg);
+  if(!fitB.ok) msgs.push("aTc：" + fitB.msg);
+  showErr("e3", msgs.join("；"));
+  refreshL1();
+}
+
+/* =========================================================
+   L1 选点：d* = argmax E(d)  s.t.  V(d) >= 阈值
+   ========================================================= */
+let t3Light = null, t3Atc = null;
+
+function interpAt(pts, x){
+  if(!pts.length) return null;
+  if(x <= pts[0].x) return pts[0].y;
+  if(x >= pts[pts.length-1].x) return pts[pts.length-1].y;
+  for(let i=0;i<pts.length-1;i++){
+    const a = pts[i], b = pts[i+1];
+    if(x >= a.x && x <= b.x){
+      if(b.x === a.x) return a.y;
+      const t = (x-a.x)/(b.x-a.x);
+      return a.y + t*(b.y-a.y);
+    }
+  }
+  return pts[pts.length-1].y;
+}
+
+function judgeL1(kill, dmax, tol){
+  if(kill.length < 2) return {type:'?', x:null, msg:'图3 需要至少 2 个点'};
+
+  let emax = -Infinity;
+  kill.forEach(function(p){ if(p.y > emax) emax = p.y; });
+
+  let pi = 0;
+  for(let i=1;i<kill.length;i++){ if(kill[i].y > kill[pi].y) pi = i; }
+
+  let hasDrop = false;
+  for(let i=1;i<kill.length;i++){
+    if(kill[i].y - kill[i-1].y < -0.01){ hasDrop = true; break; }
+  }
+
+  if(hasDrop){
+    const px = kill[pi].x;
+    if(dmax !== null && px > dmax) return {type:'A', x:dmax, peak:px, emax:emax};
+    return {type:'B', x:px, peak:px, emax:emax};
+  }
+
+  // 平台：斜率判据
+  // 1) 起点：半效应点（E 走到 (Emin+Emax)/2 的位置 ≈ Hill 的 K），避开左端同样很平的假平台
+  // 2) 斜率：按 log2 剂量归一，即"剂量翻一倍，杀伤率提升多少"
+  // 3) 第一个斜率 <= tol 的区间，其左端点即平台起点
+  let emin = Infinity;
+  kill.forEach(function(p){ if(p.y < emin) emin = p.y; });
+  const half = emin + (emax - emin) / 2;
+  let i0 = 0;
+  for(let i=0;i<kill.length;i++){ if(kill[i].y >= half){ i0 = i; break; } }
+
+  let qi = -1;
+  for(let i=Math.max(i0,0); i<kill.length-1; i++){
+    const xa = kill[i].x, xb = kill[i+1].x;
+    if(!(xa > 0) || !(xb > 0)) continue;
+    const dz = Math.log2(xb) - Math.log2(xa);
+    if(!(dz > 1e-9)) continue;
+    const slope = (kill[i+1].y - kill[i].y) / dz;
+    if(slope <= tol + 1e-12){ qi = i; break; }
+  }
+  if(qi >= 0){
+    const px = kill[qi].x;
+    if(dmax !== null && px > dmax) return {type:'A', x:dmax, plateau:px, emax:emax};
+    return {type:'C', x:px, plateau:px, emax:emax};
+  }
+
+  const lastX = dmax !== null ? dmax : kill[kill.length-1].x;
+  return {type:'A', x:lastX, emax:emax};
+}
+
+function renderL1Col(elId, name, color, unit, vPts, kPts, thr, t3){
+  const el = document.getElementById(elId);
+  if(!el) return;
+
+  if(vPts.length < 2 || kPts.length < 2){
+    el.innerHTML = '<div class="l1-head"><span class="swatch" style="background:'+color+'"></span>'+name+'</div>' +
+      '<div class="l1-empty">图1 或图3 至少需要 2 个数据点</div>';
+    return;
+  }
+
+  const tol = parseFloat(document.getElementById("l1tol").value);
+  const tolV = isFinite(tol) && tol > 0 ? tol : 0.05;
+
+  const dmax = crossPoint(vPts, thr, false);
+  const j = judgeL1(kPts, dmax, tolV);
+  const eStar = (j.x !== null) ? interpAt(kPts, j.x) : null;
+
+  const morphName = {A:"边界解", B:"内在解", C:"平台解"};
+
+  let h = '';
+  h += '<div class="l1-head"><span class="swatch" style="background:'+color+'"></span>'+name+'</div>';
+  h += '<div class="l1-big">' + (j.x !== null ? fmt(j.x,2) : "—") + '<span> '+unit+'</span></div>';
+  h += '<div class="l1-sub">d* · 选出的点</div>';
+
+  h += '<div class="l1-rowline"><span>护栏 d_max（图1）</span><span>' +
+       (dmax !== null ? fmt(dmax,2)+" "+unit : "活力未穿过阈值") + '</span></div>';
+
+  h += '<div class="l1-rowline"><span>形态</span><span>' +
+       '<span class="morph-tag '+j.type+'">'+j.type+' · '+(morphName[j.type]||"待定")+'</span></span></div>';
+
+  h += '<div class="l1-rowline"><span>该点杀伤率 E(d*)</span><span>' +
+       (eStar !== null ? fmt(eStar,3) : "—") + '</span></div>';
+
+  h += '<div class="l1-rowline"><span>T3log（图4）</span><span>' +
+       (t3 !== null ? fmt(t3,2)+" h" : "未到达") + '</span></div>';
+
+  let reason = "";
+  if(j.type === "A"){
+    if(j.peak !== undefined){
+      reason = "曲线有峰，但峰位 "+fmt(j.peak,2)+" 落在护栏之外。可行域里曲线仍在上升，所以 d* 被护栏挡住。";
+    } else if(j.plateau !== undefined){
+      reason = "平台起点 "+fmt(j.plateau,2)+" 落在护栏之外，可行域里曲线仍在上升，所以 d* 取到护栏为止。";
+    } else {
+      reason = "图3 在护栏内一路上升，既没有峰也没有平台。严格单增的函数在闭区间上最大值必在端点，所以 d* = d_max。";
+    }
+  } else if(j.type === "B"){
+    reason = "曲线先升后降，峰值 "+fmt(j.peak,2)+" 落在护栏之内。这是唯一一种「最优点」名副其实的形态。";
+  } else if(j.type === "C"){
+    reason = "从 "+fmt(j.plateau,2)+" 起，剂量再翻一倍杀伤率提升已不足 "+fmt(tolV,2)+"，继续加只会增加对人细胞的暴露。";
+  }
+  h += '<div class="l1-reason">'+reason+'</div>';
+
+  el.innerHTML = h;
+}
+
+function refreshL1(){
+  const AL = parseData(document.getElementById("d1L").value);
+  const AA = parseData(document.getElementById("d1A").value);
+  const KL = parseData(document.getElementById("d3L").value);
+  const KA = parseData(document.getElementById("d3A").value);
+  const thr = parseFloat(document.getElementById("t1").value) || 0.70;
+
+  renderL1Col("l1L", "光控 EL222", C_LIGHT, "µW·cm⁻²", AL, KL, thr, t3Light);
+  renderL1Col("l1A", "aTc / TetR", C_ATC, "ng·mL⁻¹", AA, KA, thr, t3Atc);
+  showErr("e5", "");
+}
+
+function mulberry32(seed){
+  let a = seed >>> 0;
+  return function(){
+    a = (a + 0x6D2B79F5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), 1 | t);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function clamp01(v){ return v < 0 ? 0 : (v > 1 ? 1 : v); }
+function gaussFrom(rng){
+  let u = 0, v = 0;
+  while(u === 0) u = rng();
+  while(v === 0) v = rng();
+  return Math.sqrt(-2*Math.log(u)) * Math.cos(2*Math.PI*v);
+}
+
+function l2Summary(vals){
+  const v = vals.filter(function(x){ return x !== null && isFinite(x); }).sort(function(a,b){ return a-b; });
+  if(v.length < 20) return null;
+  const q = function(p){ return v[Math.min(v.length-1, Math.max(0, Math.floor(p*(v.length-1))))]; };
+  const lo = v[0], hi = v[v.length-1];
+
+  const cnt = {};
+  v.forEach(function(x){ const k = x.toFixed(3); cnt[k] = (cnt[k]||0) + 1; });
+  const exact = Object.keys(cnt).map(function(k){
+    return {v: Number(k), c: cnt[k]};
+  }).sort(function(a,b){ return b.c - a.c || a.v - b.v; });
+  const main = exact[0];
+  const second = (exact[1] && exact[1].c / v.length >= 0.10) ? exact[1] : null;
+
+  const step = Math.max(0.3, (hi-lo)/40);
+  const agg = {};
+  v.forEach(function(x){
+    const k = Math.round(x/step);
+    if(!agg[k]) agg[k] = {k:k, c:0, s:0};
+    agg[k].c++; agg[k].s += x;
+  });
+  const bins = Object.keys(agg).map(function(k){
+    const a = agg[k];
+    return {k:a.k, c:a.c, v:a.s/a.c};
+  }).sort(function(a,b){ return a.v-b.v; });
+
+  return {
+    n: v.length, lo: lo, hi: hi, step: step,
+    p025: q(0.025), p50: q(0.5), p975: q(0.975),
+    bins: bins, main: main, second: second
+  };
+}
+
+function renderL2Col(elId, name, color, unit, s){
+  const el = document.getElementById(elId);
+  if(!el) return;
+  if(!s){
+    el.innerHTML = '<div class="l1-head"><span class="swatch" style="background:'+color+'"></span>'+name+'</div>' +
+      '<div class="l1-empty">图1 或图3 的数据不足，无法重采样</div>';
+    return;
+  }
+
+  const frac = s.main.c / s.n;
+  let h = '';
+  h += '<div class="l1-head"><span class="swatch" style="background:'+color+'"></span>'+name+'</div>';
+  h += '<div class="l1-big">' + fmt(s.main.v,2) + '<span> '+unit+'</span></div>';
+  h += '<div class="l1-sub">' + s.n + ' 次里出现最多的那个（' + (frac*100).toFixed(0) + '%）</div>';
+
+  h += '<div class="l1-rowline"><span>95% 区间</span><span>' +
+       fmt(s.p025,2) + ' – ' + fmt(s.p975,2) + ' ' + unit + '</span></div>';
+  h += '<div class="l1-rowline"><span>中位数</span><span>' + fmt(s.p50,2) + ' ' + unit + '</span></div>';
+  h += '<div class="l1-rowline"><span>全范围（含极少数离群）</span><span>' +
+       fmt(s.lo,2) + ' – ' + fmt(s.hi,2) + '</span></div>';
+
+  let bar = '';
+  s.bins.forEach(function(b){
+    const w = b.c / s.n * 100;
+    const isMain = Math.abs(b.v - s.main.v) <= s.step;
+    const isSec = s.second && Math.abs(b.v - s.second.v) <= s.step;
+    const col = isMain ? color : (isSec ? '#b9a88a' : '#ded9cd');
+    bar += '<div class="l2-seg" style="width:'+w.toFixed(2)+'%;background:'+col+'" title="'+
+           fmt(b.v,2)+' · '+b.c+' 次"></div>';
+  });
+  h += '<div class="l2-bar">'+bar+'</div>';
+  h += '<div class="l2-scale"><span>'+fmt(s.lo,2)+'</span><span>'+fmt(s.hi,2)+'</span></div>';
+
+  let verdict;
+  if(!s.second || frac >= 0.90){
+    verdict = '单峰：'+s.n+' 次里有 '+s.main.c+' 次（'+(frac*100).toFixed(0)+
+      '%）都落在 <b>'+fmt(s.main.v,2)+'</b>，95% 区间宽 '+fmt(s.p975-s.p025,2)+' '+unit+
+      '。可以按一个数报出去，误差就是这个宽度。';
+  } else {
+    verdict = '答案分成两堆：<b>'+fmt(s.main.v,2)+'</b> 占 '+(frac*100).toFixed(0)+'%，<b>'+fmt(s.second.v,2)+
+      '</b> 占 '+(s.second.c/s.n*100).toFixed(0)+'%。中间几乎没有答案——这时不能说「±多少」，只能说「主答案，外加一个可能跑掉的去处」。';
+  }
+  h += '<div class="l2-verdict">'+verdict+'</div>';
+
+  el.innerHTML = h;
+}
+
+function runL2(){
+  const AL = parseData(document.getElementById("d1L").value);
+  const AA = parseData(document.getElementById("d1A").value);
+  const KL = parseData(document.getElementById("d3L").value);
+  const KA = parseData(document.getElementById("d3A").value);
+  const thr = parseFloat(document.getElementById("t1").value) || 0.70;
+  const tol = parseFloat(document.getElementById("l1tol").value) || 0.05;
+
+  let sig = parseFloat(document.getElementById("l2sig").value);
+  if(!isFinite(sig) || sig < 0) sig = 0.02;
+  let N = parseInt(document.getElementById("l2n").value, 10);
+  if(!isFinite(N) || N < 100) N = 1000;
+  if(N > 5000) N = 5000;
+
+  const fixed = document.getElementById("l2seed").checked;
+  const rng = mulberry32(fixed ? 20261218 : (Date.now() & 0x7fffffff));
+
+  function one(vPts, kPts){
+    const vp = vPts.map(function(p){ return {x:p.x, y:clamp01(p.y + gaussFrom(rng)*sig)}; });
+    const kp = kPts.map(function(p){ return {x:p.x, y:clamp01(p.y + gaussFrom(rng)*sig)}; });
+    const dm = crossPoint(vp, thr, false);
+    const j = judgeL1(kp, dm, tol);
+    return j.x;
+  }
+
+  const outL = [], outA = [];
+  const okL = AL.length > 1 && KL.length > 1;
+  const okA = AA.length > 1 && KA.length > 1;
+
+  for(let i=0;i<N;i++){
+    if(okL) outL.push(one(AL, KL));
+    if(okA) outA.push(one(AA, KA));
+  }
+
+  renderL2Col("l2L", "光控 EL222", C_LIGHT, "µW·cm⁻²", l2Summary(outL));
+  renderL2Col("l2A", "aTc / TetR", C_ATC, "ng·mL⁻¹", l2Summary(outA));
+
+  const st = document.getElementById("l2stale");
+  if(st) st.textContent = "";
+  const btn = document.getElementById("runL2");
+  if(btn) btn.textContent = "再跑一遍";
+}
+
+function l2Stale(){
+  const el = document.getElementById("l2stale");
+  if(el) el.textContent = "数据已改动，请重新跑一遍";
+}
+
+function refresh4(){
+  const A = parseData(document.getElementById("d4L").value);
+  const B = parseData(document.getElementById("d4A").value);
+  const target = parseFloat(document.getElementById("t4").value) || 0.001;
+
+  drawChart("c4", {
+    series:[
+      {name:"光控", color:C_LIGHT, pts:A, connect:true},
+      {name:"aTc",  color:C_ATC,  pts:B, connect:true}
+    ],
+    xlog:false, ylog:true,
+    xlab:"加诱导剂后的时间（h）",
+    ylab:"存活率 N / N₀",
+    href:{y:target, label:"目标 " + target, color:"#b08a3c"}
+  });
+
+  const ca = A.length ? crossPoint(A, target, true) : null;
+  const cb = B.length ? crossPoint(B, target, true) : null;
+  t3Light = ca;
+  t3Atc = cb;
+  let ratio = "—";
+  if(ca !== null && cb !== null && cb > 0) ratio = fmt(ca/cb, 2) + " 倍";
+  kvFill("o4", [
+    ["光控 到达目标耗时", ca !== null ? fmt(ca,2) + " h" : "未到达"],
+    ["aTc 到达目标耗时",  cb !== null ? fmt(cb,2) + " h" : "未到达"],
+    ["比值", ratio]
+  ]);
+  showErr("e4", (!A.length||!B.length) ? "至少一侧需要数据" : "");
+  refreshL1();
+}
+
+function normalizePts(pts){
+  if(pts.length < 2) return null;
+  const ys = pts.map(function(p){ return p.y; });
+  const lo = Math.min.apply(null, ys);
+  const hi = Math.max.apply(null, ys);
+  if(hi - lo < 1e-9) return null;
+  return {lo:lo, hi:hi, f:function(y){ return (y - lo) / (hi - lo); }};
+}
+
+function commonDoses(P, Q){
+  const out = [];
+  P.forEach(function(p){
+    let best = null, bd = Infinity;
+    const den = Math.abs(p.x) > 1e-9 ? Math.abs(p.x) : 1;
+    Q.forEach(function(q){
+      const d = Math.abs(q.x - p.x) / den;
+      if(d < bd){ bd = d; best = q; }
+    });
+    if(best && bd < 1e-6) out.push({x:p.x, yF:p.y, yK:best.y});
+  });
+  out.sort(function(a,b){ return a.x - b.x; });
+  return out;
+}
+
+function renderL3Col(elId, name, color, unit, fPts, kPts){
+  const el = document.getElementById(elId);
+  if(!el) return;
+
+  const nf = normalizePts(fPts), nk = normalizePts(kPts);
+  if(!nf || !nk){
+    el.innerHTML = '<div class="l1-empty">荧光或杀伤一侧不足 2 个点，无法换算完成度</div>';
+    return;
+  }
+
+  const cm = commonDoses(fPts, kPts);
+  if(!cm.length){
+    el.innerHTML = '<div class="l1-empty">两张图没有相同的剂量点，无法并排比较——请让两图至少共享一个剂量</div>';
+    return;
+  }
+
+  let maxDiff = -1, maxAt = null;
+  cm.forEach(function(p){
+    const d = Math.abs(clamp01(nf.f(p.yF)) - clamp01(nk.f(p.yK)));
+    if(d > maxDiff){ maxDiff = d; maxAt = p.x; }
+  });
+
+  let h = '';
+  h += '<div class="l3-head"><span class="swatch" style="background:'+color+'"></span>'+name+'</div>';
+  h += '<p class="l3-base">荧光 0%→100% 取 '+fmt(nf.lo,2)+' → '+fmt(nf.hi,2)
+     + '；杀伤 0%→100% 取 '+fmt(nk.lo,3)+' → '+fmt(nk.hi,3)+'</p>';
+
+  cm.forEach(function(p){
+    const pf = clamp01(nf.f(p.yF)) * 100;
+    const pk = clamp01(nk.f(p.yK)) * 100;
+    const d = Math.abs(pf - pk);
+    h += '<div class="l3-row">';
+    h += '<div class="l3-dose">'+fmt(p.x,0)+'</div>';
+    h += '<div class="l3-bars">';
+    h += '<div class="l3-bar"><i style="width:'+pf.toFixed(1)+'%;background:'+color+'"></i><em>'+fmt(pf,0)+'%</em></div>';
+    h += '<div class="l3-bar"><i style="width:'+pk.toFixed(1)+'%;background:'+C_ATC+'"></i><em>'+fmt(pk,0)+'%</em></div>';
+    h += '</div>';
+    h += '<div class="l3-diff'+(d >= 50 ? ' big' : '')+'">'+fmt(d,0)+'</div>';
+    h += '</div>';
+  });
+
+  let sum = '每格上条为荧光、下条为杀伤，最右列是两个完成度的差（百分点）。'
+          + '共同剂量 '+cm.length+' 个；差最大在 <strong>'+fmt(maxAt,0)+' '+unit+'</strong>，为 '+fmt(maxDiff*100,0)+' 个百分点。';
+
+  const fx = fPts.map(function(p){ return p.x; });
+  const kx = kPts.map(function(p){ return p.x; });
+  const fMin = Math.min.apply(null, fx), fMax = Math.max.apply(null, fx);
+  const kMin = Math.min.apply(null, kx), kMax = Math.max.apply(null, kx);
+  if(Math.abs(fMax - kMax) > 1e-9 || Math.abs(fMin - kMin) > 1e-9){
+    sum += '<br><span style="color:#9b4531">注意：两图剂量范围不同（荧光 '+fmt(fMin,0)+'–'+fmt(fMax,0)
+         + '，杀伤 '+fmt(kMin,0)+'–'+fmt(kMax,0)+'），100% 对应的剂量并不相同。</span>';
+  }
+
+  h += '<div class="l3-sum">'+sum+'</div>';
+  el.innerHTML = h;
+}
+
+function refreshL3(){
+  const FL = parseData(document.getElementById("d2L").value);
+  const FA = parseData(document.getElementById("d2A").value);
+  const KL = parseData(document.getElementById("d3L").value);
+  const KA = parseData(document.getElementById("d3A").value);
+  renderL3Col("l3L", "光控 EL222", C_LIGHT, "µW·cm⁻²", FL, KL);
+  renderL3Col("l3A", "aTc / TetR", C_ATC, "ng·mL⁻¹", FA, KA);
+}
+
+function debounce(fn, ms){
+  let t = null;
+  return function(){
+    const args = arguments;
+    clearTimeout(t);
+    t = setTimeout(function(){ fn.apply(null,args); }, ms);
+  };
+}
+
+const r1 = debounce(refresh1, 250);
+const r2 = debounce(refresh2, 250);
+const r4 = debounce(refresh4, 250);
+const r3n = debounce(function(){ refresh3(false); }, 300);
+
+function bind(ids, fn){
+  ids.forEach(function(id){
+    const el = document.getElementById(id);
+    if(!el) return;
+    el.addEventListener("input", fn);
+    el.addEventListener("change", fn);
+  });
+}
+
+bind(["d1L","d1A","t1","s1"], r1);
+bind(["d2L","d2A","s2"], function(){ r2(); refreshL3(); });
+bind(["d3L","d3A","s3","fl3"], function(){ r3n(); refreshL3(); });
+bind(["d4L","d4A","t4"], r4);
+bind(["l1tol"], debounce(refreshL1, 220));
+bind(["d1L","d1A","d3L","d3A","t1","l1tol"], l2Stale);
+
+document.getElementById("doFit").addEventListener("click", function(){
+  fitA = null; fitB = null;
+  refresh3(true);
+});
+
+document.getElementById("runL2").addEventListener("click", runL2);
+
+refresh1(); refresh2(); refresh3(true); refresh4(); refreshL3();
+runL2();
+</script>
+
+</body>
+</html>

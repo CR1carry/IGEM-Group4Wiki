@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wet Lab · iGEM Wiki</title>
+<link rel="stylesheet" href="../assets/css/wiki.css?v=2">
+</head>
+<body class="page" data-node="wet-lab">
+<script src="../assets/js/loader.js?v=2"></script>
+
+<header class="pg-head" id="pg-head"></header>
+
+<main class="pg-main">
+  <h1>Wet Lab</h1>
+  <p class="pg-lede">Experiments and results.</p>
+
+  <nav class="pg-sections" id="pg-sections" aria-label="Sections"></nav>
+
+  <!-- 「Experiment」是 Wet Lab 页面里的一个小标题，之后的内容和文献放在这个标题下面 -->
+  <section id="experiment">
+    <h2>Experiment</h2>
+    <nav class="pg-toc" aria-label="On this page"><p class="pg-toc-title">On this page</p><ol><li><a href="#experiment-1-mb49" title="1. MB49 原位膀胱癌模型鼠构建">1. MB49 原位膀胱癌模型鼠构建</a></li><li><a href="#experiment-2" title="2. 设计依据：预防复发可测的方式">2. 设计依据：预防复发可测的方式</a></li><li><a href="#experiment-3-vs-ec50" title="3. 人源 vs 鼠源趋化因子：体外 EC50 判定">3. 人源 vs 鼠源趋化因子：体外 EC50 判定</a></li><li><a href="#experiment-4-g1-g8" title="4. 实验分组与对照（G1–G8）">4. 实验分组与对照（G1–G8）</a></li><li><a href="#experiment-5" title="5. 给药方案与读出指标">5. 给药方案与读出指标</a></li><li><a href="#experiment-6-1-cxcl9-cxcl13" title="6. 实验 1：CXCL9 与 CXCL13 对膀胱癌复发的抑制效果比较">6. 实验 1：CXCL9 与 CXCL13 对膀胱癌复发的抑制效果比较</a></li><li><a href="#experiment-7-2-fimh-ecn" title="7. 实验 2：有无 FimH 对 EcN 膀胱内附着/定植与炎症的影响">7. 实验 2：有无 FimH 对 EcN 膀胱内附着/定植与炎症的影响</a></li><li><a href="#experiment-8-luxi-luxr-ahl" title="8. LuxI/LuxR-AHL 群体感应 + 密度依赖杀伤回路">8. LuxI/LuxR-AHL 群体感应 + 密度依赖杀伤回路</a></li><li><a href="#experiment-9" title="9. 工程菌构建">9. 工程菌构建</a></li><li><a href="#experiment-atc" title="光控与 aTc 双触发器三阶段实验方案">光控与 aTc 双触发器三阶段实验方案</a></li><li><a href="#experiment-x-7" title="参考文献">参考文献</a></li></ol></nav>
+    <div class="pg-prose">
+<h3 id="experiment-1-mb49">1. MB49 原位膀胱癌模型鼠构建</h3>
+<h4 id="experiment-1-1">1.1 细胞准备</h4>
+<p>1. 复苏后传代 ≥ 2 代再用于接种，记录代次；代次 &gt; 20 需重新复苏</p>
+<p>2. 接种当天：弃培养基 → PBS 洗 → 0.25% 胰酶（主要成分为胰蛋白酶、胰淀粉酶和胰脂肪酶）37 ℃ 消化 2–3 min → 完全培养基终止 → 300 g 5 min</p>
+<p>3. 弃上清，PBS（主要成分为 Na2HPO4、KH2PO4、NaCl 和 KCl）洗 2 次（去血清，血清会结团堵针）</p>
+<p>4. 40 µm 筛网过滤一次，计数，台盼蓝测活率；活率 &lt; 90% 不接种</p>
+<p>5. 重悬到目标浓度 5×10⁶/mL（10 µL ≈ 5×10⁴）<sup>[5]</sup></p>
+<p>6. 冰上保存，30 min 内用完；每 10 min 轻弹混匀一次，防止沉降</p>
+<h4 id="experiment-1-2">1.2 动物选择</h4>
+<p>C57BL/6J，雄性，6–8 周，18–25 g；<sup>[6]</sup></p>
+<p>为什么选雄性：MB49 来源于雄性 C57BL/6 小鼠，表达 HY 抗原，雌鼠对其存在免疫排斥风险 <sup>[1]</sup>。</p>
+<h4 id="experiment-1-3">1.3 方法一：电灼 + 经尿道接种（用于构建微残留模型）</h4>
+<p>术前：禁食不禁水 2 h；称重；异氟烷诱导，仰卧固定，保温垫，眼膏。</p>
+<p>操作步骤：</p>
+<p>1. 排空膀胱：耻骨上轻压（Crede 法）直到无尿流出；有尿残留会让后续细胞被稀释</p>
+<p>2. 24G 留置针带针芯，涂少量润滑，沿尿道口缓慢插入；见尿即确认在腔内，深度约 0.8–1.0 cm，遇阻力立刻停止，不硬推，去除针芯，将导管留置在腔内 <sup>[2]</sup></p>
+<figure class="pg-figure"><img src="../assets/img/experiment-1.png" alt="Experiment figure" loading="lazy"></figure>
+<p>3. 铂丝电极经留置针导管插入膀胱，接触黏膜后电灼 3–5 s（功率 [POWER-SETTING]，以出现轻微膀胱痉挛、导管回流液出现粉红色为准）<sup>[5,7]</sup></p>
+<p>4. 撤电极，留置针留在原位</p>
+<p>5. 接 1 mL 注射器，按 10 µL/20 s 的速率推入细胞悬液 10–50 µL（慢推可减少反流）<sup>[3,5]</sup></p>
+<p>6. 堵住导管口（或接 100 µL 空注射器形成气阻），停留 60 min <sup>[3]</sup>；Günther 1999 <sup>[5]</sup> 中用 3 h，该方法先用 60 min 标定，不够再延到 180 min</p>
+<p>7. 停留结束，轻抽回残余液体（可留作涂片查细胞），撤管</p>
+<p>8. 停麻醉，侧卧复苏，保温至自主活动</p>
+<p>9. 术后 24 h 观察：血尿、排尿、活动、体重</p>
+<h4 id="experiment-1-4-34g">1.4 方法二：34G 定点损伤 + 黏膜下注射（用于构建局灶接种模型）</h4>
+<p>1. 麻醉、固定同方法一</p>
+<p>2. 24G 留置针入膀胱，排空内容物，保留导管</p>
+<p>3. 34G 微量针经导管插入，针尖抵住膀胱顶黏膜，旋转 5 次制造局灶损伤，撤出 <sup>[2]</sup></p>
+<p>4. 换 30G 微量针接细胞悬液，经导管入膀胱，针尖刺入黏膜下层 <sup>[2]</sup></p>
+<p>5. 加压缓慢注射，看到黏膜隆起（鼓包）才算成功；无隆起说明注在腔内，成瘤位置不可控 <sup>[8]</sup></p>
+<p>6. 撤针、撤管，复苏</p>
+<p>7. 术后 24 h 观察同方法一</p>
+<h4 id="experiment-1-5">1.5 方法三：部分膀胱切除（用于构建部分膀胱切除模型）</h4>
+<p>1. 麻醉（异氟烷 1.5–2.5%），下腹正中切口 0.8 cm；无菌操作，保温垫；<sup>[9]</sup></p>
+<p>2. 暴露膀胱，识别瘤灶（day 7 时通常 2–3 mm，位于膀胱顶 / 前壁）；术前 BLI 定位 <sup>[14]</sup>；</p>
+<p>3. 瘤灶连同周围 1 mm 正常壁楔形切除，8-0 聚丙烯连续缝合；或用电凝头灼烧瘤灶顶部（技术门槛更低，残留可控性差）；<sup>[9]</sup></p>
+<p>4. 关闭膀胱，生理盐水冲洗腹腔，分层关腹；</p>
+<p>5. 术后镇痛：丁丙诺啡 0.05–0.1 mg/kg SC q8–12 h × 48 h；美洛昔康 5 mg/kg SC q24 h × 3 d；</p>
+<h4 id="experiment-1-6">1.6 注</h4>
+<p>注射时细胞悬液应低剂量，高剂量会直接长大成瘤，不符合残留以及术后治疗的方向 <sup>[5,6]</sup>。</p>
+<p>小鼠麻醉后眼球突出、瞬目反射消失，角膜暴露 20–30 min 即出现点状上皮脱落，重的形成溃疡，需要使用眼膏防止不良情况发生。</p>
+<p>BLI（Bioluminescence Imaging，生物发光成像）是一种通过活体成像观察小动物体内活细胞的技术：把荧光素酶基因导入肿瘤细胞，给小鼠注射底物，再用高灵敏度相机拍摄体内发出的微弱光，从而直接观察肿瘤的位置和大小。<sup>[4,15]</sup></p>
+<h3 id="experiment-2">2. 设计依据：预防复发可测的方式</h3>
+<p>经尿道膀胱肿瘤切除术（TURBT）<sup>[12,13]</sup> 切除病灶之后，留下：</p>
+<p>1. 微残留病灶（MRD）：即肉眼看不见的肿瘤细胞岛，位于原切除床及周围黏膜；</p>
+<p>2. 创面愈合微环境：纤维蛋白凝块、暴露的基底膜、TGF-β/IL-10 主导的耐受性炎症；</p>
+<p>3. 破坏的管腔侧 GAG（糖胺聚糖，glycosaminoglycan）层：尿路上皮表面糖胺聚糖层在手术/电切后缺失，既是细菌黏附的窗口，也是趋化因子锚定失效的风险点（趋化因子渗透进血液，可能带来全身暴露和脱靶）。</p>
+<p>复发因此有两条路径：局部残留再生长（多数）与新发灶（少部分）。一个防复发方案必须在两条路径上都成立，而免疫记忆是唯一能同时覆盖两者的机制。</p>
+<p>新发灶可能原因：</p>
+<p>1. 场效应复发：整个尿路上皮暴露于同一致癌场，多克隆独立起源；</p>
+<p>2. 种植性复发：手术时肿瘤细胞脱落，随冲洗液/器械/尿液播散，黏附在损伤黏膜；</p>
+<p>3. 癌前病变进展：同期存在的 CIS/异型增生在原位进展。</p>
+<p>因此防复发过程中的局部治疗必须覆盖全膀胱黏膜。</p>
+<p>本实验中部分膀胱切除模型理论上不存在新发灶的情况。理由：MB49 是单克隆细胞系，不是致癌物诱导的自发瘤，没有场效应。</p>
+<h3 id="experiment-3-vs-ec50">3. 人源 vs 鼠源趋化因子：体外 EC50 判定</h3>
+<p>hCXCL9 对小鼠 CXCR3 的激活效率未知（论文 Lugassy et al. (2025), PNAS <sup>[19]</sup> 中的研究证实了人源 CXCL9 可激活小鼠 CD8⁺ T 细胞并诱导 IFN-γ，且小鼠 DPP-4 能切割人源 CXCL9，为无需转基因小鼠直接使用人源 CXCL9-Fc 进行体内实验提供了机制依据。但需注意，论文中明确指出，针对人源 CXCL9-Fc 的体内肿瘤抑制实验是“未来研究将检验”的内容，并非该文已完成的实验数据。）；hCXCL13 对小鼠 CXCR5 可用（哥伦比亚大学研究论文 42485436 <sup>[11]</sup> 已在原位膀胱癌模型用 hCXCL13 成功）。</p>
+<p><strong>决策规则：</strong>体外用小鼠脾细胞/报告细胞测三种人源分子的 EC50（引起 50% 最大效应的浓度）；若 hCXCL9 的 EC50 &gt; 鼠源 CXCL9 的 10 倍，体内实验一律改用鼠源分子（mCXCL9/mCXCL13/mCXCL16），人源构建只用于最终产品与体外表征。</p>
+<p class="pg-cite"><em>预期结果与结论见 Results 第 1 节。</em></p>
+<h3 id="experiment-4-g1-g8">4. 实验分组与对照（G1–G8）</h3>
+<div class="pg-table"><table><colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th><strong>组别</strong></th>
+<th><strong>构建</strong></th>
+<th><strong>作用</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1</td>
+<td>PBS 缓冲液</td>
+<td>空白</td>
+</tr>
+<tr>
+<td>G2</td>
+<td>EcN-pEmpty</td>
+<td>排除载体与活菌本身的影响</td>
+</tr>
+<tr>
+<td>G3</td>
+<td>EcN-GFP（分泌型）</td>
+<td>排除“分泌一个外源蛋白”的非特异效应</td>
+</tr>
+<tr>
+<td>G4</td>
+<td>EcN-CXCL9</td>
+<td>实验组</td>
+</tr>
+<tr>
+<td>G5</td>
+<td>EcN-CXCL13</td>
+<td>实验组</td>
+</tr>
+<tr>
+<td>G6</td>
+<td>EcN-FimH-pEmpty</td>
+<td>排除载体与活菌本身的影响</td>
+</tr>
+<tr>
+<td>G7</td>
+<td>EcN-FimH-GFP（分泌型）</td>
+<td>排除“分泌一个外源蛋白”的非特异效应</td>
+</tr>
+<tr>
+<td>G8</td>
+<td>EcN-FimH-CXCL9</td>
+<td>实验组</td>
+</tr>
+</tbody></table></div>
+<p>非特异效应指多种因子皆可引起同一种效应。</p>
+<p>直接灌注趋化因子的缺陷：</p>
+<p>第一：不符合长期性。直接灌注趋化因子没有附着性，灌注的趋化因子可能会由于尿液冲刷被快速稀释流出。为了解决这个问题就得一次性灌注高剂量的趋化因子，可能会引发局部炎症反应和毒性风险。</p>
+<p>第二：趋化因子招募免疫细胞，需要的是持续的浓度梯度，而非一次性的浓度脉冲。游离 CXCL9 灌注后，尚未充分结合并建立梯度，就被尿流带走或降解，难以在“原致病区域”形成有效的趋化信号。</p>
+<p>第三：没有裂解方法。直接灌注 CXCL9 是开环操作，灌注即起效，无法根据术后免疫微环境的动态变化调整强度或终止信号。一旦出现局部炎症过度激活，没有任何关停手段。</p>
+<p class="pg-cite"><em>小结（递送方式的选择）见 Results 第 6 节。</em></p>
+<h3 id="experiment-5">5. 给药方案与读出指标</h3>
+<p>该部分主要参考论文 Tumor-specific antibodies elicited by engineered bacteria promote bladder cancer immunotherapy in preclinical mouse models，PMID：42485436 <sup>[11]</sup>。</p>
+<p>在现实情况中存在两种策略：临床 TURBT 后即刻灌注与 2 周后开始 BCG（在人体的使用上）<sup>[12,13]</sup>。前者方便但创面未愈、菌血症风险高，后者是 BCG 的标准做法 <sup>[12]</sup>。</p>
+<p>在正式做实验对比三种物质的治疗效果之前，应用小鼠模型将合理的给药时间测定出来。参考相关论文之后，决定将首剂时间设置为术后 24 h、3 d、6 d <sup>[10,11]</sup>。</p>
+<div class="pg-table"><table><colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th><strong>首剂时间</strong></th>
+<th><strong>测什么</strong></th>
+<th><strong>预期结果</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>术后 24 h</td>
+<td>尿 CFU、膀胱壁 CFU、血 CFU、膀胱湿重、组织炎症评分</td>
+<td>定植最高，但菌血症风险最高</td>
+</tr>
+<tr>
+<td>术后 3 d</td>
+<td>同上</td>
+<td>平衡点</td>
+</tr>
+<tr>
+<td>术后 6 d</td>
+<td>同上</td>
+<td>最安全，但定植最低</td>
+</tr>
+</tbody></table></div>
+<p>由此，给药时间采用术后第 3 天（预期结果与依据见 Results 第 2 节）。</p>
+<p>CFU 归一：所有组按 3×10⁶ CFU 给药，回答“作为药物，哪个方案更好”的问题。</p>
+<h4 id="experiment-x">主终点：复发</h4>
+<p>定义：BLI 信号 ≥ 5 倍接种前 day 0 的同批小鼠测得的膀胱区光子数均值与标准差（mean + 2SD）得到的背景阈值，且连续两次（间隔 ≥ 3 d，同一天或间隔 1 天重复测，环境与小鼠状态相似，噪声会“自我复制”；隔 3 天以上，生物学变化和噪声都独立，连续升高才可信）升高，或计划性剖检病理阳性；<sup>[14]</sup></p>
+<p><strong>无复发生存率（RFS）</strong>：在无疾病复发或转移的情况下存活的概率</p>
+<p>注：“噪声”指不是由肿瘤真实生长引起的信号波动。</p>
+<h4 id="experiment-x-2">定植与安全</h4>
+<p>尿 CFU：每次给药前 / 后 24 h；<sup>[17]</sup></p>
+<p>膀胱壁 CFU：剖检匀浆涂板；</p>
+<p>血 CFU：给药后 6 h、24 h（每组 n=5）；</p>
+<p>肝 / 脾 CFU：剖检时；</p>
+<p>停止规则：若任一 payload 组出现 &gt; 20% 菌血症（血 CFU 阳性）或 &gt; 20% 严重膀胱炎，暂停该组，降剂量或延长给药间隔后重新测量。</p>
+<h3 id="experiment-6-1-cxcl9-cxcl13">6. 实验 1：CXCL9 与 CXCL13 对膀胱癌复发的抑制效果比较</h3>
+<p>分别于第 3、6、9 天向 G1、G2、G3、G4、G5 组小鼠膀胱内递送 3×10⁶ CFU 实验菌种，生存监测至第 50 天；从 day 0 开始，每间隔 3 d 使用高灵敏度相机拍摄体内发出的微弱光，观察肿瘤的位置和大小 <sup>[4,15]</sup>。</p>
+<p class="pg-cite"><em>预期结果与结论见 Results 第 3 节。</em></p>
+<h3 id="experiment-7-2-fimh-ecn">7. 实验 2：有无 FimH 对 EcN 膀胱内附着/定植与炎症的影响</h3>
+<p>分别于第 3、6、9 天向 G1、G4、G6、G7、G8 组小鼠膀胱内递送 3×10⁶ CFU 实验菌种，生存监测至第 50 天；从 day 0 开始，每间隔 3 d 使用高灵敏度相机拍摄体内发出的微弱光，观察肿瘤的位置和大小；50 d 时，取各组小鼠的膀胱，利用蛋白质印迹法对小鼠膀胱组织炎症反应水平进行比较 <sup>[4,15,16]</sup>。</p>
+<p class="pg-cite"><em>预期结果与结论见 Results 第 4 节。</em></p>
+<h3 id="experiment-8-luxi-luxr-ahl">8. LuxI/LuxR-AHL 群体感应 + 密度依赖杀伤回路</h3>
+<p>来自海洋细菌费氏弧菌（Vibrio fischeri）的、已被充分表征的 LuxI/LuxR 系统中的 LuxI 蛋白，可合成一种小的、可扩散的酰基高丝氨酸内酯（acyl-homoserine lactone，AHL）信号分子。随着细胞密度升高，AHL 在实验培养基中和细胞内积累。当浓度足够高时，AHL 结合并激活 LuxR 转录调控因子，后者进而诱导受 luxI 启动子（pluxI）控制的“杀手”基因（E）表达。足够高水平的杀手蛋白会导致细胞死亡。<sup>[20]</sup></p>
+<p>采用双质粒系统实现了该回路（图 1b）<sup>[20]</sup>：pLuxRI2 在异丙基-β-D-硫代半乳糖苷（IPTG）诱导下表达 LuxI 和 LuxR；pluxCcdB3 则响应（在足够高细胞密度下）被激活的 LuxR 并导致细胞死亡。lacZα–ccdB 杀手基因编码 LacZα 与 CcdB 的融合蛋白。融合蛋白的 LacZα 部分保留在适当细胞株（如 Top10F′ 细胞）中互补 LacZΔM15 的能力，从而可通过 LacZ 测定法测量融合蛋白水平（见方法）。CcdB 部分保留天然 CcdB 的毒性，后者通过毒害 DNA 旋转酶复合物杀死敏感细胞。</p>
+<p>质粒（质粒构建方法来自论文 You L. Programmed population control by cell-cell communication and regulated killing. Nature. 2004. PMID 15064770.）：</p>
+<p>质粒 pLuxRI2（ColE1 复制起点，氯霉素抗性，Cmᴿ）的构建方法是将 PCR 扩增自 pSND-1 的 luxI 插入 pLuxR2 中 luxR 的下游。pLuxR2 分两步构建：(1) 将 PCR 扩增自 pKE705 的 luxR 插入 pPROLar.A122（BD Biosciences Clontech），构建出在 plac/ara-1 控制下编码 LuxR 的 pLuxR；(2) 将经限制性酶切从 pLuxR 中获得的含 plac/ara-1–luxR 片段插入 pPROTet.E133（BD Biosciences Clontech），得到 pLuxR2。质粒 pluxCcdB3（p15A 复制起点，卡那霉素抗性，Kanᴿ）的构建方法是通过 PCR 将来自 pZErO-2（Invitrogen）的 lacZα–ccdB 与来自 pluxGFPuv 的 pluxI 融合，并将融合 DNA 插入 pPROLar.A122。质粒 pluxGFPuv 含有克隆自 pKE555 的 pluxI。pLuxRI2 和 pluxCcdB3 均经测序确认。<sup>[20]</sup></p>
+<p class="pg-cite"><em>回路的文献表征结果（图 1、图 2）见 Results 第 5 节。</em></p>
+<h3 id="experiment-9">9. 工程菌构建</h3>
+<h4 id="experiment-9-1">9.1 质粒构建</h4>
+<h4 id="experiment-gibson">Gibson 组装（组装方法）</h4>
+<p>1. 线性化载体：用 Q5/Phusion 高保真酶 PCR 扩增载体骨架（或限制酶切），PCR 产物用 DpnI 37 °C 消化 1 h 去除模板，胶回收纯化。</p>
+<p>2. 扩增插入片段：用上述引物扩增 luxI、luxR、pLuxI-ccdB 等，胶回收，测浓度。</p>
+<p>3. 组装反应：2× Gibson Master Mix（Gibson 组装预混液）10 µl + 线性化载体 50–100 ng + 插入片段（载体:插入 = 1:3 摩尔比）+ ddH2O 补至 20 µl；50 °C 30–60 min；冰上冷却或 −20 °C 保存。</p>
+<p>4. 转化 DB3.1：取 5 µl 组装产物加入 50 µl DB3.1 化学感受态，冰 30 min，42 °C 热激 45 s，冰 2 min，加 500 µl SOC，37 °C 200 rpm 1 h；涂 LB + Cm 25 µg/ml（或相应抗性），37 °C 过夜。</p>
+<p>5. 菌落 PCR：挑 8–12 个单菌落，用载体/插入特异引物验证；阳性克隆接菌 5 ml LB + 抗性，37 °C 过夜。</p>
+<p>6. 质粒提取与测序：试剂盒测序覆盖整个插入片段和两侧接头；确认无点突变、无移码。</p>
+<p>7. 保存：30% 甘油菌（终浓度 15–20%）−80 °C 保存；记录质粒图谱、测序文件和日期。</p>
+<h4 id="experiment-x-3">酶切连接（组装方法）</h4>
+<p>载体和插入片段用相同双酶切；37 °C 1 h；胶回收。</p>
+<p>T4 DNA Ligase：载体 50 ng + 插入 3× 摩尔比 + T4 ligase 1 µl + buffer，16 °C 过夜（或室温 1 h）。</p>
+<p>转化 DB3.1，筛选、测序同 Gibson 组装。</p>
+<p>DB3.1：DB3.1 大肠杆菌菌株基因组中含有 gyrA462 基因，赋予其对 ccdB 毒性基因的抗性，特别适用于构建或扩繁含有 ccdB 基因的质粒载体。</p>
+<h4 id="experiment-9-2-ecn">9.2 EcN 感受态与转化</h4>
+<h4 id="experiment-1">1）电转化</h4>
+<p>1. 活化：从 −80 °C 甘油管划 LB 平板（无抗性），37 °C 16–20 h。</p>
+<p>2. 种子液：挑单菌落接 5 ml LB，37 °C 220 rpm 6–8 h（或过夜 1:100 转接）。</p>
+<p>3. 大量培养：100 ml LB（500 ml 三角瓶）按 1:100 接种，37 °C 220 rpm 至 OD600（Optical Density at 600 nm 的缩写，指在 600 nm 波长处的吸光值（光密度值））0.4–0.5（约 2–3 h）。</p>
+<p>4. 冰浴：培养液冰上 20 min；4 °C 4000×g 离心 10 min，弃上清。</p>
+<p>5. 洗涤：用 50 ml 冰预冷无菌 ddH2O（双蒸水）重悬，4 °C 4000×g 10 min；重复 3 次；再用 10 ml 冰预冷 10% 甘油洗 1 次。</p>
+<h4 id="experiment-2-2">2）化学转化</h4>
+<p>1. 取 50 µl EcN 化学感受态（0.1 mol/L CaCl2 制备），加 100–500 ng 质粒，冰 30 min。</p>
+<p>2. 42 °C 热激 45 s，冰 2 min；加 500 µl SOC，37 °C 200 rpm 1 h。</p>
+<p>3. 涂 LB + 抗生素，37 °C 过夜。效率通常低于电转化，适合小质粒。</p>
+<h4 id="experiment-3">3）接合转移（大质粒/难转化时）</h4>
+<p>1. 供体：E. coli S17-1 携带目标质粒；辅助质粒：pRK2013（提供接合转移所需的 tra 基因产物（菌毛、IV 型分泌系统等），帮助目标质粒被“动员”进入受体）；受体：EcN。</p>
+<p>2. 供体、辅助质粒、受体按 1:1:2 混合，滴在 LB 琼脂上（无抗性），37 °C 静置 4–6 h。</p>
+<p>3. 用 LB 洗下菌膜，稀释涂选择性平板（Kan/Cm 等），37 °C 16–24 h。</p>
+<h4 id="experiment-9-3">9.3 筛选与验证</h4>
+<h4 id="experiment-x-4">抗生素敏感性预实验</h4>
+<p>在 LB 平板上点 5 µl EcN 菌液（10⁷ CFU/ml），分别含：</p>
+<div class="pg-table"><table><colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th><strong>抗生素</strong></th>
+<th><strong>浓度梯度（µg/ml）</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>卡那霉素</td>
+<td>0、25、50、100</td>
+</tr>
+<tr>
+<td>氯霉素</td>
+<td>0、12.5、25、50</td>
+</tr>
+<tr>
+<td>氨苄西林</td>
+<td>0、50、100、200</td>
+</tr>
+</tbody></table></div>
+<p>37 °C 16–20 h，记录 MIC（最小抑菌浓度）。选择“完全抑制野生型”的最低浓度作为筛选浓度；常用 Kan 50、Cm 25。</p>
+<h4 id="experiment-pcr">菌落 PCR</h4>
+<p>挑 8–12 个单菌落，用 20 µl 无菌水重悬，95 °C 5 min 裂解，取 1 µl 做模板。</p>
+<p>引物：载体骨架正向 + 插入片段反向；预期大小 = 载体片段 + 插入片段。</p>
+<p>1% 琼脂糖凝胶电泳；阳性克隆送测序。</p>
+<h4 id="experiment-x-5">测序与序列核对</h4>
+<h4 id="experiment-x-6">质粒稳定性</h4>
+<p>无抗性 LB 培养基连续传代：每天 1:100 转接，37 °C 220 rpm（转速单位），连续 5 天。</p>
+<p>每天取菌液稀释涂 LB 平板（无抗）和 LB + 抗生素平板；37 °C 过夜。</p>
+<p>保留率 = 抗生素平板 CFU / 无抗平板 CFU；低于 80% 需换复制子或消除内源质粒。</p>
+<p>若做体内应用，追加模拟胃液（SGF）/模拟肠液（SIF）处理后的保留率。</p>
+<h4 id="experiment-lb">LB 培养基</h4>
+<p>LB 一般被解释为 Luria-Bertani 培养基，然而根据其发明人贝尔塔尼（Giuseppe Bertani）的说法，这个名字来源于英语的 lysogeny broth，即溶菌肉汤；标准配方包括胰蛋白胨 10 g/L、酵母提取物 5 g/L 和氯化钠 10 g/L。存在变体如 Lennox 配方（氯化钠 5 g/L）和 Miller 配方（氯化钠 10 g/L）。</p>
+<p class="pg-cite"><em>小结（构建路线）见 Results 第 6 节。</em></p>
+<h3 id="experiment-atc">光控与 aTc 双触发器三阶段实验方案</h3>
+<p class="pg-meta">同一效应基因 λSRRz · 同一底盘 EcN · 宿主安全性评估 → 剂量响应数据测定 → 起效时间测定与动力学比较</p>
+<p>本方案围绕光控（EL222 / P<sub>EL222</sub>，450 nm 蓝光）与四环素诱导（TetR / P<sub>Tet</sub>，aTc，无水四环素）两类触发器，按宿主安全性评估、剂量响应数据测定与起效时间测定三个层面分为三个阶段：第一阶段以正常小鼠细胞为对象，评估光照与药物本身对宿主正常细胞的毒性，确定对细胞无明显伤害的剂量范围；第二阶段在细菌层面以剂量梯度筛出两类触发器各自"效果最好"的最优工作点，并以同一开关驱动的报告株与杀伤株双读出，间接反映光与药物本身对底盘细菌的影响，因而无需另设针对细菌的毒性对照；第三阶段不再以单点杀伤率论高低，而是先新做一组起效时间测定，再调用实验二数据做 Hill 拟合与泄漏再分析，从起效速度、Hill 参数与泄漏窗口三个维度对两种系统进行动力学比较与综合选型。三阶段依次递进，分别回答"对宿主是否安全""用多大剂量杀灭最优""哪个启动子更适合做自杀开关"三个问题。</p>
+<h4 id="experiment-atc-2">实验一　光与 aTc 对正常小鼠细胞的毒性检测</h4>
+<p>本实验以正常小鼠细胞为对象，考察 450 nm 蓝光照射本身与 aTc 本身对宿主正常细胞的毒性，属于临床前安全性评价。读出为细胞活力（CCK-8 / MTT）与细胞膜损伤（LDH 释放），而不是细菌杀伤，因此使用正常小鼠细胞即可如实反映光与药物对宿主细胞的作用。需要强调：本实验针对的是哺乳动物正常细胞，评估的是系统将来应用于活体时"光和药会不会伤害宿主"；而光/药本身对底盘细菌 EcN 的影响，已由实验二的报告株与杀伤株双读出间接涵盖，无需在此重复。</p>
+<h5 id="experiment-x-8">一、分组设计</h5>
+<p>以正常小鼠细胞为对象（默认使用 NIH/3T3 小鼠胚胎成纤维细胞，可按应用场景替换为原代小鼠肝细胞、MODE-K 小鼠肠上皮细胞等），分别施加与后续细菌实验一致的光强梯度和 aTc 浓度梯度（剂量数值相同），观察各剂量点对细胞活力与膜完整性的影响。</p>
+<p><strong>光照细胞毒性检测分组（450 nm 蓝光）</strong></p>
+<div class="pg-table"><table><colgroup>
+<col style="width: 15%" />
+<col style="width: 26%" />
+<col style="width: 58%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>编号</strong></th>
+<th style="text-align: left;"><strong>强度 / µW·cm⁻²</strong></th>
+<th style="text-align: left;"><strong>说明</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L0</td>
+<td>0（铝箔遮光）</td>
+<td>暗态基准，作为光照细胞毒性比较的参照</td>
+</tr>
+<tr>
+<td>L1</td>
+<td>0.5</td>
+<td>最低非遮光强度</td>
+</tr>
+<tr>
+<td>L2</td>
+<td>1</td>
+<td>低强度</td>
+</tr>
+<tr>
+<td>L3</td>
+<td>2</td>
+<td>低强度</td>
+</tr>
+<tr>
+<td>L4</td>
+<td>5</td>
+<td>中低强度</td>
+</tr>
+<tr>
+<td>L5</td>
+<td>10</td>
+<td>中强度</td>
+</tr>
+<tr>
+<td>L6</td>
+<td>20</td>
+<td>中高强度</td>
+</tr>
+<tr>
+<td>L7</td>
+<td>40</td>
+<td>最高强度</td>
+</tr>
+</tbody></table></div>
+<p><strong>aTc 细胞毒性检测分组</strong></p>
+<div class="pg-table"><table><colgroup>
+<col style="width: 15%" />
+<col style="width: 26%" />
+<col style="width: 58%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>编号</strong></th>
+<th style="text-align: left;"><strong>浓度 / ng·mL⁻¹</strong></th>
+<th style="text-align: left;"><strong>说明</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T0</td>
+<td>0</td>
+<td>无药基准，作为药物细胞毒性比较的参照</td>
+</tr>
+<tr>
+<td>T1</td>
+<td>0.3</td>
+<td>最低浓度</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>1</td>
+<td>低浓度</td>
+</tr>
+<tr>
+<td>T3</td>
+<td>3</td>
+<td>低浓度</td>
+</tr>
+<tr>
+<td>T4</td>
+<td>10</td>
+<td>中浓度</td>
+</tr>
+<tr>
+<td>T5</td>
+<td>30</td>
+<td>中高浓度</td>
+</tr>
+<tr>
+<td>T6</td>
+<td>100</td>
+<td>高浓度</td>
+</tr>
+<tr>
+<td>T7</td>
+<td>300</td>
+<td>最高浓度</td>
+</tr>
+</tbody></table></div>
+<p>说明：L0 与 T0 分别为不照光与无药基准，其余各剂量点均与基准比较；本阶段对象为正常小鼠细胞，观察的是光/药本身对宿主细胞活力与膜完整性的影响，与细菌杀伤无关。</p>
+<h5 id="experiment-x-9">二、实验流程</h5>
+<p>1. 细胞准备。将正常小鼠细胞接种于培养板，培养至融合度一致（约 80%–90%），统一起始状态后分别用于光照组与 aTc 组，每组设复孔（n ≥ 3）。</p>
+<p>2. 光照细胞毒性检测。对正常小鼠细胞施加 L0–L7 对应强度的 450 nm 蓝光（L0 以铝箔遮光），在相同作用时间后以 CCK-8 / MTT 测定细胞活力，并以 LDH 释放量评价细胞膜损伤，计算相对 L0 的细胞活力。</p>
+<p>3. aTc 细胞毒性检测。向正常小鼠细胞加入 T0–T7 对应浓度的 aTc（T0 不加药），相同时间后同样测定细胞活力（CCK-8 / MTT）与 LDH 释放，计算相对 T0 的细胞活力。</p>
+<p>4. 宿主安全剂量判定。以相对细胞活力不低于 70%（ISO 10993-5 / GB/T 16886.5 规定的非细胞毒界线，即活力 ≥ 70% 视为无明显细胞毒性）且 LDH 释放无显著升高为界，分别确定对正常细胞"无明显毒性"的最大光强与最高 aTc 浓度；该范围即作为系统将来用于活体时的宿主安全约束。</p>
+<h5 id="experiment-x-10">三、输出与宿主安全范围</h5>
+<p>输出两条曲线：光强–相对细胞活力曲线、aTc 浓度–相对细胞活力曲线，并附 LDH 释放结果，给出对正常小鼠细胞无明显毒性的剂量上限（最大安全光强与最高安全 aTc 浓度）。该上限用于界定系统将来应用于活体时的宿主安全范围，与实验二在细菌上筛选的最优杀灭条件相互参照：最优剂量宜落在该宿主安全范围内。</p>
+<h4 id="experiment-x-11">实验二　剂量梯度下报告株荧光与杀伤率的测定</h4>
+<p>本阶段在细菌层面通过剂量梯度，在光控与 aTc 两条路径中分别筛出"效果最好"的工作点。分组按剂量展开：光控设置 L0–L7 共八个蓝光强度点，aTc 设置 T0–T7 共八个浓度点。每个剂量点同时使用两种同底盘菌株：以同一开关驱动 GFP 的报告株反映开关激活程度（启动子表达荧光产物的效率），以同一开关驱动 SRRz 的杀伤株反映实际杀伤效果。两株在同一剂量、同一时间（诱导 8 h 后读取）下同步处理的对比，既能证明开关是否被打开及打开强弱，也能间接反映光与药物本身对底盘细菌的影响——若某剂量下报告株荧光异常下降而开关本应开启，即提示该剂量的光/药本身抑制了细菌生长。因此本阶段无需另设针对 EcN 的毒性对照。</p>
+<h5 id="experiment-x-12">一、剂量分组与菌株</h5>
+<p>每个剂量点由两种同底盘菌株同步处理：杀伤株读取杀伤率，报告株读取荧光强度（反映开关激活度）。光控路径的杀伤株为 EcN / pEL222-SRRz、报告株为 EcN / pEL222-GFP；aTc 路径的杀伤株为 EcN / pTet-SRRz、报告株为 EcN / pTet-GFP。剂量点 L0–L7 与 T0–T7 的梯度数值与实验一相同。</p>
+<p>说明：报告株的荧光读出取代了原"无 SRRz 空载体对照"——后者在杀伤率读出下不产生可观测信号，而报告株在每一剂量点均给出可定量的开关激活信号。报告株与杀伤株共用同一开关、同一剂量梯度，两株读数的对比可区分"开关未打开"与"已打开但裂解未起效"，并间接反映光/药本身对细菌的影响，故不再单独设置针对底盘细菌的毒性对照。GFP 为默认报告基因，可按检测条件替换为 mCherry、荧光素酶等。</p>
+<h5 id="experiment-x-13">二、实验流程</h5>
+<p>1. 分组准备与标准化。按 L0–L7、T0–T7 设定剂量点；将光控与 aTc 路径的杀伤株、报告株分别培养至对数生长期，统一初始 OD<sub>600</sub>，每个剂量点设生物学重复（n ≥ 3）。</p>
+<p>2. 光控剂量点诱导。对光控杀伤株与报告株施加 L0–L7 对应强度的 450 nm 蓝光（L0 以铝箔遮光）；诱导 8 h 后，杀伤株计数存活菌计算杀伤率，报告株测定 GFP 荧光强度，得到各光强点的双读出。</p>
+<p>3. aTc 剂量点诱导。向 aTc 杀伤株与报告株加入 T0–T7 对应浓度的 aTc；同样诱导 8 h 后读取杀伤率与 GFP 荧光强度，得到各浓度点的双读出。</p>
+<p>4. 报告基因校验。以报告株荧光强度对剂量作图，得到"开关激活度–剂量"曲线，在每个剂量点直接表明开关是否被激活及激活强弱，从而把"开关未被打开"与"已打开但裂解蛋白未充分起效"区分开来；同时结合杀伤株读数，间接判断光/药本身是否对细菌生长造成影响。</p>
+<p>5. 最优判定。结合杀伤曲线与报告曲线确定最适工作点：在诱导杀伤率 <em>E</em> 达到平台高水平（如 ≥ 90%）、且报告荧光已进入稳定高平台的前提下，选择零输入本底泄漏 <em>L</em> 最低、所需剂量最小者，分别作为最适光照强度与最适 aTc 浓度；以选择指数 SI = <em>E</em> / <em>L</em> 量化比较。</p>
+<p>6. 候选点复核。在最适光强与最适 aTc 浓度处重复测定杀伤率、荧光强度与本底泄漏，确认结果稳定、可复现后，定为推荐条件，交下一阶段使用。</p>
+<h5 id="experiment-x-14">三、输出与最优条件</h5>
+<p>输出两组剂量–效应曲线与一张最适条件表：光强–净杀伤率曲线（叠加光强–荧光曲线）标注最适光照强度，aTc 浓度–净杀伤率曲线（叠加浓度–荧光曲线）标注最适浓度；表中汇总各候选点的诱导杀伤率 <em>E</em>、本底泄漏 <em>L</em>、选择指数 SI 与报告荧光强度，据此锁定两条路径各自的最优工作点。这批剂量–响应原始数据同时供实验三进行 Hill 方程拟合，不重复实验。</p>
+<h4 id="experiment-x-15">实验三　起效时间测定与动力学比较</h4>
+<p>本阶段在实验二确定的最适条件下，比较光控与 aTc 两个启动子哪一个更适合作为自杀开关。这里先厘清本阶段与实验二的边界：<strong>本阶段真正新做的湿实验只有一组——在最适剂量下按时间点测定存活菌数、读出起效时间</strong>；另外两个比较维度（Hill 四参数、泄漏窗口）并不重新做实验，而是直接调用实验二已测得的剂量–杀伤率数据做再分析。因此本阶段分三部分：先做一组新实验，再对已有数据做两项分析，最后据三者并列比较。</p>
+<h5 id="experiment-x-16">一、新做实验：最适条件下的起效时间测定</h5>
+<p>在实验二筛出的最适光照强度与最适 aTc 浓度下，分别诱导光控杀伤株 S1 与 aTc 杀伤株 S2，按时间点取样计数存活菌，绘制时间–存活曲线，读取活菌数下降 3 个数量级（约 99.9% 杀伤）所需的时间 <em>T</em><sub>3log</sub>，作为<strong>主指标</strong>——因为在饱和诱导下两系统杀伤率都接近 100%，单点数值难以拉开差距，只有起效快慢还能区分两者。</p>
+<p>沿用五株菌，覆盖两种触发器、本底 / 泄漏对照与生长基准：</p>
+<div class="pg-table"><table><colgroup>
+<col style="width: 13%" />
+<col style="width: 40%" />
+<col style="width: 46%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>编号</strong></th>
+<th style="text-align: left;"><strong>菌株</strong></th>
+<th style="text-align: left;"><strong>在本阶段的作用</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>EcN / pEL222-SRRz</td>
+<td>光控杀伤株：起效时间测定；剂量–响应数据沿用实验二</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>EcN / pTet-SRRz</td>
+<td>aTc 杀伤株：起效时间测定；剂量–响应数据沿用实验二</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>EcN / pEL222-无SRRz</td>
+<td>光控本底对照：扣除照光本身影响、衡量暗态泄漏</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>EcN / pTet-无SRRz</td>
+<td>aTc 本底对照：扣除溶剂与载体影响、衡量无药泄漏</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>EcN 野生型</td>
+<td>生长基准：存活率与生长曲线的归一化参照</td>
+</tr>
+</tbody></table></div>
+<p>1. 最适条件诱导。用实验二确定的最适光强照射 S1、最适 aTc 浓度处理 S2，同时以 S5 野生型作生长基准，S3、S4 作本底对照。</p>
+<p>2. 定时取样计数。在诱导后 0、1、2、4、8 h 各时间点取样，测定活菌数（CFU），得到存活菌随时间的变化。</p>
+<p>3. 绘制时间–杀伤曲线。以时间为横轴、相对存活数（或杀伤率）为纵轴作图，得到两条时间进程曲线。</p>
+<p>4. 读取起效时间。取曲线降至 10<sup>-3</sup>（存活 0.1%）的时间点，记为 <em>T</em><sub>3log</sub>，越短表示起效越快。</p>
+<p>本实验输出：两条时间–杀伤曲线与主指标 <em>T</em><sub>3log</sub>。</p>
+<h5 id="experiment-x-17">二、基于实验二数据的再分析（不重复实验）</h5>
+<p>以下两项直接调用实验二在 L0–L7、T0–T7 各剂量点测得的杀伤株（S1、S2）杀伤率，不再做新的湿实验。</p>
+<p>1. Hill 四参数拟合。用 Hill 方程 <em>F</em> = <em>F</em><sub>max</sub>·<em>D</em><sup>n</sup>/(<em>K</em><sup>n</sup>+<em>D</em><sup>n</sup>) + 本底 对两条剂量–杀伤曲线拟合，得到 <em>F</em><sub>max</sub>（最大杀伤率）、<em>K</em>（半最大剂量）、<em>n</em>（陡峭度）与本底泄漏 <em>E</em><sub>0</sub> 四个数。两个启动子的差别概括在这四个数里，而非某个单点杀伤率。</p>
+<p>2. 泄漏窗口比较。以零输入点（S1 暗态 L0、S2 无 aTc T0，参照 S3、S4 与报告株荧光）的本底杀伤率衡量泄漏，并以动态范围 <em>F</em><sub>max</sub>/<em>E</em><sub>0</sub>（选择指数 SI）刻画开关区分度。对自杀开关，泄漏意味着"没被命令就杀了"，其重要性高于峰值杀伤率。</p>
+<h5 id="experiment-x-18">三、综合比较</h5>
+<p>把三项结果并列：新实验得到的 <em>T</em><sub>3log</sub>（主指标）、再分析得到的 Hill 四参数与泄漏窗口。判定原则为"<strong>泄漏优先、起效速度为主指标</strong>"：先确认两系统在零输入下均无不可接受的泄漏，再以 <em>T</em><sub>3log</sub> 更短为主、辅以 <em>K</em> 更小（更灵敏）、<em>n</em> 更陡（开关更锐）、<em>F</em><sub>max</sub> 更高，判定哪个启动子更适合作为自杀开关，避免仅凭饱和杀伤率高低选型。</p>
+<p>说明：本阶段只新做"起效时间测定"这一组实验；Hill 拟合与泄漏窗口是对实验二已有数据的再分析，不产生新的湿实验数据。三阶段分工为——实验一划宿主安全范围、实验二定最适条件并记录剂量数据、实验三测起效时间并据全部数据综合选型。</p>
+<p>三阶段实验依次完成"宿主安全性评估—剂量响应数据测定—起效时间测定与动力学比较"：先由实验一在正常小鼠细胞上确认光与 aTc 对宿主的安全剂量范围；再由实验二在细菌层面以报告株/杀伤株双读出记录各剂量点数据，锁定两类触发器各自的最优工作点；最后实验三只在最适条件下新做一组起效时间测定，并把实验二数据做 Hill 拟合与泄漏再分析，三个维度并列比较后按"泄漏优先、起效速度为主指标"给出启动子选型结论。各阶段边界清晰、不重复实验，结论既有宿主安全依据又建立在已优化的输入条件之上。</p>
+<h3 id="experiment-x-7">参考文献</h3>
+<div class="pg-refs">
+<p>[1] Chen F. MB49 murine urothelial carcinoma: molecular and phenotypic comparison to human cell lines as a model of the direct tumor response to bacillus Calmette-Guerin. The Journal of urology. 2009. PMID 19853870. 支撑：MB49 细胞株特性、HY 抗原</p>
+<p>[2] Zhang Z. Establishing a Murine Superficial Bladder Cancer Model via an Intravesical Cell Administration Technique. Journal of visualized experiments : JoVE. 2024. PMID 39494874. 支撑：置管、34G 膀胱顶旋转损伤 + 30G 黏膜下注射</p>
+<p>[3] Tham SM. A Murine Orthotopic Bladder Tumor Model and Tumor Detection System. Journal of visualized experiments : JoVE. 2017. PMID 28117816. 支撑：推注速率与停留、1×10⁵/50 µL 剂量</p>
+<p>[4] van der Horst G. Real-time cancer cell tracking by bioluminescence in a preclinical model of human bladder cancer growth and metastasis. European urology. 2011. PMID 21616583. 支撑：BLI 实时追踪</p>
+<p>[5] Günther JH. Optimizing syngeneic orthotopic murine bladder cancer (MB49). Cancer research. 1999. PMID 10383142. 支撑：电灼接种、3 h 停留、1×10⁴–5×10⁴ 剂量与成瘤率</p>
+<p>[6] Cai J. Establishment of an optimized orthotopic bladder cancer model in mice. BMC urology. 2022. PMID 36057655. 支撑：雄性/剂量标定</p>
+<p>[7] Dobek GL. An orthotopic model of murine bladder cancer. Journal of visualized experiments : JoVE. 2011. PMID 21339722. 支撑：铂丝电极电灼</p>
+<p>[8] Jäger W. Ultrasound-guided intramural inoculation of orthotopic bladder cancer xenografts: a novel high-precision approach. PloS one. 2013. PMID 23555699. 支撑：黏膜下注射、黏膜隆起确认</p>
+<p>[9] Delos Santos GB. Compensatory regrowth of the mouse bladder after partial cystectomy. PLoS One. 2018. PMID 30475828. 支撑：部分膀胱切除后的再上皮化与容量</p>
+<p>[10] Tzai TS. Modulating the antitumor immunity of MBT-2 murine bladder tumor bearing mice by postoperative administration of interferon-alpha. Anticancer research. 1998. PMID 9858908. 支撑：切除后 24 h 再接种窗口</p>
+<p>[11] Rouanne M. Tumor-specific antibodies elicited by engineered bacteria promote bladder cancer immunotherapy in preclinical mouse models. Sci Transl Med. 2026. PMID 42485436. 支撑：EcN–CXCL13 膀胱内灌注先例</p>
+<p>[12] Shapiro O. Risk of post-operative intravesical mitomycin C instillation following transurethral bladder tumor resection. The Canadian journal of urology. 2006. PMID 17187694. 支撑：TURBT 后即刻灌注</p>
+<p>[13] Hancock BM. A Single Intravesical Instillation of VAX014 Inhibits Orthotopic Superficial Bladder Tumor Implantation to Increase Survival. Anticancer research. 2016. PMID 27919942. 支撑：术后即刻单次灌注</p>
+<p>[14] Hadaschik BA. A validated mouse model for orthotopic bladder cancer using transurethral tumour inoculation and bioluminescence imaging. BJU international. 2007. PMID 17850390. 支撑：BLI 判定</p>
+<p>[15] Relouw S. Non-Invasive Imaging Modalities in Intravesical Murine Models of Bladder Cancer. Cancers. 2023. PMID 37190309. 支撑：成像手段选择</p>
+<p>[16] Sweis RF. Methods to assess anticancer immune responses in orthotopic bladder carcinomas. Methods in enzymology. 2020. PMID 32122541. 支撑：原位膀胱癌免疫应答评估方法</p>
+<p>[17] Tan X. Multiparameter urine analysis for quantitative bladder cancer surveillance of orthotopic xenografted mice. Lab on a chip. 2020. PMID 31922156. 支撑：尿检读出</p>
+<p>[18] Tumor-specific antibodies elicited by engineered bacteria promote bladder cancer immunotherapy in preclinical mouse models. 2026. PMID：42485436. 支撑：工程化 EcN 分泌 CXCL13、群体响应模块可用</p>
+<p>[19] Lugassy J. Development of DPP-4-resistant CXCL9-Fc and CXCL10-Fc chemokines for effective cancer immunotherapy. Proc Natl Acad Sci U S A. 2025. PMID 40238455. 支撑：人源 CXCL9 可激活小鼠 CD8⁺ T 细胞并诱导 IFN-γ、小鼠 DPP-4 可切割人源 CXCL9</p>
+<p>[20] You L. Programmed population control by cell-cell communication and regulated killing. Nature. 2004. PMID 15064770. 支撑：LuxI/LuxR-AHL 群体感应与密度依赖杀伤回路</p>
+</div>
+    </div>
+  </section>
+  <!-- 「Results」是 Wet Lab 页面里的一个小标题，之后的内容和文献放在这个标题下面 -->
+  <section id="results">
+    <h2>Results</h2>
+    <nav class="pg-toc" aria-label="On this page"><p class="pg-toc-title">On this page</p><ol><li><a href="#results-1-vs-ec50" title="1. 人源 vs 鼠源趋化因子：EC50 判定">1. 人源 vs 鼠源趋化因子：EC50 判定</a></li><li><a href="#results-2-24-h-3-d-6-d" title="2. 首剂时间：24 h / 3 d / 6 d 的定植–安全权衡">2. 首剂时间：24 h / 3 d / 6 d 的定植–安全权衡</a></li><li><a href="#results-3-1-cxcl9-cxcl13" title="3. 实验 1：CXCL9 与 CXCL13 对膀胱癌复发的抑制效果比较">3. 实验 1：CXCL9 与 CXCL13 对膀胱癌复发的抑制效果比较</a></li><li><a href="#results-4-2-fimh-ecn" title="4. 实验 2：有无 FimH 对 EcN 膀胱内附着/定植与炎症的影响">4. 实验 2：有无 FimH 对 EcN 膀胱内附着/定植与炎症的影响</a></li><li><a href="#results-5-luxi-luxr-ahl" title="5. LuxI/LuxR-AHL 群体感应 + 密度依赖杀伤回路：文献结果">5. LuxI/LuxR-AHL 群体感应 + 密度依赖杀伤回路：文献结果</a></li><li><a href="#results-6" title="6. 小结与讨论">6. 小结与讨论</a></li><li><a href="#results-x-2" title="参考文献">参考文献</a></li></ol></nav>
+    <div class="pg-prose">
+<h3 id="results-1-vs-ec50">1. 人源 vs 鼠源趋化因子：EC50 判定</h3>
+<p><strong>预期结果：</strong>hCXCL9 的 EC50 &lt; 鼠源 CXCL9 的 10 倍。（图 4）</p>
+<p><strong>结论：</strong>若实测 hCXCL9 的 EC50 &lt; 鼠源 CXCL9 的 10 倍，说明人源 CXCL9 对小鼠 CXCR3 的激活效率可接受<sup>[19]</sup>，体内可直接使用人源分子（hCXCL9、hCXCL13）；若 EC50 &gt; 10 倍，体内一律改用鼠源分子（mCXCL9/mCXCL13），人源构建只用于最终产品与体外表征。hCXCL13 已在小鼠原位膀胱癌模型验证可用。<sup>[11]</sup></p>
+<figure class="pg-figure"><img src="../assets/img/results-1.png" alt="图 4 人源 vs 鼠源 CXCL9 的 EC50 判定（示意）。A. 小鼠 CXCR3 报告细胞/脾细胞剂量–效应曲线（Hill 方程示意，n = 1.1）：" loading="lazy"><figcaption><strong>图 4 人源 vs 鼠源 CXCL9 的 EC50 判定（示意）。A. 小鼠 CXCR3 报告细胞/脾细胞剂量–效应曲线（Hill 方程示意，n = 1.1）：以鼠源 mCXCL9 的 EC50 为 1×（灰），预期人源 hCXCL9 的 EC50 ≈ 4×（蓝）；竖虚线为 10× 判定阈值，右侧为不可接受区。B. 人源 / 鼠源 EC50 比值与判定：hCXCL9 预期 ≈ 4×（&lt; 10×，可接受）；hCXCL13 已在小鼠原位膀胱癌模型验证可用 <sup>[11]</sup>。比值 &lt; 10× 时体内直接使用人源分子（hCXCL9、hCXCL13）；&gt; 10× 时体内一律改用鼠源分子（mCXCL9/mCXCL13），人源构建只用于最终产品与体外表征。曲线与比值为示意值，非实测数据。</strong></figcaption></figure>
+<p><strong>判定规则：</strong>按实测 EC50 比值（人源 / 鼠源）执行：</p>
+<div class="pg-table"><table><colgroup>
+<col style="width: 25%" />
+<col style="width: 12%" />
+<col style="width: 30%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr>
+<th><strong>实测 EC50 比值（人源 / 鼠源）</strong></th>
+<th><strong>判定</strong></th>
+<th><strong>体内实验用分子</strong></th>
+<th><strong>人源构建的用途</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&lt; 10×（预期 hCXCL9 ≈ 4×）</td>
+<td>可接受</td>
+<td>hCXCL9、hCXCL13 <sup>[11]</sup></td>
+<td>可直接用于体内</td>
+</tr>
+<tr>
+<td>&gt; 10×</td>
+<td>不可接受</td>
+<td>mCXCL9、mCXCL13</td>
+<td>仅用于最终产品与体外表征</td>
+</tr>
+</tbody></table></div>
+<h3 id="results-2-24-h-3-d-6-d">2. 首剂时间：24 h / 3 d / 6 d 的定植–安全权衡</h3>
+<p>预期结果（给药后各时间点的定植与安全读出）：</p>
+<div class="pg-table"><table><colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th><strong>首剂时间</strong></th>
+<th><strong>测什么</strong></th>
+<th><strong>预期结果</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>术后 24 h</td>
+<td>尿 CFU、膀胱壁 CFU、血 CFU、膀胱湿重、组织炎症评分</td>
+<td>定植最高，但菌血症风险最高</td>
+</tr>
+<tr>
+<td>术后 3 d</td>
+<td>同上</td>
+<td>平衡点</td>
+</tr>
+<tr>
+<td>术后 6 d</td>
+<td>同上</td>
+<td>最安全，但定植最低</td>
+</tr>
+</tbody></table></div>
+<p><strong>结论：</strong>由此，给药时间应采用术后第 3 天<sup>[10,11]</sup>：24 h 组定植最高但菌血症风险最高<sup>[12,13]</sup>，6 d 组最安全但定植最低，3 d 组在定植与安全之间取得平衡（图 3）。</p>
+<figure class="pg-figure"><img src="../assets/img/results-2.png" alt="图 3 术后不同首剂时间（24 h、3 d、6 d）的定植–安全性权衡（预期）。A. 尿 CFU 与膀胱壁 CFU 相对水平（24 h 组 = 100）；B. " loading="lazy"><figcaption><strong>图 3 术后不同首剂时间（24 h、3 d、6 d）的定植–安全性权衡（预期）。A. 尿 CFU 与膀胱壁 CFU 相对水平（24 h 组 = 100）；B. 给药后 6 h、24 h 菌血症相对风险（24 h 组 6 h = 100）；C. 综合定植潜力与安全性的示意评分。相对值仅用于呈现预期趋势，非实测数据。</strong></figcaption></figure>
+<h3 id="results-3-1-cxcl9-cxcl13">3. 实验 1：CXCL9 与 CXCL13 对膀胱癌复发的抑制效果比较</h3>
+<p><strong>预期结果：</strong>各组小鼠膀胱内荧光均随时间增加而强度以及覆盖面积增加；在各组的比较中，10 d 前各组数据无明显差异；10 d 后，G1、G2、G3、G4 的数据之间仍无明显差异，G5 组的荧光强度以及覆盖面积显著低于 G1、G2、G3、G4 组。</p>
+<p><strong>结论：</strong>在术后第 3、6、9 天膀胱内给药 3×10⁶ CFU 的方案下，EcN-CXCL13（G5）显著抑制 MB49 膀胱癌复发：10 d 后 BLI 信号强度与阳性面积显著低于 G1–G4，预期 RFS 延长（图 1）；EcN-CXCL9（G4）与 G1（PBS）、G2（EcN-pEmpty）、G3（EcN-GFP）无差异，提示该剂量与给药方案下 CXCL9 不足以产生保护作用。G1–G3 之间无差异，说明载体与 GFP 本身不影响肿瘤生长，G5 的效应来自 CXCL13 的特异性作用，与工程菌递送 CXCL13 的既往结果一致 <sup>[11]</sup>。</p>
+<figure class="pg-figure"><img src="../assets/img/results-3.png" alt="图 1 CXCL9 与 CXCL13 抑制 MB49 膀胱癌复发效果的预期结果。A. 膀胱区 BLI 信号强度（log10 光子通量，p/s）；B. BLI 阳" loading="lazy"><figcaption><strong>图 1 CXCL9 与 CXCL13 抑制 MB49 膀胱癌复发效果的预期结果。A. 膀胱区 BLI 信号强度（log10 光子通量，p/s）；B. BLI 阳性面积占膀胱区百分比；C. 无复发生存（RFS）曲线。给药时间为术后第 3、6、9 天（蓝色竖带），BLI 每 3 天监测至第 50 天<sup>[4,15]</sup>。A/B 数据以 mean ± SEM 表示（n=10/组，示意值）；C 为依据主终点定义推演的预期曲线，最终以实测 RFS 为准。</strong></figcaption></figure>
+<h3 id="results-4-2-fimh-ecn">4. 实验 2：有无 FimH 对 EcN 膀胱内附着/定植与炎症的影响</h3>
+<p><strong>预期结果：</strong>各组小鼠膀胱内荧光均随时间增加而强度以及覆盖面积增加；在各组的比较中，10 d 前各组数据无明显差异；10 d 后，G1、G6、G7 的数据之间仍无明显差异，G4、G8 组的荧光强度以及覆盖面积显著低于 G1、G6、G7 组，G8 组较 G4 组荧光强度以及覆盖面积更低；G8 炎症反应水平显著高于 G1、G4、G6、G7 组，其中 G1、G6、G7 组炎症反应水平最低；部分 G8 组小鼠出现炎症反应水平过高的情况。</p>
+<p><strong>结论：</strong>FimH 可提高 EcN 在膀胱内的附着与定植：G4（EcN-CXCL9）与 G8（EcN-FimH-CXCL9）的肿瘤负荷均显著低于 G1、G6、G7，且 G8 低于 G4，说明 FimH 提高了 CXCL9 的递送效率；G6（EcN-FimH-pEmpty）、G7（EcN-FimH-GFP）与 G1 无差异，说明 FimH 本身不影响肿瘤生长。但 G8 组膀胱炎症水平显著高于其余各组，部分小鼠出现过度炎症，提示 FimH 在增强定植的同时，CXCL9 的持续表达也放大了炎症风险。综上，FimH 的“定植增益”与“炎症代价”并存：可降低给药剂量或频次、设定炎症上限并按 Experiment 第 5 节的停止规则处理。</p>
+<figure class="pg-figure"><img src="../assets/img/results-4.png" alt="图 2 FimH 对 EcN 膀胱内递送效果及炎症反应的影响。A. BLI 信号强度；B. BLI 阳性面积；C. 第 50 天膀胱组织炎症反应水平（Weste" loading="lazy"><figcaption><strong>图 2 FimH 对 EcN 膀胱内递送效果及炎症反应的影响。A. BLI 信号强度；B. BLI 阳性面积；C. 第 50 天膀胱组织炎症反应水平（Western blot 相对定量；散点为单只小鼠，柱为 mean ± SD）。A/B 数据以 mean ± SEM 表示（n=10/组，示意值）；C 中不同字母表示组间 P&lt;0.05。</strong></figcaption></figure>
+<h3 id="results-5-luxi-luxr-ahl">5. LuxI/LuxR-AHL 群体感应 + 密度依赖杀伤回路：文献结果</h3>
+<p>该回路取自文献 <sup>[20]</sup>（You L, Nature 2004）已发表的实验实现与表征。图 1 为回路示意与双质粒实现，图 2 为该回路在 EcN 中的生长曲线与 LacZα–CcdB 水平（pH 7.0，OFF/ON）。<sup>[20]</sup></p>
+<figure class="pg-figure"><img src="../assets/img/results-5.jpg" alt="图 1 种群控制回路通过细胞—细胞通讯和负反馈来广播、感知并调节细胞密度，从而对群体动态进行编程。a，回路示意图。E 为“杀手”基因；I、R 和 R* 分别代表" loading="lazy"><figcaption><strong>图 1 种群控制回路通过细胞—细胞通讯和负反馈来广播、感知并调节细胞密度，从而对群体动态进行编程。a，回路示意图。E 为“杀手”基因；I、R 和 R* 分别代表 LuxI、LuxR 和活性 LuxR；实心圆代表 AHL。b，由两个质粒 pLuxRI2 和 pluxCcdB3 组成的实验实现。luxI 和 luxR 受合成启动子 plac/ara-1 控制 <sup>[32]</sup>，杀手基因（lacZα–ccdB）受 pluxI 控制 <sup>[15]</sup>。T0 和 T1 为转录终止子。<sup>[20]</sup></strong></figcaption></figure>
+<figure class="pg-figure"><img src="../assets/img/results-6.jpg" alt="图 2 pH 7.0 下，种群控制回路处于 OFF（实心方块）和 ON（空心方块）状态的感受态 EcN 细胞的实验测定生长曲线（a）及相应的 LacZα–Ccd" loading="lazy"><figcaption><strong>图 2 pH 7.0 下，种群控制回路处于 OFF（实心方块）和 ON（空心方块）状态的感受态 EcN 细胞的实验测定生长曲线（a）及相应的 LacZα–CcdB 水平（b）。模型预测以实线（ON）和虚线（OFF）表示；LacZ 活性的 OFF 情形除外，因为模型中杀手蛋白浓度始终为零。模拟的 LacZ 活性由模拟的杀手蛋白浓度（nM）乘以一个常数因子得到，使实验与模拟处于同一尺度。插图以线性尺度显示 ON 情形的生长曲线和 LacZ 活性。两种培养物在低细胞密度下生长相似是回路的内在特征，而非回路激活滞后所致。将稳态 ON 培养物稀释到含或不含诱导物的新鲜培养基中，所得培养物在低密度时同样生长相似，但在高密度时发生偏离。<sup>[20]</sup></strong></figcaption></figure>
+<h3 id="results-6">6. 小结与讨论</h3>
+<h4 id="results-x">直接灌注趋化因子的缺陷：</h4>
+<p>第一：不符合长期性。直接灌注趋化因子没有附着性，灌注的趋化因子可能会由于尿液冲刷被快速稀释流出。为了解决这个问题就得一次性灌注高剂量的趋化因子，可能会引发局部炎症反应和毒性风险。</p>
+<p>第二：趋化因子招募免疫细胞，需要的是持续的浓度梯度，而非一次性的浓度脉冲。游离 CXCL9 灌注后，尚未充分结合并建立梯度，就被尿流带走或降解，难以在“原致病区域”形成有效的趋化信号。</p>
+<p>第三：没有裂解方法。直接灌注 CXCL9 是开环操作，灌注即起效，无法根据术后免疫微环境的动态变化调整强度或终止信号。一旦出现局部炎症过度激活，没有任何关停手段。</p>
+<p><strong>小结（递送方式）：</strong>针对上述三点缺陷，本设计改用工程菌 EcN 作为递送载体——EcN 可在膀胱黏膜定植并持续分泌 CXCL9/CXCL13（对应第一、第二点），FimH 可进一步增强附着（G8）；LuxI/LuxR 密度依赖杀伤回路（Experiment 第 8 节）在菌量过高时使菌体自杀，实现可调、可停的局部递送（对应第三点）。</p>
+<p><strong>小结（密度上限）：</strong>该回路为递送系统提供“密度上限”：EcN 在膀胱内定植并分泌 CXCL9/CXCL13 的同时，局部菌量升高使 AHL 积累、激活 LuxR，启动 ccdB 表达，高密度细胞死亡；菌量回落后 AHL 浓度下降，回路关闭。<sup>[20]</sup>这样可把膀胱内菌量维持在“既能维持有效趋化因子浓度、又不至于引发过度炎症和菌血症”的范围内，与 Experiment 第 5 节的停止规则互为兜底。</p>
+<p><strong>小结（构建路线）：</strong>构建路线为：先构建两套质粒（pLuxRI2 与 pluxCcdB3<sup>[20]</sup>，含 ccdB 的质粒必须在 DB3.1 中扩繁），再转入 EcN；EcN 转化优先电转化，大质粒/难转化时用接合转移；转化子经抗性筛选、菌落 PCR、测序和质粒稳定性传代验证。注意：CcdB 的毒性依赖 DNA 旋转酶，EcN 须为 gyrA 野生型（对 CcdB 敏感），否则 pluxCcdB3 在 EcN 中无法发挥杀伤作用。</p>
+<h3 id="results-x-2">参考文献</h3>
+<div class="pg-refs">
+<p>[1] Chen F. MB49 murine urothelial carcinoma: molecular and phenotypic comparison to human cell lines as a model of the direct tumor response to bacillus Calmette-Guerin. The Journal of urology. 2009. PMID 19853870. 支撑：MB49 细胞株特性、HY 抗原</p>
+<p>[2] Zhang Z. Establishing a Murine Superficial Bladder Cancer Model via an Intravesical Cell Administration Technique. Journal of visualized experiments : JoVE. 2024. PMID 39494874. 支撑：置管、34G 膀胱顶旋转损伤 + 30G 黏膜下注射</p>
+<p>[3] Tham SM. A Murine Orthotopic Bladder Tumor Model and Tumor Detection System. Journal of visualized experiments : JoVE. 2017. PMID 28117816. 支撑：推注速率与停留、1×10⁵/50 µL 剂量</p>
+<p>[4] van der Horst G. Real-time cancer cell tracking by bioluminescence in a preclinical model of human bladder cancer growth and metastasis. European urology. 2011. PMID 21616583. 支撑：BLI 实时追踪</p>
+<p>[5] Günther JH. Optimizing syngeneic orthotopic murine bladder cancer (MB49). Cancer research. 1999. PMID 10383142. 支撑：电灼接种、3 h 停留、1×10⁴–5×10⁴ 剂量与成瘤率</p>
+<p>[6] Cai J. Establishment of an optimized orthotopic bladder cancer model in mice. BMC urology. 2022. PMID 36057655. 支撑：雄性/剂量标定</p>
+<p>[7] Dobek GL. An orthotopic model of murine bladder cancer. Journal of visualized experiments : JoVE. 2011. PMID 21339722. 支撑：铂丝电极电灼</p>
+<p>[8] Jäger W. Ultrasound-guided intramural inoculation of orthotopic bladder cancer xenografts: a novel high-precision approach. PloS one. 2013. PMID 23555699. 支撑：黏膜下注射、黏膜隆起确认</p>
+<p>[9] Delos Santos GB. Compensatory regrowth of the mouse bladder after partial cystectomy. PLoS One. 2018. PMID 30475828. 支撑：部分膀胱切除后的再上皮化与容量</p>
+<p>[10] Tzai TS. Modulating the antitumor immunity of MBT-2 murine bladder tumor bearing mice by postoperative administration of interferon-alpha. Anticancer research. 1998. PMID 9858908. 支撑：切除后 24 h 再接种窗口</p>
+<p>[11] Rouanne M. Tumor-specific antibodies elicited by engineered bacteria promote bladder cancer immunotherapy in preclinical mouse models. Sci Transl Med. 2026. PMID 42485436. 支撑：EcN–CXCL13 膀胱内灌注先例</p>
+<p>[12] Shapiro O. Risk of post-operative intravesical mitomycin C instillation following transurethral bladder tumor resection. The Canadian journal of urology. 2006. PMID 17187694. 支撑：TURBT 后即刻灌注</p>
+<p>[13] Hancock BM. A Single Intravesical Instillation of VAX014 Inhibits Orthotopic Superficial Bladder Tumor Implantation to Increase Survival. Anticancer research. 2016. PMID 27919942. 支撑：术后即刻单次灌注</p>
+<p>[14] Hadaschik BA. A validated mouse model for orthotopic bladder cancer using transurethral tumour inoculation and bioluminescence imaging. BJU international. 2007. PMID 17850390. 支撑：BLI 判定</p>
+<p>[15] Relouw S. Non-Invasive Imaging Modalities in Intravesical Murine Models of Bladder Cancer. Cancers. 2023. PMID 37190309. 支撑：成像手段选择</p>
+<p>[16] Sweis RF. Methods to assess anticancer immune responses in orthotopic bladder carcinomas. Methods in enzymology. 2020. PMID 32122541. 支撑：原位膀胱癌免疫应答评估方法</p>
+<p>[17] Tan X. Multiparameter urine analysis for quantitative bladder cancer surveillance of orthotopic xenografted mice. Lab on a chip. 2020. PMID 31922156. 支撑：尿检读出</p>
+<p>[18] Tumor-specific antibodies elicited by engineered bacteria promote bladder cancer immunotherapy in preclinical mouse models. 2026. PMID：42485436. 支撑：工程化 EcN 分泌 CXCL13、群体响应模块可用</p>
+<p>[19] Lugassy J. Development of DPP-4-resistant CXCL9-Fc and CXCL10-Fc chemokines for effective cancer immunotherapy. Proc Natl Acad Sci U S A. 2025. PMID 40238455. 支撑：人源 CXCL9 可激活小鼠 CD8⁺ T 细胞并诱导 IFN-γ、小鼠 DPP-4 可切割人源 CXCL9</p>
+<p>[20] You L. Programmed population control by cell-cell communication and regulated killing. Nature. 2004. PMID 15064770. 支撑：LuxI/LuxR-AHL 群体感应与密度依赖杀伤回路</p>
+</div>
+    </div>
+  </section>
+</main>
+
+<script src="../assets/js/wiki-data.js?v=4"></script>
+<script src="../assets/js/page-shell.js?v=2"></script>
+</body>
+</html>
